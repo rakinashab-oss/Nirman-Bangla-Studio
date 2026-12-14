@@ -173,12 +173,13 @@
 .mobile-quick-nav {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: flex-start;
+  gap: 0.25rem;
   padding-inline: var(--gutter);
-  height: 38px;
-  background-color: rgba(229, 169, 59, 0.16);
-  border-top: 1px solid rgba(229, 169, 59, 0.42);
-  border-bottom: 3px solid var(--brand-yellow);
+  height: 44px;
+  background-color: var(--brand-yellow);
+  border-top: 1px solid rgba(26, 26, 26, 0.12);
+  border-bottom: 2px solid var(--brand-yellow-hover);
   overflow-x: auto;
   overflow-y: hidden;
   white-space: nowrap;
@@ -196,30 +197,29 @@
   display: inline-flex;
   align-items: center;
   height: 100%;
-  padding-inline: 0.7rem;
+  padding-inline: 0.95rem;
   font-family: var(--font-en);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-primary);
-  border-bottom: 3px solid transparent;
-  transition: color var(--transition-fast),
-              background-color var(--transition-fast),
+  color: #1A1A1A;
+  border-bottom: 3.5px solid transparent;
+  transition: background-color var(--transition-fast),
               border-color var(--transition-fast);
   flex-shrink: 0;
 }
 
 .mobile-quick-link:hover {
-  background-color: rgba(229, 169, 59, 0.28);
-  border-bottom-color: var(--brand-yellow-hover);
+  background-color: rgba(26, 26, 26, 0.08);
+  border-bottom-color: rgba(26, 26, 26, 0.45);
 }
 
 .mobile-quick-link.is-active {
-  background-color: var(--brand-yellow);
-  color: var(--text-primary);
+  background-color: rgba(26, 26, 26, 0.10);
+  color: #1A1A1A;
   font-weight: 700;
-  border-bottom-color: var(--text-primary);
+  border-bottom-color: #1A1A1A;
 }
 
 @media (min-width: 1024px) {
@@ -237,16 +237,9 @@
   }
 
   .mobile-quick-nav {
-    height: 44px;
     justify-content: center;
-    gap: clamp(1rem, 2.2vw, 2.25rem);
+    gap: clamp(0.75rem, 2vw, 2rem);
     overflow-x: visible;
-  }
-
-  .mobile-quick-link {
-    font-size: 0.8125rem;
-    letter-spacing: 0.1em;
-    padding-inline: 0.9rem;
   }
 }
 
@@ -288,7 +281,7 @@
 /* Mobile Navigation Drawer */
 .mobile-drawer {
   position: fixed;
-  inset: calc(68px + 38px) 0 0 0;
+  inset: calc(68px + 44px) 0 0 0;
   background-color: var(--bg-primary);
   z-index: 890;
   padding: var(--space-lg) var(--gutter) var(--space-xl);
@@ -373,7 +366,7 @@
 
 /* Main Content Offset */
 .main-content {
-  padding-top: calc(68px + 38px);
+  padding-top: calc(68px + 44px);
   min-height: calc(100vh - 340px);
 }
 
