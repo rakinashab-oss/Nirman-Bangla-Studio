@@ -34,8 +34,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: var(--nav-height);
+  height: 68px;
   gap: var(--space-md);
+}
+
+@media (min-width: 1024px) {
+  .nav-inner {
+    height: var(--nav-height);
+  }
 }
 
 .brand-lockup {
@@ -54,7 +60,7 @@
 
 @media (max-width: 640px) {
   .brand-logo-img {
-    height: 60px;
+    height: 54px;
   }
 }
 
@@ -167,10 +173,12 @@
 .mobile-quick-nav {
   display: flex;
   align-items: center;
-  gap: 1.35rem;
+  gap: 1.2rem;
   padding-inline: var(--gutter);
-  height: 40px;
+  height: 34px;
+  background-color: rgba(229, 169, 59, 0.08);
   border-top: 1px solid var(--border-hairline);
+  border-bottom: 1.5px solid rgba(229, 169, 59, 0.48);
   overflow-x: auto;
   overflow-y: hidden;
   white-space: nowrap;
@@ -189,12 +197,12 @@
   align-items: center;
   height: 100%;
   font-family: var(--font-en);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-secondary);
-  border-bottom: 2px solid transparent;
+  border-bottom: 2.5px solid transparent;
   transition: color var(--transition-fast), border-color var(--transition-fast);
   flex-shrink: 0;
 }
@@ -259,7 +267,7 @@
 /* Mobile Navigation Drawer */
 .mobile-drawer {
   position: fixed;
-  inset: calc(var(--nav-height) + 40px) 0 0 0;
+  inset: calc(68px + 34px) 0 0 0;
   background-color: var(--bg-primary);
   z-index: 890;
   padding: var(--space-lg) var(--gutter) var(--space-xl);
@@ -344,7 +352,7 @@
 
 /* Main Content Offset */
 .main-content {
-  padding-top: calc(var(--nav-height) + 40px);
+  padding-top: calc(68px + 34px);
   min-height: calc(100vh - 340px);
 }
 
