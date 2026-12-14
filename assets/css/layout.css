@@ -14,9 +14,15 @@
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-hairline);
-  transition: background-color var(--transition-base),
+  transform: translateY(0);
+  transition: transform 0.3s ease-in-out,
+              background-color var(--transition-base),
               border-color var(--transition-base),
               box-shadow var(--transition-base);
+}
+
+.site-header.is-hidden {
+  transform: translateY(-100%);
 }
 
 .site-header.is-scrolled {

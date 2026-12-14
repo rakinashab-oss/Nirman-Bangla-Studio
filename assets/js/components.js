@@ -145,12 +145,28 @@ function renderHeader(activePage) {
   const toggleBtn = document.getElementById('nav-toggle');
   const drawer = document.getElementById('mobile-drawer');
 
+  let lastScrollY = Math.max(0, window.scrollY || 0);
+
   const onScroll = () => {
-    if (window.scrollY > 24) {
+    const currentY = Math.max(0, window.scrollY || 0);
+    const headerHeight = header.offsetHeight || 112;
+    const drawerOpen = drawer?.classList.contains('is-open');
+
+    if (currentY > 24) {
       header.classList.add('is-scrolled');
     } else {
       header.classList.remove('is-scrolled');
     }
+
+    if (currentY <= 10 || drawerOpen) {
+      header.classList.remove('is-hidden');
+    } else if (currentY > headerHeight && currentY > lastScrollY + 4) {
+      header.classList.add('is-hidden');
+    } else if (currentY < lastScrollY - 4) {
+      header.classList.remove('is-hidden');
+    }
+
+    lastScrollY = currentY;
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
