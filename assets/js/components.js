@@ -87,10 +87,7 @@ function renderHeader(activePage) {
           <img src="assets/images/logo.png" alt="Nirman Bangla Studio Official Logo" class="brand-logo-img" width="210" height="70">
         </a>
 
-        <nav class="nav-desktop" aria-label="Primary Navigation">
-          <div class="nav-links">
-            ${desktopLinks}
-          </div>
+        <nav class="nav-desktop" aria-label="Primary Utility">
           ${renderLangSwitcherHtml()}
           <a href="consultation.html" class="btn btn--primary btn--sm nav-cta-desktop">
             Book Consultation
