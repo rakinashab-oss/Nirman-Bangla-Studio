@@ -46,10 +46,16 @@
 }
 
 .brand-logo-img {
-  height: 52px;
+  height: 70px;
   width: auto;
   object-fit: contain;
   mix-blend-mode: multiply;
+}
+
+@media (max-width: 640px) {
+  .brand-logo-img {
+    height: 60px;
+  }
 }
 
 .nav-desktop {
@@ -362,7 +368,7 @@
 }
 
 .footer-logo-img {
-  height: 48px;
+  height: 66px;
   width: auto;
 }
 

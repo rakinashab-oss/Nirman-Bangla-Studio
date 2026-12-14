@@ -87,7 +87,7 @@
   --container-max: 1360px;
   --container-narrow: 920px;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
-  --nav-height: 82px;
+  --nav-height: 92px;
 
   /* Architectural Geometry */
   --radius-none: 0px;

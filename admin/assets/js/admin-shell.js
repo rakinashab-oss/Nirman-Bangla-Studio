@@ -50,7 +50,7 @@ export function initAdminShell({ activeKey, breadcrumbs = [], adminUser = null }
           <div class="sidebar-header">
             <a href="/admin/dashboard.html" class="sidebar-brand">
               <div class="sidebar-logo-box">
-                <img src="/assets/images/logo.jpg" alt="Nirman Bangla Studio">
+                <img src="/assets/images/logo.png" alt="Nirman Bangla Studio">
               </div>
               <span class="sidebar-brand-text">Studio CMS</span>
             </a>

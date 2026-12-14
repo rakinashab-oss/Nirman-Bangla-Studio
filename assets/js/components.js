@@ -78,7 +78,7 @@ function renderHeader(activePage) {
     <header class="site-header" id="site-header">
       <div class="container nav-inner">
         <a href="index.html" class="brand-lockup" aria-label="Nirman Bangla Studio Home">
-          <img src="assets/images/logo.jpg" alt="Nirman Bangla Studio Official Logo" class="brand-logo-img" width="160" height="52">
+          <img src="assets/images/logo.png" alt="Nirman Bangla Studio Official Logo" class="brand-logo-img" width="210" height="70">
         </a>
 
         <nav class="nav-desktop" aria-label="Primary Navigation">
@@ -180,7 +180,7 @@ function renderFooter() {
         <div class="footer-top-grid">
           <div>
             <a href="index.html" class="footer-brand-badge" aria-label="Nirman Bangla Studio">
-              <img src="assets/images/logo.jpg" alt="Nirman Bangla Studio Logo" class="footer-logo-img" width="150" height="48">
+              <img src="assets/images/logo.png" alt="Nirman Bangla Studio Logo" class="footer-logo-img" width="198" height="66">
             </a>
             <p class="footer-tagline">Let's Create Spaces That Inspire.</p>
             <p class="footer-desc">${desc}</p>
