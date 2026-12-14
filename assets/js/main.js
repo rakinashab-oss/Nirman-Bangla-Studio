@@ -1,0 +1,727 @@
+/**
+ * Nirman Bangla Studio — Page Controllers & Interactive Features
+ * Connected to Cloud Firestore CMS via public-cms.js with graceful demo fallback.
+ */
+
+import { initSharedLayout, initScrollReveal } from './components.js';
+import { getLanguage, onLanguageChange } from './i18n.js';
+import { isFirebaseConfigured } from './firebase/config.js';
+import { submitPublicInquiry } from './firebase/db.js';
+import {
+  getPublicProjects,
+  getPublicBlogs,
+  getPublicServices,
+  getPublicSettings,
+  getPublicLegalPage
+} from './firebase/public-cms.js';
+
+let cachedProjects = null;
+let cachedBlogs = null;
+let cachedServices = null;
+let cachedSettings = null;
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const page = document.body.dataset.page || 'home';
+  initSharedLayout(page);
+
+  // Load CMS settings once (non-blocking for initial render)
+  getPublicSettings().then(settings => {
+    if (settings) {
+      cachedSettings = settings;
+      applyCmsSettings(settings, page);
+    }
+  });
+
+  const renderPageDynamic = async () => {
+    switch (page) {
+      case 'home':
+        await initHomePage();
+        break;
+      case 'projects':
+        await initProjectsPage();
+        break;
+      case 'project-detail':
+        await initProjectDetailPage();
+        break;
+      case 'services':
+        await initServicesPage();
+        break;
+      case 'journal':
+        await initJournalPage();
+        break;
+      case 'article':
+        await initArticlePage();
+        break;
+      case 'legal':
+        await initLegalCmsPage();
+        break;
+      default:
+        break;
+    }
+    initScrollReveal();
+  };
+
+  await renderPageDynamic();
+  if (page === 'consultation') {
+    initConsultationPage();
+  }
+
+  onLanguageChange(() => {
+    renderPageDynamic();
+    if (cachedSettings) applyCmsSettings(cachedSettings, page);
+  });
+});
+
+function applyCmsSettings(settings, page) {
+  const lang = getLanguage();
+  if (page === 'home' && settings.homepage) {
+    const h = settings.homepage;
+    const headlineEl = document.querySelector('.hero-headline');
+    const leadEl = document.querySelector('.hero-intro .body-lead');
+    const heroImgEl = document.querySelector('.hero-image-frame img');
+    if (headlineEl && (lang === 'en' ? h.heroHeadingEn : h.heroHeadingBn)) {
+      headlineEl.innerHTML = lang === 'en' ? h.heroHeadingEn : h.heroHeadingBn;
+    }
+    if (leadEl && (lang === 'en' ? h.heroDescEn : h.heroDescBn)) {
+      leadEl.textContent = lang === 'en' ? h.heroDescEn : h.heroDescBn;
+    }
+    if (heroImgEl && h.heroImage) {
+      heroImgEl.src = h.heroImage;
+    }
+  }
+}
+
+/* ---------------- HOME PAGE ---------------- */
+async function initHomePage() {
+  const lang = getLanguage();
+  if (!cachedProjects) cachedProjects = await getPublicProjects();
+  if (!cachedServices) cachedServices = await getPublicServices();
+  if (!cachedBlogs) cachedBlogs = await getPublicBlogs();
+
+  const featuredProjectsGrid = document.getElementById('home-featured-projects');
+  if (featuredProjectsGrid) {
+    const featured = cachedProjects.filter(p => p.featured).slice(0, 4);
+    const list = featured.length ? featured : cachedProjects.slice(0, 4);
+    featuredProjectsGrid.innerHTML = list.map((project, idx) =>
+      renderProjectCard(project, idx === 0, lang)
+    ).join('');
+  }
+
+  const servicesList = document.getElementById('home-services-list');
+  if (servicesList) {
+    const topServices = cachedServices.slice(0, 5);
+    servicesList.innerHTML = topServices.map(s => `
+      <div class="service-row reveal">
+        <span class="service-index">${s.index}</span>
+        <div class="service-titles">
+          <h3 class="heading-md">${lang === 'en' ? s.enTitle : s.bnTitle}</h3>
+          <span class="service-en-title">${s.enTitle}</span>
+        </div>
+        <p class="body-text">${lang === 'en' ? s.shortDescEn : s.shortDesc}</p>
+        <a href="services.html#${s.id}" class="editorial-link">
+          ${lang === 'en' ? 'View Details →' : 'বিস্তারিত দেখুন →'}
+        </a>
+      </div>
+    `).join('');
+  }
+
+  const journalGrid = document.getElementById('home-journal-grid');
+  if (journalGrid) {
+    const topArticles = cachedBlogs.slice(0, 3);
+    journalGrid.innerHTML = topArticles.map(a => renderArticleCard(a, lang)).join('');
+  }
+}
+
+/* ---------------- PROJECTS PORTFOLIO PAGE ---------------- */
+async function initProjectsPage() {
+  const filterBar = document.getElementById('project-filter-bar');
+  const grid = document.getElementById('projects-portfolio-grid');
+  if (!filterBar || !grid) return;
+
+  if (!cachedProjects) cachedProjects = await getPublicProjects();
+
+  const uniqueCats = ['All', ...new Set(cachedProjects.map(p => p.category).filter(Boolean))];
+  let activeCategory = 'All';
+
+  const renderFilters = () => {
+    filterBar.innerHTML = uniqueCats.map(cat => `
+      <button
+        type="button"
+        class="filter-btn ${cat === activeCategory ? 'is-active' : ''}"
+        data-category="${cat}"
+      >
+        ${cat}
+      </button>
+    `).join('');
+
+    filterBar.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.category;
+        renderFilters();
+        renderGrid();
+      });
+    });
+  };
+
+  const renderGrid = () => {
+    const lang = getLanguage();
+    const filtered = activeCategory === 'All'
+      ? cachedProjects
+      : cachedProjects.filter(p => p.category === activeCategory);
+
+    if (!filtered.length) {
+      grid.innerHTML = `<p class="body-text">${lang === 'en' ? 'No projects found in this category.' : 'এই বিভাগে কোনো প্রকল্প পাওয়া যায়নি।'}</p>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map((project, idx) =>
+      renderProjectCard(project, activeCategory === 'All' && idx === 0, lang)
+    ).join('');
+    initScrollReveal();
+  };
+
+  renderFilters();
+  renderGrid();
+}
+
+function renderProjectCard(project, isFeaturedSpan = false, lang = getLanguage()) {
+  const title = lang === 'en' ? project.titleEn : project.title;
+  const desc = lang === 'en' ? project.shortDescEn : project.shortDesc;
+
+  return `
+    <article class="project-card ${isFeaturedSpan ? 'portfolio-card--featured' : ''} reveal">
+      <a href="project-detail.html?id=${encodeURIComponent(project.id)}" aria-label="${title}">
+        <div class="project-card-media">
+          <img src="${project.coverImage}" alt="${title}" loading="lazy" decoding="async">
+        </div>
+        <div class="project-card-meta">
+          <span class="project-card-cat">${project.category}</span>
+          <span class="project-card-loc">${project.location}</span>
+        </div>
+        <h3 class="project-card-title">${title}</h3>
+        <p class="project-card-desc">${desc}</p>
+      </a>
+    </article>
+  `;
+}
+
+/* ---------------- PROJECT DETAIL PAGE ---------------- */
+async function initProjectDetailPage() {
+  const mount = document.getElementById('project-detail-mount');
+  if (!mount) return;
+
+  if (!cachedProjects) cachedProjects = await getPublicProjects();
+
+  const lang = getLanguage();
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  const project = cachedProjects.find(p => p.id === id) || cachedProjects[0];
+
+  const title = lang === 'en' ? project.titleEn : project.title;
+  const shortDesc = lang === 'en' ? project.shortDescEn : project.shortDesc;
+  const overview = lang === 'en' ? project.overviewEn : project.overview;
+  const concept = lang === 'en' ? project.conceptEn : project.concept;
+
+  document.title = `${title} | Nirman Bangla Studio`;
+
+  const related = cachedProjects.filter(p => p.id !== project.id).slice(0, 2);
+
+  mount.innerHTML = `
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <a href="projects.html">Projects</a>
+          <span>/</span>
+          <span>${project.category}</span>
+        </div>
+
+        <div class="page-hero-grid">
+          <div>
+            ${project.isDemo ? '<span class="demo-badge" style="margin-bottom: 1rem;">Illustrative Demo Project</span>' : ''}
+            <h1 class="heading-xl">${title}</h1>
+            <p class="en-text text-muted" style="margin-top: 0.5rem;">${project.englishSubtitle}</p>
+          </div>
+          <div>
+            <p class="body-lead">${shortDesc}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 2.5rem;">
+      <div class="container">
+        <div class="hero-image-frame" style="margin-bottom: 2.5rem;">
+          <img src="${project.coverImage}" alt="${title}">
+        </div>
+
+        <div class="project-specs-grid" style="margin-bottom: 4rem;">
+          ${project.specs.map(spec => `
+            <div class="spec-cell">
+              <div class="spec-label">${spec.label}</div>
+              <div class="spec-value">${spec.value}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="editorial-split" style="margin-bottom: 4.5rem;">
+          <div>
+            <span class="en-label">01 / Project Overview</span>
+            <h2 class="heading-lg" style="margin-top: 0.75rem; margin-bottom: 1rem;">
+              ${lang === 'en' ? 'Project Overview' : 'প্রকল্পের সারসংক্ষেপ'}
+            </h2>
+            <p class="body-text">${overview}</p>
+          </div>
+          <div>
+            <span class="en-label">02 / Design Concept</span>
+            <h2 class="heading-lg" style="margin-top: 0.75rem; margin-bottom: 1rem;">
+              ${lang === 'en' ? 'Architectural Concept & Materiality' : 'স্থাপত্যিক ভাবনা ও উপাদান'}
+            </h2>
+            <p class="body-text">${concept}</p>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 4.5rem;">
+          <div class="section-header">
+            <div>
+              <span class="en-label">03 / Architectural Gallery</span>
+              <h2 class="heading-lg" style="margin-top: 0.6rem;">
+                ${lang === 'en' ? 'Project Gallery (Click to View Full Size)' : 'প্রকল্পের গ্যালারি (পূর্ণ আকারে দেখতে ক্লিক করুন)'}
+              </h2>
+            </div>
+          </div>
+
+          <div class="project-gallery-grid">
+            ${project.gallery.map((item, idx) => `
+              <button type="button" class="gallery-thumb" data-gallery-idx="${idx}" aria-label="View full size image ${idx + 1}">
+                <img src="${item.src}" alt="${lang === 'en' ? item.captionEn : item.caption}" loading="lazy">
+                <span class="gallery-zoom-hint">View Full Size ↗</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div>
+          <div class="section-header section-header--split">
+            <div>
+              <span class="en-label">04 / Related Projects</span>
+              <h2 class="heading-lg" style="margin-top: 0.6rem;">
+                ${lang === 'en' ? 'More Projects' : 'অন্যান্য প্রকল্পসমূহ'}
+              </h2>
+            </div>
+            <div>
+              <a href="projects.html" class="editorial-link">
+                ${lang === 'en' ? 'View All Projects →' : 'সকল প্রকল্প দেখুন →'}
+              </a>
+            </div>
+          </div>
+          <div class="portfolio-grid">
+            ${related.map(p => renderProjectCard(p, false, lang)).join('')}
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+
+  initLightbox(project.gallery, lang);
+}
+
+function initLightbox(galleryItems, lang = getLanguage()) {
+  if (!galleryItems || !galleryItems.length) return;
+
+  document.querySelectorAll('.lightbox').forEach(el => el.remove());
+
+  const lightbox = document.createElement('div');
+  lightbox.className = 'lightbox';
+  lightbox.setAttribute('role', 'dialog');
+  lightbox.setAttribute('aria-modal', 'true');
+  lightbox.innerHTML = `
+    <div class="lightbox-header">
+      <span class="lightbox-counter" id="lb-counter">01 / 01</span>
+      <button type="button" class="lightbox-close" id="lb-close" aria-label="Close gallery">×</button>
+    </div>
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav lightbox-nav--prev" id="lb-prev" aria-label="Previous image">←</button>
+      <img src="" alt="" class="lightbox-img" id="lb-img">
+      <button type="button" class="lightbox-nav lightbox-nav--next" id="lb-next" aria-label="Next image">→</button>
+    </div>
+    <p class="lightbox-caption" id="lb-caption"></p>
+  `;
+  document.body.appendChild(lightbox);
+
+  let current = 0;
+  const imgEl = document.getElementById('lb-img');
+  const capEl = document.getElementById('lb-caption');
+  const cntEl = document.getElementById('lb-counter');
+
+  const updateView = () => {
+    const item = galleryItems[current];
+    const caption = lang === 'en' ? item.captionEn : item.caption;
+    imgEl.classList.remove('is-loaded');
+    imgEl.src = item.src;
+    imgEl.alt = caption;
+    capEl.textContent = caption;
+    cntEl.textContent = `${String(current + 1).padStart(2, '0')} / ${String(galleryItems.length).padStart(2, '0')}`;
+    requestAnimationFrame(() => imgEl.classList.add('is-loaded'));
+  };
+
+  const openAt = idx => {
+    current = idx;
+    lightbox.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    updateView();
+  };
+
+  const close = () => {
+    lightbox.classList.remove('is-open');
+    document.body.style.overflow = '';
+  };
+
+  document.querySelectorAll('[data-gallery-idx]').forEach(btn => {
+    btn.addEventListener('click', () => openAt(Number(btn.dataset.galleryIdx)));
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', () => {
+    current = (current - 1 + galleryItems.length) % galleryItems.length;
+    updateView();
+  });
+  document.getElementById('lb-next').addEventListener('click', () => {
+    current = (current + 1) % galleryItems.length;
+    updateView();
+  });
+
+  let touchStartX = 0;
+  lightbox.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0]?.clientX || 0;
+  }, { passive: true });
+  lightbox.addEventListener('touchend', e => {
+    const diffX = (e.changedTouches[0]?.clientX || 0) - touchStartX;
+    if (Math.abs(diffX) > 45) {
+      if (diffX < 0) document.getElementById('lb-next').click();
+      else document.getElementById('lb-prev').click();
+    }
+  }, { passive: true });
+
+  document.addEventListener('keydown', e => {
+    if (!lightbox.classList.contains('is-open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') document.getElementById('lb-prev').click();
+    if (e.key === 'ArrowRight') document.getElementById('lb-next').click();
+  });
+}
+
+/* ---------------- SERVICES PAGE ---------------- */
+async function initServicesPage() {
+  const grid = document.getElementById('services-full-grid');
+  if (!grid) return;
+
+  if (!cachedServices) cachedServices = await getPublicServices();
+  const lang = getLanguage();
+
+  grid.innerHTML = cachedServices.map(s => `
+    <article class="service-card reveal" id="${s.id}">
+      <div>
+        <div class="service-card-media">
+          <img src="${s.image}" alt="${lang === 'en' ? s.enTitle : s.bnTitle}" loading="lazy">
+        </div>
+        <div class="service-card-body">
+          <div>
+            <span class="en-label en-label--accent" style="margin-bottom: 0.75rem;">${s.index} / ${s.enTitle}</span>
+            <h2 class="heading-md" style="margin-bottom: 0.75rem;">${lang === 'en' ? s.enTitle : s.bnTitle}</h2>
+            <p class="body-text">${lang === 'en' ? s.fullDescEn : s.fullDesc}</p>
+          </div>
+          <div>
+            <a href="consultation.html?service=${encodeURIComponent(s.enTitle)}" class="btn btn--outline btn--sm">
+              ${lang === 'en' ? 'Book Consultation' : 'পরামর্শ বুক করুন'} <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+/* ---------------- JOURNAL PAGE ---------------- */
+async function initJournalPage() {
+  const featuredMount = document.getElementById('journal-featured-mount');
+  const gridMount = document.getElementById('journal-grid-mount');
+  if (!featuredMount || !gridMount) return;
+
+  if (!cachedBlogs) cachedBlogs = await getPublicBlogs();
+  const lang = getLanguage();
+  const featured = cachedBlogs.find(a => a.featured) || cachedBlogs[0];
+  const rest = cachedBlogs.filter(a => a.id !== featured.id);
+
+  const fTitle = lang === 'en' ? featured.titleEn : featured.title;
+  const fDate = lang === 'en' ? featured.dateEn : featured.date;
+  const fRead = lang === 'en' ? featured.readTimeEn : featured.readTime;
+  const fExcerpt = lang === 'en' ? featured.excerptEn : featured.excerpt;
+
+  featuredMount.innerHTML = `
+    <article class="journal-featured reveal">
+      <a href="article.html?id=${encodeURIComponent(featured.id)}" class="editorial-image" style="aspect-ratio: 16 / 10;">
+        <img src="${featured.image}" alt="${fTitle}">
+      </a>
+      <div>
+        ${featured.isDemo ? '<span class="demo-badge" style="margin-bottom: 0.9rem;">Sample Editorial Content</span>' : ''}
+        <div class="article-meta" style="margin-bottom: 0.75rem;">
+          <span class="article-cat">${featured.category}</span>
+          <span>•</span>
+          <span>${fDate}</span>
+          <span>•</span>
+          <span>${fRead}</span>
+        </div>
+        <h2 class="heading-lg" style="margin-bottom: 0.9rem;">
+          <a href="article.html?id=${encodeURIComponent(featured.id)}">${fTitle}</a>
+        </h2>
+        <p class="body-text" style="margin-bottom: 1.5rem;">${fExcerpt}</p>
+        <a href="article.html?id=${encodeURIComponent(featured.id)}" class="editorial-link">
+          ${lang === 'en' ? 'Read Full Article →' : 'সম্পূর্ণ নিবন্ধ পড়ুন →'}
+        </a>
+      </div>
+    </article>
+  `;
+
+  gridMount.innerHTML = rest.map(a => renderArticleCard(a, lang)).join('');
+}
+
+function renderArticleCard(article, lang = getLanguage()) {
+  const title = lang === 'en' ? article.titleEn : article.title;
+  const date = lang === 'en' ? article.dateEn : article.date;
+  const excerpt = lang === 'en' ? article.excerptEn : article.excerpt;
+
+  return `
+    <article class="article-card reveal">
+      <a href="article.html?id=${encodeURIComponent(article.id)}" class="article-card-media">
+        <img src="${article.image}" alt="${title}" loading="lazy" decoding="async">
+      </a>
+      <div class="article-meta">
+        <span class="article-cat">${article.category}</span>
+        <span>•</span>
+        <span>${date}</span>
+      </div>
+      <h3 class="heading-md">
+        <a href="article.html?id=${encodeURIComponent(article.id)}">${title}</a>
+      </h3>
+      <p class="body-text">${excerpt}</p>
+      <a href="article.html?id=${encodeURIComponent(article.id)}" class="editorial-link" style="align-self: flex-start;">
+        ${lang === 'en' ? 'Read →' : 'পড়ুন →'}
+      </a>
+    </article>
+  `;
+}
+
+/* ---------------- ARTICLE READING PAGE ---------------- */
+async function initArticlePage() {
+  const mount = document.getElementById('article-detail-mount');
+  if (!mount) return;
+
+  if (!cachedBlogs) cachedBlogs = await getPublicBlogs();
+  const lang = getLanguage();
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  const article = cachedBlogs.find(a => a.id === id) || cachedBlogs[0];
+  const others = cachedBlogs.filter(a => a.id !== article.id).slice(0, 3);
+
+  const title = lang === 'en' ? article.titleEn : article.title;
+  const date = lang === 'en' ? article.dateEn : article.date;
+  const readTime = lang === 'en' ? article.readTimeEn : article.readTime;
+  const excerpt = lang === 'en' ? article.excerptEn : article.excerpt;
+  const htmlBody = lang === 'en' ? article.contentHtmlEn : article.contentHtmlBn;
+  const paragraphs = lang === 'en' ? article.contentEn : article.content;
+  const quote = lang === 'en' ? article.quoteEn : article.quote;
+
+  document.title = `${title} | Nirman Bangla Studio`;
+
+  mount.innerHTML = `
+    <section class="page-hero">
+      <div class="container container--narrow">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <a href="journal.html">Journal</a>
+          <span>/</span>
+          <span>${article.category}</span>
+        </div>
+        ${article.isDemo ? '<span class="demo-badge" style="margin-bottom: 1rem;">Demonstration Article</span>' : ''}
+        <div class="article-meta" style="margin-bottom: 1rem;">
+          <span class="article-cat">${article.category}</span>
+          <span>•</span>
+          <span>${date}</span>
+          <span>•</span>
+          <span>${readTime}</span>
+        </div>
+        <h1 class="heading-xl">${title}</h1>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 2.5rem;">
+      <div class="container container--narrow">
+        <div class="hero-image-frame" style="margin-bottom: 2.5rem;">
+          <img src="${article.image}" alt="${title}">
+        </div>
+
+        <div class="article-prose">
+          <p class="body-lead" style="color: var(--text-primary); font-weight: 500; margin-bottom: 1.75rem;">
+            ${excerpt}
+          </p>
+          ${htmlBody ? htmlBody : paragraphs.map(para => `<p>${para}</p>`).join('')}
+          ${quote ? `<blockquote>“${quote}”</blockquote>` : ''}
+        </div>
+
+        <div style="margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border-hairline); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+          <a href="journal.html" class="editorial-link">
+            ${lang === 'en' ? '← Back to Journal' : '← জার্নালে ফিরে যান'}
+          </a>
+          <a href="consultation.html" class="btn btn--primary btn--sm">
+            ${lang === 'en' ? 'Book a Consultation' : 'প্রকল্প নিয়ে পরামর্শ করুন'}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="en-label">More From Journal</span>
+            <h2 class="heading-lg" style="margin-top: 0.5rem;">
+              ${lang === 'en' ? 'More Articles' : 'আরও পড়ুন'}
+            </h2>
+          </div>
+        </div>
+        <div class="journal-grid">
+          ${others.map(a => renderArticleCard(a, lang)).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+/* ---------------- LEGAL PAGES CMS SYNC ---------------- */
+async function initLegalCmsPage() {
+  const path = window.location.pathname;
+  let pageId = null;
+  if (path.includes('privacy')) pageId = 'privacy';
+  else if (path.includes('terms')) pageId = 'terms';
+  else if (path.includes('disclaimer')) pageId = 'disclaimer';
+  else if (path.includes('cookies')) pageId = 'cookies';
+  if (!pageId) return;
+
+  const docData = await getPublicLegalPage(pageId);
+  if (!docData) return;
+
+  const lang = getLanguage();
+  const content = lang === 'en' ? docData.contentEn : docData.contentBn;
+  const container = document.querySelector('.legal-content .container');
+  if (container && content) {
+    container.innerHTML = `<div class="legal-section"><div class="article-prose">${content}</div></div>`;
+  }
+}
+
+/* ---------------- CONSULTATION BOOKING PAGE ---------------- */
+function initConsultationPage() {
+  const form = document.getElementById('consultation-form');
+  const successBox = document.getElementById('consultation-success');
+  const resetBtn = document.getElementById('consultation-reset');
+  if (!form || !successBox) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const preselectedService = params.get('service');
+  const serviceSelect = document.getElementById('requiredService');
+  if (preselectedService && serviceSelect) {
+    Array.from(serviceSelect.options).forEach(opt => {
+      if (opt.value === preselectedService) opt.selected = true;
+    });
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const lang = getLanguage();
+    let isValid = true;
+
+    const requiredFields = [
+      { id: 'fullName', msgBn: 'অনুগ্রহ করে আপনার পূর্ণ নাম লিখুন।', msgEn: 'Please enter your full name.' },
+      { id: 'mobileNumber', msgBn: 'সঠিক মোবাইল নম্বর প্রদান করুন (যেমন: 01XXXXXXXXX)।', msgEn: 'Please provide a valid mobile number (e.g., 01XXXXXXXXX).' },
+      { id: 'projectLocation', msgBn: 'প্রকল্পের অবস্থান উল্লেখ করুন।', msgEn: 'Please enter your project location.' },
+      { id: 'requiredService', msgBn: 'একটি সেবা নির্বাচন করুন।', msgEn: 'Please select a required service.' },
+      { id: 'projectType', msgBn: 'প্রকল্পের ধরন নির্বাচন করুন।', msgEn: 'Please select a project type.' },
+      { id: 'projectDescription', msgBn: 'প্রকল্প সম্পর্কে সংক্ষিপ্ত বিবরণ লিখুন।', msgEn: 'Please provide a brief project description.' }
+    ];
+
+    requiredFields.forEach(({ id, msgBn, msgEn }) => {
+      const input = document.getElementById(id);
+      const errEl = document.getElementById(`${id}-error`);
+      const val = input.value.trim();
+
+      let fieldValid = val.length > 0;
+      if (id === 'mobileNumber' && fieldValid) {
+        fieldValid = /^(\+?88)?01[3-9]\d{8}$/.test(val.replace(/[\s-]/g, ''));
+      }
+
+      if (!fieldValid) {
+        isValid = false;
+        input.classList.add('is-invalid');
+        if (errEl) errEl.textContent = lang === 'en' ? msgEn : msgBn;
+      } else {
+        input.classList.remove('is-invalid');
+        if (errEl) errEl.textContent = '';
+      }
+    });
+
+    if (!isValid) return;
+
+    const formData = {
+      fullName: document.getElementById('fullName').value.trim(),
+      mobileNumber: document.getElementById('mobileNumber').value.trim(),
+      email: document.getElementById('emailAddress').value.trim(),
+      projectLocation: document.getElementById('projectLocation').value.trim(),
+      requiredService: document.getElementById('requiredService').value,
+      projectType: document.getElementById('projectType').value,
+      estimatedBudget: document.getElementById('estimatedBudget').value.trim(),
+      preferredDate: document.getElementById('preferredDate').value,
+      projectDescription: document.getElementById('projectDescription').value.trim()
+    };
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+
+    const summaryEl = document.getElementById('success-summary-text');
+
+    if (isFirebaseConfigured()) {
+      try {
+        await submitPublicInquiry(formData);
+        if (summaryEl) {
+          summaryEl.textContent = lang === 'en'
+            ? `Thank you, ${formData.fullName}. Your consultation inquiry for "${formData.requiredService}" has been saved and our team will contact you shortly.`
+            : `ধন্যবাদ ${formData.fullName}। "${formData.requiredService}" সংক্রান্ত আপনার পরামর্শ অনুরোধটি সফলভাবে জমা হয়েছে। শীঘ্রই আমাদের টিম যোগাযোগ করবে।`;
+        }
+        form.style.display = 'none';
+        successBox.classList.add('is-visible');
+        successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        alert((lang === 'en' ? 'Submission failed: ' : 'জমা দিতে সমস্যা হয়েছে: ') + err.message);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    } else {
+      if (summaryEl) {
+        summaryEl.textContent = lang === 'en'
+          ? `Thank you, ${formData.fullName}. Your consultation details for "${formData.requiredService}" have been received.`
+          : `ধন্যবাদ ${formData.fullName}। "${formData.requiredService}" সংক্রান্ত আপনার পরামর্শ অনুরোধটি গৃহীত হয়েছে।`;
+      }
+      submitBtn.disabled = false;
+      form.style.display = 'none';
+      successBox.classList.add('is-visible');
+      successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    form.reset();
+    form.style.display = 'grid';
+    successBox.classList.remove('is-visible');
+  });
+}

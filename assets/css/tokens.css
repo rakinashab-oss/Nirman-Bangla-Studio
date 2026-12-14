@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Nirman Bangla Studio — Design Tokens
+   Kinfolk Editorial Gallery Color System
+   ========================================================================== */
+
+:root {
+  /* Kinfolk Editorial Gallery Foundation Palette */
+  --kinfolk-ivory: #F5F2EA;
+  --kinfolk-cream: #EAE5DA;
+  --kinfolk-sand: #D8CDBB;
+  --kinfolk-taupe: #A89B89;
+  --kinfolk-warm-grey: #827C73;
+  --kinfolk-charcoal: #292824;
+  --kinfolk-olive-grey: #777765;
+  --kinfolk-brown: #8C7865;
+  --kinfolk-white: #FFFFFF;
+
+  /* Semantic Surface Tokens */
+  --bg-primary: var(--kinfolk-ivory);     /* #F5F2EA — Main background */
+  --bg-secondary: var(--kinfolk-cream);   /* #EAE5DA — Alternating sections */
+  --bg-tertiary: var(--kinfolk-sand);     /* #D8CDBB — Subtle tonal variation */
+  --bg-elevated: var(--kinfolk-ivory);    /* Calm editorial container surface */
+  --bg-pure: var(--kinfolk-white);        /* #FFFFFF — Pure white accents */
+  --bg-dark: var(--kinfolk-charcoal);     /* #292824 — Footer & dark CTA bands */
+  --bg-dark-elevated: #22211E;
+
+  /* Semantic Typography Tokens */
+  --text-primary: var(--kinfolk-charcoal);      /* #292824 — Primary headings & text */
+  --text-secondary: var(--kinfolk-warm-grey);   /* #827C73 — Secondary descriptions */
+  --text-muted: var(--kinfolk-olive-grey);      /* #777765 — Captions & metadata */
+  --text-inverse: var(--kinfolk-ivory);         /* #F5F2EA — Text on dark surfaces */
+  --text-inverse-muted: var(--kinfolk-taupe);   /* #A89B89 — Muted text on dark */
+
+  /* Editorial Accent Tokens */
+  --accent: var(--kinfolk-brown);               /* #8C7865 — Muted Brown */
+  --accent-hover: var(--kinfolk-olive-grey);    /* #777765 — Olive Grey */
+  --accent-subtle: rgba(140, 120, 101, 0.12);
+  --accent-border: rgba(140, 120, 101, 0.28);
+
+  /* Tonal & Hairline Borders */
+  --border-hairline: rgba(41, 40, 36, 0.12);
+  --border-strong: rgba(41, 40, 36, 0.30);
+  --border-inverse: rgba(245, 242, 234, 0.16);
+  --border-inverse-strong: rgba(245, 242, 234, 0.35);
+
+  /* Header & Overlay Surfaces */
+  --header-bg: rgba(245, 242, 234, 0.94);
+  --header-bg-scrolled: rgba(245, 242, 234, 0.98);
+  --lightbox-bg: rgba(41, 40, 36, 0.96);
+  --overlay-dark: rgba(41, 40, 36, 0.80);
+  --grid-line: rgba(41, 40, 36, 0.05);
+
+  /* Status Colors (Muted Editorial) */
+  --status-success: var(--kinfolk-olive-grey);
+  --status-error: #8C3B32;
+
+  /* Typography */
+  --font-bn: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+  --font-en: 'Manrope', system-ui, -apple-system, sans-serif;
+
+  /* Type Scale (Fluid Mobile-First) */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1.03125rem; /* 16.5px — optimal for Bengali readability */
+  --text-lg: 1.1875rem;    /* 19px */
+  --text-xl: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 2.6vw, 2.125rem);
+  --text-3xl: clamp(1.875rem, 3.6vw, 3rem);
+  --text-hero: clamp(2.15rem, 4.8vw, 4.125rem);
+
+  /* Spacing Scale */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --space-section: clamp(4.5rem, 8vw, 8.5rem);
+
+  /* Layout */
+  --container-max: 1360px;
+  --container-narrow: 920px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --nav-height: 82px;
+
+  /* Architectural Geometry */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+
+  /* Motion */
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 220ms var(--ease-architectural);
+  --transition-base: 380ms var(--ease-architectural);
+  --transition-slow: 640ms var(--ease-architectural);
+}

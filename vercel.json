@@ -1,0 +1,23 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin/dashboard.html" },
+    { "source": "/admin/login", "destination": "/admin/login.html" },
+    { "source": "/admin/dashboard", "destination": "/admin/dashboard.html" },
+    { "source": "/admin/projects", "destination": "/admin/projects.html" },
+    { "source": "/admin/projects/create", "destination": "/admin/projects/create.html" },
+    { "source": "/admin/projects/edit", "destination": "/admin/projects/edit.html" },
+    { "source": "/admin/blogs", "destination": "/admin/blogs.html" },
+    { "source": "/admin/blogs/create", "destination": "/admin/blogs/create.html" },
+    { "source": "/admin/blogs/edit", "destination": "/admin/blogs/edit.html" },
+    { "source": "/admin/services", "destination": "/admin/services.html" },
+    { "source": "/admin/inquiries", "destination": "/admin/inquiries.html" },
+    { "source": "/admin/settings", "destination": "/admin/settings.html" },
+    { "source": "/admin/settings/website", "destination": "/admin/settings/website.html" },
+    { "source": "/admin/settings/contact", "destination": "/admin/settings/contact.html" },
+    { "source": "/admin/settings/social", "destination": "/admin/settings/social.html" },
+    { "source": "/admin/settings/legal", "destination": "/admin/settings/legal.html" },
+    { "source": "/admin/profile", "destination": "/admin/profile.html" }
+  ]
+}

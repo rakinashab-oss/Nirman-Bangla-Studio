@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Article | Nirman Bangla Studio CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-mount"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title">Edit Article</h1>
+            <p class="admin-page-sub">Update article content, SEO metadata, and publication status.</p>
+          </div>
+          <a href="/admin/blogs.html" class="btn btn--outline">← Back to Journal</a>
+        </div>
+
+        <form id="blog-form">
+          <div class="panel">
+            <div class="panel-head"><h2 class="panel-title">Article Details</h2></div>
+            <div class="form-grid form-grid--2">
+              <div class="form-field">
+                <label class="form-label" for="titleBn">Blog Title (Bengali) *</label>
+                <input type="text" id="titleBn" class="form-input bn" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="titleEn">Blog Title (English) *</label>
+                <input type="text" id="titleEn" class="form-input" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="slug">Slug</label>
+                <input type="text" id="slug" class="form-input">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="category">Category</label>
+                <select id="category" class="form-select">
+                  <option value="Architecture">Architecture</option>
+                  <option value="Engineering">Engineering</option>
+                  <option value="Interior Design">Interior Design</option>
+                  <option value="Visualization">Visualization</option>
+                  <option value="Construction">Construction</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="author">Author</label>
+                <input type="text" id="author" class="form-input">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="publishedDate">Publication Date</label>
+                <input type="date" id="publishedDate" class="form-input">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="tags">Tags (comma separated)</label>
+                <input type="text" id="tags" class="form-input">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="status">Status</label>
+                <select id="status" class="form-select">
+                  <option value="draft">Draft</option>
+                  <option value="published">Published</option>
+                </select>
+              </div>
+              <div class="form-field form-field--full">
+                <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;">
+                  <input type="checkbox" id="featured">
+                  <span><strong>Featured Article</strong> — Pin to top of Journal</span>
+                </label>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="excerptBn">Short Excerpt (Bengali)</label>
+                <textarea id="excerptBn" rows="3" class="form-textarea bn"></textarea>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="excerptEn">Short Excerpt (English)</label>
+                <textarea id="excerptEn" rows="3" class="form-textarea"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2 class="panel-title">Main Article Content (Bengali)</h2></div>
+            <div class="rte-wrapper">
+              <div class="rte-toolbar" id="rte-toolbar-bn">
+                <button type="button" class="rte-btn" data-cmd="formatBlock" data-val="H2">H2</button>
+                <button type="button" class="rte-btn" data-cmd="formatBlock" data-val="H3">H3</button>
+                <button type="button" class="rte-btn" data-cmd="formatBlock" data-val="P">P</button>
+                <button type="button" class="rte-btn" data-cmd="bold">B</button>
+                <button type="button" class="rte-btn" data-cmd="italic">I</button>
+                <button type="button" class="rte-btn" data-cmd="insertUnorderedList">• List</button>
+                <button type="button" class="rte-btn" data-cmd="insertOrderedList">1. List</button>
+                <button type="button" class="rte-btn" data-cmd="formatBlock" data-val="BLOCKQUOTE">“Quote”</button>
+                <button type="button" class="rte-btn" data-cmd="createLink">Link</button>
+                <button type="button" class="rte-btn" data-cmd="insertImage">Image</button>
+              </div>
+              <div id="contentBn" class="rte-editor bn" contenteditable="true"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2 class="panel-title">Main Article Content (English)</h2></div>
+            <div class="rte-wrapper">
+              <div class="rte-toolbar" id="rte-toolbar-en">
+                <button type="button" class="rte-btn" data-cmd="formatBlock" data-val="H2">H2</button>
+                <button type="button" class="rte-btn" data-cmd="formatBlock" data-val="H3">H3</button>
+                <button type="button" class="rte-btn" data-cmd="formatBlock" data-val="P">P</button>
+                <button type="button" class="rte-btn" data-cmd="bold">B</button>
+                <button type="button" class="rte-btn" data-cmd="italic">I</button>
+                <button type="button" class="rte-btn" data-cmd="insertUnorderedList">• List</button>
+                <button type="button" class="rte-btn" data-cmd="insertOrderedList">1. List</button>
+                <button type="button" class="rte-btn" data-cmd="formatBlock" data-val="BLOCKQUOTE">“Quote”</button>
+                <button type="button" class="rte-btn" data-cmd="createLink">Link</button>
+                <button type="button" class="rte-btn" data-cmd="insertImage">Image</button>
+              </div>
+              <div id="contentEn" class="rte-editor" contenteditable="true"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2 class="panel-title">Featured Image &amp; SEO</h2></div>
+            <div class="form-grid form-grid--2">
+              <div class="form-field">
+                <label class="form-label">Upload Featured Image</label>
+                <input type="file" id="featured-file-input" accept="image/jpeg,image/png,image/webp" class="form-input">
+                <input type="url" id="featuredImageUrl" class="form-input" placeholder="Or paste image URL..." style="margin-top:0.5rem;">
+                <div id="featured-preview"></div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="seoTitle">SEO Title</label>
+                <input type="text" id="seoTitle" class="form-input" style="margin-bottom:0.75rem;">
+                <label class="form-label" for="seoDescription">SEO Meta Description</label>
+                <textarea id="seoDescription" rows="3" class="form-textarea"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:0.75rem;justify-content:flex-end;">
+            <a href="/admin/blogs.html" class="btn btn--outline">Cancel</a>
+            <button type="submit" id="save-blog-btn" class="btn btn--primary">Update Article</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initBlogFormPage } from '/admin/assets/js/blogs-form.js';
+    initBlogFormPage('edit');
+  </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Profile | Nirman Bangla Studio CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-mount"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title">Admin Profile &amp; Security</h1>
+            <p class="admin-page-sub">Manage your account display name, profile photo, and Firebase password.</p>
+          </div>
+        </div>
+
+        <div class="form-grid form-grid--2">
+          <form id="profile-form" class="panel">
+            <div class="panel-head"><h2 class="panel-title">Account Information</h2></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label">Email Address</label>
+                <input type="email" id="prof-email" class="form-input" disabled>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="prof-name">Display Name</label>
+                <input type="text" id="prof-name" class="form-input" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="prof-photo">Profile Image URL</label>
+                <input type="url" id="prof-photo" class="form-input" placeholder="https://...">
+              </div>
+              <div>
+                <button type="submit" class="btn btn--primary">Update Profile</button>
+              </div>
+            </div>
+          </form>
+
+          <form id="password-form" class="panel">
+            <div class="panel-head"><h2 class="panel-title">Change Password</h2></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="curr-pwd">Current Password</label>
+                <input type="password" id="curr-pwd" class="form-input" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="new-pwd">New Password (min 6 chars)</label>
+                <input type="password" id="new-pwd" class="form-input" minlength="6" required>
+              </div>
+              <div>
+                <button type="submit" class="btn btn--outline">Update Password</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module">
+    import { requireAdminAuth, updateAdminProfileInfo, changeAdminPassword } from '/assets/js/firebase/auth-guard.js';
+    import { setRecord } from '/assets/js/firebase/db.js';
+    import { initAdminShell, showToast } from '/admin/assets/js/admin-shell.js';
+
+    const admin = await requireAdminAuth();
+    if (admin) {
+      initAdminShell({
+        activeKey: 'profile',
+        breadcrumbs: [{ label: 'Admin', href: '/admin/dashboard.html' }, { label: 'Profile' }],
+        adminUser: admin
+      });
+      document.getElementById('prof-email').value = admin.email || '';
+      document.getElementById('prof-name').value = admin.displayName || '';
+      document.getElementById('prof-photo').value = admin.photoURL || '';
+    }
+
+    document.getElementById('profile-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = document.getElementById('prof-name').value.trim();
+      const photo = document.getElementById('prof-photo').value.trim();
+      try {
+        await updateAdminProfileInfo(name, photo);
+        await setRecord('admins', admin.uid, { name, photoURL: photo }, admin.uid);
+        showToast('Profile updated.');
+      } catch (err) { showToast(err.message, 'error'); }
+    });
+
+    document.getElementById('password-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        await changeAdminPassword(
+          document.getElementById('curr-pwd').value,
+          document.getElementById('new-pwd').value
+        );
+        document.getElementById('password-form').reset();
+        showToast('Password changed successfully.');
+      } catch (err) { showToast(err.message, 'error'); }
+    });
+  </script>
+</body>
+</html>

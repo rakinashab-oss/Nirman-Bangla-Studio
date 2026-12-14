@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Nirman Bangla Studio CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-mount"></div>
+
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title">Studio Overview</h1>
+            <p class="admin-page-sub">Live content metrics, recent activity, and quick management actions.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <a href="/admin/projects/create.html" class="btn btn--primary btn--sm">+ Add New Project</a>
+            <a href="/admin/blogs/create.html" class="btn btn--outline btn--sm">+ Write New Blog</a>
+            <a href="/admin/inquiries.html" class="btn btn--outline btn--sm">View Inquiries</a>
+            <a href="/admin/settings/website.html" class="btn btn--outline btn--sm">Website Settings</a>
+          </div>
+        </div>
+
+        <section class="stats-grid" id="stats-grid">
+          <div class="stat-card"><div class="stat-label">Total Projects</div><div class="stat-value" id="stat-projects-total">—</div></div>
+          <div class="stat-card"><div class="stat-label">Published Projects</div><div class="stat-value" id="stat-projects-pub">—</div></div>
+          <div class="stat-card"><div class="stat-label">Draft Projects</div><div class="stat-value" id="stat-projects-draft">—</div></div>
+          <div class="stat-card"><div class="stat-label">Total Blog Posts</div><div class="stat-value" id="stat-blogs-total">—</div></div>
+          <div class="stat-card"><div class="stat-label">Published Blogs</div><div class="stat-value" id="stat-blogs-pub">—</div></div>
+          <div class="stat-card"><div class="stat-label">New Inquiries</div><div class="stat-value" id="stat-inq-new">—</div></div>
+          <div class="stat-card"><div class="stat-label">Pending Inquiries</div><div class="stat-value" id="stat-inq-pending">—</div></div>
+          <div class="stat-card"><div class="stat-label">Completed Inquiries</div><div class="stat-value" id="stat-inq-done">—</div></div>
+        </section>
+
+        <div class="form-grid form-grid--2">
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Latest Inquiries</h2>
+              <a href="/admin/inquiries.html" class="btn btn--outline btn--sm">All Inquiries →</a>
+            </div>
+            <div id="recent-inquiries-mount" class="loading-state">Loading inquiries...</div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Recently Updated Projects</h2>
+              <a href="/admin/projects.html" class="btn btn--outline btn--sm">All Projects →</a>
+            </div>
+            <div id="recent-projects-mount" class="loading-state">Loading projects...</div>
+          </section>
+
+          <section class="panel form-field--full">
+            <div class="panel-head">
+              <h2 class="panel-title">Recent Journal Articles</h2>
+              <a href="/admin/blogs.html" class="btn btn--outline btn--sm">All Blogs →</a>
+            </div>
+            <div id="recent-blogs-mount" class="loading-state">Loading articles...</div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { orderBy } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+    import { requireAdminAuth } from '/assets/js/firebase/auth-guard.js';
+    import { fetchCollection, formatTimestamp } from '/assets/js/firebase/db.js';
+    import { initAdminShell, showToast } from '/admin/assets/js/admin-shell.js';
+
+    const admin = await requireAdminAuth();
+    if (admin) {
+      initAdminShell({
+        activeKey: 'dashboard',
+        breadcrumbs: [{ label: 'Admin' }, { label: 'Dashboard' }],
+        adminUser: admin
+      });
+      loadDashboardData();
+    }
+
+    async function loadDashboardData() {
+      try {
+        const [projRes, blogRes, inqRes] = await Promise.all([
+          fetchCollection('projects', { constraints: [orderBy('updatedAt', 'desc')], pageSize: 100 }),
+          fetchCollection('blogs', { constraints: [orderBy('updatedAt', 'desc')], pageSize: 100 }),
+          fetchCollection('inquiries', { constraints: [orderBy('createdAt', 'desc')], pageSize: 100 })
+        ]);
+
+        const projects = projRes.items;
+        const blogs = blogRes.items;
+        const inquiries = inqRes.items;
+
+        document.getElementById('stat-projects-total').textContent = projects.length;
+        document.getElementById('stat-projects-pub').textContent = projects.filter(p => p.status === 'published').length;
+        document.getElementById('stat-projects-draft').textContent = projects.filter(p => p.status !== 'published').length;
+
+        document.getElementById('stat-blogs-total').textContent = blogs.length;
+        document.getElementById('stat-blogs-pub').textContent = blogs.filter(b => b.status === 'published').length;
+
+        const newInq = inquiries.filter(i => i.status === 'new').length;
+        const pendingInq = inquiries.filter(i => i.status === 'contacted' || i.status === 'in_progress').length;
+        const doneInq = inquiries.filter(i => i.status === 'completed').length;
+
+        document.getElementById('stat-inq-new').textContent = newInq;
+        document.getElementById('stat-inq-pending').textContent = pendingInq;
+        document.getElementById('stat-inq-done').textContent = doneInq;
+
+        const badge = document.getElementById('nav-inquiry-badge');
+        if (badge && newInq > 0) {
+          badge.textContent = newInq;
+          badge.style.display = 'inline-block';
+        }
+
+        renderRecentInquiries(inquiries.slice(0, 5));
+        renderRecentProjects(projects.slice(0, 5));
+        renderRecentBlogs(blogs.slice(0, 5));
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to load dashboard data: ' + err.message, 'error');
+      }
+    }
+
+    function renderRecentInquiries(list) {
+      const mount = document.getElementById('recent-inquiries-mount');
+      if (!list.length) {
+        mount.className = 'empty-state';
+        mount.textContent = 'No client inquiries submitted yet.';
+        return;
+      }
+      mount.className = 'table-wrap';
+      mount.innerHTML = `
+        <table class="data-table">
+          <thead><tr><th>Client</th><th>Service</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody>
+            ${list.map(i => `
+              <tr>
+                <td><strong>${i.fullName || '—'}</strong><br><small style="color:var(--text-muted)">${i.mobileNumber || ''}</small></td>
+                <td>${i.requiredService || '—'}</td>
+                <td><span class="badge badge--${i.status || 'new'}">${i.status || 'new'}</span></td>
+                <td>${formatTimestamp(i.createdAt)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderRecentProjects(list) {
+      const mount = document.getElementById('recent-projects-mount');
+      if (!list.length) {
+        mount.className = 'empty-state';
+        mount.textContent = 'No projects created yet.';
+        return;
+      }
+      mount.className = 'table-wrap';
+      mount.innerHTML = `
+        <table class="data-table">
+          <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Updated</th></tr></thead>
+          <tbody>
+            ${list.map(p => `
+              <tr>
+                <td><a href="/admin/projects/edit.html?id=${encodeURIComponent(p.id)}"><strong>${p.titleEn || p.titleBn || 'Untitled'}</strong></a></td>
+                <td>${p.category || '—'}</td>
+                <td><span class="badge badge--${p.status || 'draft'}">${p.status || 'draft'}</span></td>
+                <td>${formatTimestamp(p.updatedAt)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderRecentBlogs(list) {
+      const mount = document.getElementById('recent-blogs-mount');
+      if (!list.length) {
+        mount.className = 'empty-state';
+        mount.textContent = 'No blog posts written yet.';
+        return;
+      }
+      mount.className = 'table-wrap';
+      mount.innerHTML = `
+        <table class="data-table">
+          <thead><tr><th>Title</th><th>Category</th><th>Author</th><th>Status</th><th>Updated</th></tr></thead>
+          <tbody>
+            ${list.map(b => `
+              <tr>
+                <td><a href="/admin/blogs/edit.html?id=${encodeURIComponent(b.id)}"><strong>${b.titleEn || b.titleBn || 'Untitled'}</strong></a></td>
+                <td>${b.category || '—'}</td>
+                <td>${b.author || 'Studio Editorial'}</td>
+                <td><span class="badge badge--${b.status || 'draft'}">${b.status || 'draft'}</span></td>
+                <td>${formatTimestamp(b.updatedAt)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+  </script>
+</body>
+</html>

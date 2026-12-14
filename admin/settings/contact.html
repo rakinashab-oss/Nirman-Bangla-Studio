@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Settings | Nirman Bangla Studio CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-mount"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title">Contact Settings</h1>
+            <p class="admin-page-sub">Manage phone numbers, WhatsApp, email, and regional location.</p>
+          </div>
+          <a href="/admin/settings.html" class="btn btn--outline">← Settings</a>
+        </div>
+
+        <form id="contact-settings-form" class="panel">
+          <div class="form-grid form-grid--2">
+            <div class="form-field"><label class="form-label">Business Name</label><input type="text" id="businessName" class="form-input" value="Nirman Bangla Studio" required></div>
+            <div class="form-field"><label class="form-label">Location</label><input type="text" id="location" class="form-input" value="Jashore, Khulna, Bangladesh, 7400" required></div>
+            <div class="form-field"><label class="form-label">Primary Phone</label><input type="text" id="phone" class="form-input" value="01310-512471" required></div>
+            <div class="form-field"><label class="form-label">WhatsApp Number</label><input type="text" id="whatsapp" class="form-input" value="+8801310512471" required></div>
+            <div class="form-field"><label class="form-label">Additional Contact</label><input type="text" id="additionalPhone" class="form-input" value="+8801844871303"></div>
+            <div class="form-field"><label class="form-label">Email Address</label><input type="email" id="email" class="form-input" value="nirmanbanglastudio@gmail.com" required></div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:1.25rem;">
+            <button type="submit" class="btn btn--primary">Save Contact Settings</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+  <script type="module">
+    import { requireAdminAuth } from '/assets/js/firebase/auth-guard.js';
+    import { fetchDocument, setRecord } from '/assets/js/firebase/db.js';
+    import { initAdminShell, showToast } from '/admin/assets/js/admin-shell.js';
+
+    const admin = await requireAdminAuth();
+    if (admin) {
+      initAdminShell({
+        activeKey: 'settings-contact',
+        breadcrumbs: [{ label: 'Admin', href: '/admin/dashboard.html' }, { label: 'Settings', href: '/admin/settings.html' }, { label: 'Contact' }],
+        adminUser: admin
+      });
+      const existing = await fetchDocument('websiteSettings', 'contact');
+      if (existing) {
+        document.getElementById('businessName').value = existing.businessName || 'Nirman Bangla Studio';
+        document.getElementById('location').value = existing.location || 'Jashore, Khulna, Bangladesh, 7400';
+        document.getElementById('phone').value = existing.phone || '01310-512471';
+        document.getElementById('whatsapp').value = existing.whatsapp || '+8801310512471';
+        document.getElementById('additionalPhone').value = existing.additionalPhone || '+8801844871303';
+        document.getElementById('email').value = existing.email || 'nirmanbanglastudio@gmail.com';
+      }
+    }
+
+    document.getElementById('contact-settings-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        await setRecord('websiteSettings', 'contact', {
+          businessName: document.getElementById('businessName').value.trim(),
+          location: document.getElementById('location').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          whatsapp: document.getElementById('whatsapp').value.trim(),
+          additionalPhone: document.getElementById('additionalPhone').value.trim(),
+          email: document.getElementById('email').value.trim()
+        }, admin.uid);
+        showToast('Contact settings saved.');
+      } catch (err) { showToast(err.message, 'error'); }
+    });
+  </script>
+</body>
+</html>

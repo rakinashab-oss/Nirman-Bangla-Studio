@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal &amp; Blogs CMS | Nirman Bangla Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-mount"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title">Journal &amp; Blog CMS</h1>
+            <p class="admin-page-sub">Write, edit, and publish bilingual architectural articles.</p>
+          </div>
+          <a href="/admin/blogs/create.html" class="btn btn--primary">+ Write New Article</a>
+        </div>
+
+        <section class="panel">
+          <div class="toolbar">
+            <input type="search" id="blog-search" class="form-input" placeholder="Search articles..." style="max-width:260px;">
+            <select id="blog-category" class="form-select" style="max-width:190px;">
+              <option value="all">All Categories</option>
+              <option value="Architecture">Architecture</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Interior Design">Interior Design</option>
+              <option value="Visualization">Visualization</option>
+              <option value="Construction">Construction</option>
+            </select>
+            <select id="blog-status" class="form-select" style="max-width:160px;">
+              <option value="all">All Status</option>
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+            </select>
+            <select id="blog-sort" class="form-select" style="max-width:160px;">
+              <option value="desc">Newest First</option>
+              <option value="asc">Oldest First</option>
+            </select>
+          </div>
+
+          <div id="blogs-table-mount" class="loading-state">Loading articles...</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { orderBy } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+    import { requireAdminAuth } from '/assets/js/firebase/auth-guard.js';
+    import { fetchCollection, deleteRecord, formatTimestamp } from '/assets/js/firebase/db.js';
+    import { initAdminShell, showToast, confirmDialog } from '/admin/assets/js/admin-shell.js';
+
+    const admin = await requireAdminAuth();
+    let allBlogs = [];
+
+    if (admin) {
+      initAdminShell({
+        activeKey: 'blogs',
+        breadcrumbs: [{ label: 'Admin', href: '/admin/dashboard.html' }, { label: 'Journal / Blogs' }],
+        adminUser: admin
+      });
+      await loadBlogs();
+    }
+
+    async function loadBlogs() {
+      const mount = document.getElementById('blogs-table-mount');
+      try {
+        const res = await fetchCollection('blogs', { constraints: [orderBy('createdAt', 'desc')], pageSize: 150 });
+        allBlogs = res.items;
+        renderTable();
+      } catch (err) {
+        mount.className = 'empty-state';
+        mount.textContent = 'Error loading blogs: ' + err.message;
+      }
+    }
+
+    function renderTable() {
+      const mount = document.getElementById('blogs-table-mount');
+      const q = document.getElementById('blog-search').value.trim().toLowerCase();
+      const cat = document.getElementById('blog-category').value;
+      const st = document.getElementById('blog-status').value;
+      const sort = document.getElementById('blog-sort').value;
+
+      let list = allBlogs.filter(b => {
+        const matchQ = !q || (b.titleBn || '').toLowerCase().includes(q) || (b.titleEn || '').toLowerCase().includes(q);
+        const matchCat = cat === 'all' || b.category === cat;
+        const matchSt = st === 'all' || b.status === st;
+        return matchQ && matchCat && matchSt;
+      });
+      if (sort === 'asc') list = [...list].reverse();
+
+      if (!list.length) {
+        mount.className = 'empty-state';
+        mount.textContent = 'No articles found.';
+        return;
+      }
+
+      mount.className = 'table-wrap';
+      mount.innerHTML = `
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Author</th>
+              <th>Status</th>
+              <th>Published</th>
+              <th>Updated</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(b => `
+              <tr>
+                <td><img src="${b.featuredImage || '/assets/images/hero-architecture.jpg'}" alt="" class="thumb-cell"></td>
+                <td>
+                  <strong class="bn">${b.titleBn || b.titleEn || 'Untitled'}</strong><br>
+                  <small style="color:var(--text-muted)">${b.titleEn || ''}</small>
+                </td>
+                <td>${b.category || '—'}</td>
+                <td>${b.author || 'Studio Editorial'}</td>
+                <td><span class="badge badge--${b.status || 'draft'}">${b.status || 'draft'}</span></td>
+                <td>${b.publishedDate || formatTimestamp(b.createdAt)}</td>
+                <td>${formatTimestamp(b.updatedAt)}</td>
+                <td>
+                  <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                    <a href="/admin/blogs/edit.html?id=${encodeURIComponent(b.id)}" class="btn btn--outline btn--sm">Edit</a>
+                    <a href="/article.html?id=${encodeURIComponent(b.id)}" target="_blank" class="btn btn--outline btn--sm">Preview</a>
+                    <button type="button" class="btn btn--danger btn--sm" data-del-id="${b.id}" data-del-title="${b.titleEn || b.titleBn || 'Article'}">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      mount.querySelectorAll('[data-del-id]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const ok = await confirmDialog('Delete Article', `Delete "${btn.dataset.delTitle}" permanently?`);
+          if (!ok) return;
+          try {
+            await deleteRecord('blogs', btn.dataset.delId);
+            showToast('Article deleted.');
+            await loadBlogs();
+          } catch (err) {
+            showToast('Delete failed: ' + err.message, 'error');
+          }
+        });
+      });
+    }
+
+    ['blog-search', 'blog-category', 'blog-status', 'blog-sort'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderTable);
+      document.getElementById(id).addEventListener('change', renderTable);
+    });
+  </script>
+</body>
+</html>

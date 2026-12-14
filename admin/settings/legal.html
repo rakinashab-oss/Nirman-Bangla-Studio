@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legal Pages CMS | Nirman Bangla Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-mount"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title">Legal Pages Management</h1>
+            <p class="admin-page-sub">Edit Privacy Policy, Terms &amp; Conditions, Disclaimer, and Cookie Policy (Bengali &amp; English).</p>
+          </div>
+          <a href="/admin/settings.html" class="btn btn--outline">← Settings</a>
+        </div>
+
+        <div class="panel">
+          <div class="toolbar">
+            <label class="form-label" for="legal-page-select">Select Legal Document:</label>
+            <select id="legal-page-select" class="form-select" style="max-width:280px;">
+              <option value="privacy">Privacy Policy (গোপনীয়তা নীতি)</option>
+              <option value="terms">Terms &amp; Conditions (শর্তাবলী)</option>
+              <option value="disclaimer">Disclaimer (দায়মুক্তি)</option>
+              <option value="cookies">Cookie Policy (কুকি নীতি)</option>
+            </select>
+          </div>
+
+          <form id="legal-form" class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="legal-bn">Content (Bengali HTML / Text)</label>
+              <textarea id="legal-bn" rows="8" class="form-textarea bn" placeholder="বাংলায় নীতিমালার বিবরণ লিখুন..."></textarea>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="legal-en">Content (English HTML / Text)</label>
+              <textarea id="legal-en" rows="8" class="form-textarea" placeholder="Write legal document content in English..."></textarea>
+            </div>
+            <div style="display:flex;justify-content:flex-end;">
+              <button type="submit" class="btn btn--primary">Publish Legal Page</button>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module">
+    import { requireAdminAuth } from '/assets/js/firebase/auth-guard.js';
+    import { fetchDocument, setRecord } from '/assets/js/firebase/db.js';
+    import { initAdminShell, showToast } from '/admin/assets/js/admin-shell.js';
+
+    const admin = await requireAdminAuth();
+    const selectEl = document.getElementById('legal-page-select');
+
+    if (admin) {
+      initAdminShell({
+        activeKey: 'settings-legal',
+        breadcrumbs: [{ label: 'Admin', href: '/admin/dashboard.html' }, { label: 'Settings', href: '/admin/settings.html' }, { label: 'Legal Pages' }],
+        adminUser: admin
+      });
+      loadLegalDoc();
+    }
+
+    async function loadLegalDoc() {
+      try {
+        const docData = await fetchDocument('legalPages', selectEl.value);
+        document.getElementById('legal-bn').value = docData?.contentBn || '';
+        document.getElementById('legal-en').value = docData?.contentEn || '';
+      } catch (err) { showToast(err.message, 'error'); }
+    }
+
+    selectEl.addEventListener('change', loadLegalDoc);
+
+    document.getElementById('legal-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        await setRecord('legalPages', selectEl.value, {
+          contentBn: document.getElementById('legal-bn').value.trim(),
+          contentEn: document.getElementById('legal-en').value.trim()
+        }, admin.uid);
+        showToast('Legal page updated.');
+      } catch (err) { showToast(err.message, 'error'); }
+    });
+  </script>
+</body>
+</html>

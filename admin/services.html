@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services CMS | Nirman Bangla Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-mount"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title">Services Management</h1>
+            <p class="admin-page-sub">Add, edit, reorder, and enable/disable architectural &amp; engineering services.</p>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" id="seed-services-btn" class="btn btn--outline">Seed Initial Services</button>
+            <button type="button" id="new-service-btn" class="btn btn--primary">+ Add Service</button>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div id="services-table-mount" class="loading-state">Loading services...</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Service Modal -->
+  <div class="modal-backdrop" id="service-modal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h2 style="margin:0;font-size:1.15rem;" id="service-modal-title">Add Service</h2>
+        <button type="button" id="close-service-modal" class="btn btn--outline btn--sm">×</button>
+      </div>
+      <form id="service-form" class="form-grid">
+        <input type="hidden" id="srv-id">
+        <div class="form-field">
+          <label class="form-label">Service Title (Bengali) *</label>
+          <input type="text" id="srv-titleBn" class="form-input bn" required>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Service Title (English) *</label>
+          <input type="text" id="srv-titleEn" class="form-input" required>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Short Description (Bengali)</label>
+          <textarea id="srv-shortBn" rows="2" class="form-textarea bn"></textarea>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Short Description (English)</label>
+          <textarea id="srv-shortEn" rows="2" class="form-textarea"></textarea>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Full Description (Bengali)</label>
+          <textarea id="srv-fullBn" rows="3" class="form-textarea bn"></textarea>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Full Description (English)</label>
+          <textarea id="srv-fullEn" rows="3" class="form-textarea"></textarea>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Service Image (Upload or URL)</label>
+          <input type="file" id="srv-file" accept="image/jpeg,image/png,image/webp" class="form-input">
+          <input type="url" id="srv-image" class="form-input" placeholder="/assets/images/hero-architecture.jpg" style="margin-top:0.4rem;">
+        </div>
+        <div class="form-field">
+          <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;">
+            <input type="checkbox" id="srv-enabled" checked>
+            <span>Enabled (Visible on public website)</span>
+          </label>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+          <button type="submit" class="btn btn--primary">Save Service</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { orderBy } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+    import { requireAdminAuth } from '/assets/js/firebase/auth-guard.js';
+    import { fetchCollection, createRecord, updateRecord, deleteRecord } from '/assets/js/firebase/db.js';
+    import { uploadImageToCloudinary } from '/assets/js/firebase/uploader.js';
+    import { SERVICES as DEFAULT_SERVICES } from '/assets/js/data/services.js';
+    import { initAdminShell, showToast, confirmDialog } from '/admin/assets/js/admin-shell.js';
+
+    const admin = await requireAdminAuth();
+    let servicesList = [];
+    const modal = document.getElementById('service-modal');
+
+    if (admin) {
+      initAdminShell({
+        activeKey: 'services',
+        breadcrumbs: [{ label: 'Admin', href: '/admin/dashboard.html' }, { label: 'Services' }],
+        adminUser: admin
+      });
+      await loadServices();
+    }
+
+    async function loadServices() {
+      const mount = document.getElementById('services-table-mount');
+      try {
+        const res = await fetchCollection('services', { constraints: [orderBy('order', 'asc')], pageSize: 50 });
+        servicesList = res.items;
+        renderTable();
+      } catch (err) {
+        mount.className = 'empty-state';
+        mount.textContent = 'Error loading services: ' + err.message;
+      }
+    }
+
+    function renderTable() {
+      const mount = document.getElementById('services-table-mount');
+      if (!servicesList.length) {
+        mount.className = 'empty-state';
+        mount.textContent = 'No services in Firestore yet. Click "Seed Initial Services" to import the default catalog.';
+        return;
+      }
+      mount.className = 'table-wrap';
+      mount.innerHTML = `
+        <table class="data-table">
+          <thead>
+            <tr><th>Order</th><th>Image</th><th>Title</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            ${servicesList.map((s, idx) => `
+              <tr>
+                <td>
+                  <div style="display:flex;gap:0.25rem;">
+                    <button type="button" class="btn btn--outline btn--sm" data-move="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                    <button type="button" class="btn btn--outline btn--sm" data-move="${idx}" data-dir="1" ${idx === servicesList.length - 1 ? 'disabled' : ''}>↓</button>
+                  </div>
+                </td>
+                <td><img src="${s.image || '/assets/images/hero-architecture.jpg'}" alt="" class="thumb-cell"></td>
+                <td>
+                  <strong class="bn">${s.titleBn || s.titleEn}</strong><br>
+                  <small style="color:var(--text-muted)">${s.titleEn || ''}</small>
+                </td>
+                <td>
+                  <button type="button" class="badge ${s.enabled ? 'badge--published' : 'badge--draft'}" data-toggle="${s.id}" data-enabled="${Boolean(s.enabled)}" style="cursor:pointer;">
+                    ${s.enabled ? 'Enabled' : 'Disabled'}
+                  </button>
+                </td>
+                <td>
+                  <div style="display:flex;gap:0.35rem;">
+                    <button type="button" class="btn btn--outline btn--sm" data-edit="${s.id}">Edit</button>
+                    <button type="button" class="btn btn--danger btn--sm" data-del="${s.id}" data-title="${s.titleEn}">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      mount.querySelectorAll('[data-toggle]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const next = btn.dataset.enabled !== 'true';
+          await updateRecord('services', btn.dataset.toggle, { enabled: next }, admin.uid);
+          showToast(`Service ${next ? 'enabled' : 'disabled'}.`);
+          await loadServices();
+        });
+      });
+
+      mount.querySelectorAll('[data-move]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const idx = Number(btn.dataset.move);
+          const dir = Number(btn.dataset.dir);
+          const target = servicesList[idx + dir];
+          const curr = servicesList[idx];
+          if (!target) return;
+          await Promise.all([
+            updateRecord('services', curr.id, { order: idx + dir + 1 }, admin.uid),
+            updateRecord('services', target.id, { order: idx + 1 }, admin.uid)
+          ]);
+          showToast('Service order updated.');
+          await loadServices();
+        });
+      });
+
+      mount.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = servicesList.find(x => x.id === btn.dataset.edit);
+          if (!s) return;
+          document.getElementById('service-modal-title').textContent = 'Edit Service';
+          document.getElementById('srv-id').value = s.id;
+          document.getElementById('srv-titleBn').value = s.titleBn || '';
+          document.getElementById('srv-titleEn').value = s.titleEn || '';
+          document.getElementById('srv-shortBn').value = s.shortDescBn || '';
+          document.getElementById('srv-shortEn').value = s.shortDescEn || '';
+          document.getElementById('srv-fullBn').value = s.fullDescBn || '';
+          document.getElementById('srv-fullEn').value = s.fullDescEn || '';
+          document.getElementById('srv-image').value = s.image || '';
+          document.getElementById('srv-enabled').checked = s.enabled !== false;
+          modal.classList.add('is-open');
+        });
+      });
+
+      mount.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const ok = await confirmDialog('Delete Service', `Delete "${btn.dataset.title}"?`);
+          if (!ok) return;
+          await deleteRecord('services', btn.dataset.del);
+          showToast('Service deleted.');
+          await loadServices();
+        });
+      });
+    }
+
+    document.getElementById('new-service-btn').addEventListener('click', () => {
+      document.getElementById('service-modal-title').textContent = 'Add New Service';
+      document.getElementById('service-form').reset();
+      document.getElementById('srv-id').value = '';
+      document.getElementById('srv-enabled').checked = true;
+      modal.classList.add('is-open');
+    });
+
+    document.getElementById('close-service-modal').addEventListener('click', () => modal.classList.remove('is-open'));
+
+    document.getElementById('srv-file').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const res = await uploadImageToCloudinary(file);
+        document.getElementById('srv-image').value = res.url;
+        showToast('Service image uploaded.');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('service-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const id = document.getElementById('srv-id').value;
+      const payload = {
+        titleBn: document.getElementById('srv-titleBn').value.trim(),
+        titleEn: document.getElementById('srv-titleEn').value.trim(),
+        shortDescBn: document.getElementById('srv-shortBn').value.trim(),
+        shortDescEn: document.getElementById('srv-shortEn').value.trim(),
+        fullDescBn: document.getElementById('srv-fullBn').value.trim(),
+        fullDescEn: document.getElementById('srv-fullEn').value.trim(),
+        image: document.getElementById('srv-image').value.trim() || '/assets/images/hero-architecture.jpg',
+        enabled: document.getElementById('srv-enabled').checked
+      };
+
+      try {
+        if (id) {
+          await updateRecord('services', id, payload, admin.uid);
+          showToast('Service updated.');
+        } else {
+          payload.order = servicesList.length + 1;
+          await createRecord('services', payload, admin.uid);
+          showToast('Service created.');
+        }
+        modal.classList.remove('is-open');
+        await loadServices();
+      } catch (err) {
+        showToast('Save failed: ' + err.message, 'error');
+      }
+    });
+
+    document.getElementById('seed-services-btn').addEventListener('click', async () => {
+      const ok = await confirmDialog('Seed Initial Services', 'Import the 9 default services into Firestore?');
+      if (!ok) return;
+      try {
+        for (let i = 0; i < DEFAULT_SERVICES.length; i++) {
+          const s = DEFAULT_SERVICES[i];
+          await createRecord('services', {
+            titleBn: s.bnTitle,
+            titleEn: s.enTitle,
+            shortDescBn: s.shortDesc,
+            shortDescEn: s.shortDescEn,
+            fullDescBn: s.fullDesc,
+            fullDescEn: s.fullDescEn,
+            image: '/' + s.image,
+            order: i + 1,
+            enabled: true
+          }, admin.uid);
+        }
+        showToast('Default services imported.');
+        await loadServices();
+      } catch (err) {
+        showToast('Seed failed: ' + err.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html>

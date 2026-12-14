@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects CMS | Nirman Bangla Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-mount"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title">Project Portfolio CMS</h1>
+            <p class="admin-page-sub">Manage architectural &amp; engineering projects displayed on the public website.</p>
+          </div>
+          <a href="/admin/projects/create.html" class="btn btn--primary">+ Create New Project</a>
+        </div>
+
+        <section class="panel">
+          <div class="toolbar">
+            <input type="search" id="search-input" class="form-input" placeholder="Search by title or location..." style="max-width:280px;">
+            <select id="category-filter" class="form-select" style="max-width:220px;">
+              <option value="all">All Categories</option>
+              <option value="Residential Architecture">Residential Architecture</option>
+              <option value="Commercial Architecture">Commercial Architecture</option>
+              <option value="Interior Design">Interior Design</option>
+              <option value="Structural Design">Structural Design</option>
+              <option value="Civil Engineering">Civil Engineering</option>
+              <option value="3D Visualization">3D Visualization</option>
+              <option value="Other">Other</option>
+            </select>
+            <select id="status-filter" class="form-select" style="max-width:160px;">
+              <option value="all">All Status</option>
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+            </select>
+            <select id="sort-select" class="form-select" style="max-width:160px;">
+              <option value="desc">Newest First</option>
+              <option value="asc">Oldest First</option>
+            </select>
+          </div>
+
+          <div id="projects-table-mount" class="loading-state">Loading projects...</div>
+
+          <div id="pagination-bar" style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem;font-size:0.85rem;"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { orderBy } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+    import { requireAdminAuth } from '/assets/js/firebase/auth-guard.js';
+    import { fetchCollection, deleteRecord, formatTimestamp } from '/assets/js/firebase/db.js';
+    import { initAdminShell, showToast, confirmDialog } from '/admin/assets/js/admin-shell.js';
+
+    const admin = await requireAdminAuth();
+    let allProjects = [];
+    let currentPage = 1;
+    const PAGE_SIZE = 10;
+
+    if (admin) {
+      initAdminShell({
+        activeKey: 'projects',
+        breadcrumbs: [{ label: 'Admin', href: '/admin/dashboard.html' }, { label: 'Projects' }],
+        adminUser: admin
+      });
+      await loadProjects();
+    }
+
+    async function loadProjects() {
+      const mount = document.getElementById('projects-table-mount');
+      try {
+        const res = await fetchCollection('projects', { constraints: [orderBy('createdAt', 'desc')], pageSize: 200 });
+        allProjects = res.items;
+        renderTable();
+      } catch (err) {
+        mount.className = 'empty-state';
+        mount.textContent = 'Error loading projects: ' + err.message;
+      }
+    }
+
+    function getFiltered() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const cat = document.getElementById('category-filter').value;
+      const st = document.getElementById('status-filter').value;
+      const sortDir = document.getElementById('sort-select').value;
+
+      let list = allProjects.filter(p => {
+        const matchQ = !q ||
+          (p.titleBn || '').toLowerCase().includes(q) ||
+          (p.titleEn || '').toLowerCase().includes(q) ||
+          (p.location || '').toLowerCase().includes(q);
+        const matchCat = cat === 'all' || p.category === cat;
+        const matchSt = st === 'all' || p.status === st;
+        return matchQ && matchCat && matchSt;
+      });
+
+      if (sortDir === 'asc') {
+        list = [...list].reverse();
+      }
+      return list;
+    }
+
+    function renderTable() {
+      const mount = document.getElementById('projects-table-mount');
+      const pagBar = document.getElementById('pagination-bar');
+      const filtered = getFiltered();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const slice = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
+      if (!filtered.length) {
+        mount.className = 'empty-state';
+        mount.textContent = 'No projects match your filter criteria.';
+        pagBar.innerHTML = '';
+        return;
+      }
+
+      mount.className = 'table-wrap';
+      mount.innerHTML = `
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Thumb</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Featured</th>
+              <th>Created</th>
+              <th>Updated</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${slice.map(p => `
+              <tr>
+                <td><img src="${p.coverImage || '/assets/images/hero-architecture.jpg'}" alt="" class="thumb-cell"></td>
+                <td>
+                  <strong class="bn">${p.titleBn || p.titleEn || 'Untitled'}</strong><br>
+                  <small style="color:var(--text-muted)">${p.titleEn || ''}</small>
+                </td>
+                <td>${p.category || '—'}</td>
+                <td>${p.location || '—'}</td>
+                <td><span class="badge badge--${p.status || 'draft'}">${p.status || 'draft'}</span></td>
+                <td>${p.featured ? '★ Featured' : '—'}</td>
+                <td>${formatTimestamp(p.createdAt)}</td>
+                <td>${formatTimestamp(p.updatedAt)}</td>
+                <td>
+                  <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                    <a href="/admin/projects/edit.html?id=${encodeURIComponent(p.id)}" class="btn btn--outline btn--sm">Edit</a>
+                    <a href="/project-detail.html?id=${encodeURIComponent(p.id)}" target="_blank" class="btn btn--outline btn--sm">Preview</a>
+                    <button type="button" class="btn btn--danger btn--sm" data-del-id="${p.id}" data-del-title="${p.titleEn || p.titleBn || 'Project'}">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      mount.querySelectorAll('[data-del-id]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const ok = await confirmDialog('Delete Project', `Are you sure you want to permanently delete "${btn.dataset.delTitle}"?`);
+          if (!ok) return;
+          try {
+            await deleteRecord('projects', btn.dataset.delId);
+            showToast('Project deleted successfully.');
+            await loadProjects();
+          } catch (err) {
+            showToast('Delete failed: ' + err.message, 'error');
+          }
+        });
+      });
+
+      pagBar.innerHTML = `
+        <span>Showing ${slice.length} of ${filtered.length} projects (Page ${currentPage} / ${totalPages})</span>
+        <div style="display:flex;gap:0.4rem;">
+          <button type="button" class="btn btn--outline btn--sm" id="prev-page" ${currentPage <= 1 ? 'disabled' : ''}>← Prev</button>
+          <button type="button" class="btn btn--outline btn--sm" id="next-page" ${currentPage >= totalPages ? 'disabled' : ''}>Next →</button>
+        </div>
+      `;
+      document.getElementById('prev-page')?.addEventListener('click', () => { currentPage--; renderTable(); });
+      document.getElementById('next-page')?.addEventListener('click', () => { currentPage++; renderTable(); });
+    }
+
+    ['search-input', 'category-filter', 'status-filter', 'sort-select'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => { currentPage = 1; renderTable(); });
+      document.getElementById(id).addEventListener('change', () => { currentPage = 1; renderTable(); });
+    });
+  </script>
+</body>
+</html>

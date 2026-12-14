@@ -1,0 +1,148 @@
+/**
+ * Nirman Bangla Studio — Public Website Firestore CMS Integration
+ * Fetches published projects, blogs, enabled services, settings, and legal pages
+ * with graceful fallback to static demo data when Firebase is unconfigured or empty.
+ */
+
+import { isFirebaseConfigured } from './config.js';
+import {
+  fetchPublishedProjects,
+  fetchPublishedBlogs,
+  fetchEnabledServices,
+  fetchDocument
+} from './db.js';
+import { PROJECTS as FALLBACK_PROJECTS } from '../data/projects.js';
+import { SERVICES as FALLBACK_SERVICES } from '../data/services.js';
+import { ARTICLES as FALLBACK_ARTICLES } from '../data/articles.js';
+
+function mapFirestoreProject(doc) {
+  const gallery = Array.isArray(doc.gallery) && doc.gallery.length
+    ? doc.gallery.map(g => ({
+        src: g.url || g.src || doc.coverImage,
+        caption: g.captionBn || doc.titleBn || '',
+        captionEn: g.captionEn || doc.titleEn || ''
+      }))
+    : [{ src: doc.coverImage || 'assets/images/hero-architecture.jpg', caption: doc.titleBn || '', captionEn: doc.titleEn || '' }];
+
+  return {
+    id: doc.id,
+    title: doc.titleBn || doc.titleEn || 'Untitled',
+    titleEn: doc.titleEn || doc.titleBn || 'Untitled',
+    englishSubtitle: doc.projectType || doc.category || '',
+    category: doc.category || 'Residential Architecture',
+    location: doc.location || 'Bangladesh',
+    year: doc.completionYear || '—',
+    area: doc.area || '—',
+    isDemo: false,
+    featured: Boolean(doc.featured),
+    coverImage: doc.coverImage || gallery[0]?.src || 'assets/images/hero-architecture.jpg',
+    shortDesc: doc.shortDescBn || doc.shortDescEn || '',
+    shortDescEn: doc.shortDescEn || doc.shortDescBn || '',
+    overview: doc.fullDescBn || doc.shortDescBn || '',
+    overviewEn: doc.fullDescEn || doc.shortDescEn || '',
+    concept: doc.fullDescBn || '',
+    conceptEn: doc.fullDescEn || '',
+    specs: [
+      { label: 'Project Type', value: doc.projectType || doc.category || '—' },
+      { label: 'Location', value: doc.location || '—' },
+      { label: 'Area', value: doc.area || '—' },
+      { label: 'Completion', value: doc.completionYear || '—' }
+    ],
+    gallery
+  };
+}
+
+function mapFirestoreBlog(doc) {
+  return {
+    id: doc.id,
+    title: doc.titleBn || doc.titleEn || 'Untitled',
+    titleEn: doc.titleEn || doc.titleBn || 'Untitled',
+    category: doc.category || 'Architecture',
+    date: doc.publishedDate || '',
+    dateEn: doc.publishedDate || '',
+    readTime: 'Editorial',
+    readTimeEn: 'Editorial',
+    featured: Boolean(doc.featured),
+    isDemo: false,
+    image: doc.featuredImage || 'assets/images/hero-architecture.jpg',
+    excerpt: doc.excerptBn || doc.excerptEn || '',
+    excerptEn: doc.excerptEn || doc.excerptBn || '',
+    contentHtmlBn: doc.contentHtmlBn || '',
+    contentHtmlEn: doc.contentHtmlEn || '',
+    content: [],
+    contentEn: []
+  };
+}
+
+function mapFirestoreService(doc, idx) {
+  return {
+    id: doc.id,
+    index: String(idx + 1).padStart(2, '0'),
+    enTitle: doc.titleEn || doc.titleBn || '',
+    bnTitle: doc.titleBn || doc.titleEn || '',
+    image: doc.image || 'assets/images/hero-architecture.jpg',
+    shortDesc: doc.shortDescBn || doc.shortDescEn || '',
+    shortDescEn: doc.shortDescEn || doc.shortDescBn || '',
+    fullDesc: doc.fullDescBn || doc.shortDescBn || '',
+    fullDescEn: doc.fullDescEn || doc.shortDescEn || ''
+  };
+}
+
+export async function getPublicProjects() {
+  if (!isFirebaseConfigured()) return FALLBACK_PROJECTS;
+  try {
+    const res = await fetchPublishedProjects();
+    return res.items.length ? res.items.map(mapFirestoreProject) : FALLBACK_PROJECTS;
+  } catch (err) {
+    console.warn('Firestore projects fallback:', err.message);
+    return FALLBACK_PROJECTS;
+  }
+}
+
+export async function getPublicBlogs() {
+  if (!isFirebaseConfigured()) return FALLBACK_ARTICLES;
+  try {
+    const res = await fetchPublishedBlogs();
+    return res.items.length ? res.items.map(mapFirestoreBlog) : FALLBACK_ARTICLES;
+  } catch (err) {
+    console.warn('Firestore blogs fallback:', err.message);
+    return FALLBACK_ARTICLES;
+  }
+}
+
+export async function getPublicServices() {
+  if (!isFirebaseConfigured()) return FALLBACK_SERVICES;
+  try {
+    const res = await fetchEnabledServices();
+    return res.items.length ? res.items.map(mapFirestoreService) : FALLBACK_SERVICES;
+  } catch (err) {
+    console.warn('Firestore services fallback:', err.message);
+    return FALLBACK_SERVICES;
+  }
+}
+
+export async function getPublicSettings() {
+  if (!isFirebaseConfigured()) return null;
+  try {
+    const [general, homepage, contact, social, footer] = await Promise.all([
+      fetchDocument('websiteSettings', 'general'),
+      fetchDocument('websiteSettings', 'homepage'),
+      fetchDocument('websiteSettings', 'contact'),
+      fetchDocument('websiteSettings', 'social'),
+      fetchDocument('websiteSettings', 'footer')
+    ]);
+    return { general, homepage, contact, social, footer };
+  } catch (err) {
+    console.warn('Firestore settings fallback:', err.message);
+    return null;
+  }
+}
+
+export async function getPublicLegalPage(pageId) {
+  if (!isFirebaseConfigured()) return null;
+  try {
+    return await fetchDocument('legalPages', pageId);
+  } catch {
+    return null;
+  }
+}

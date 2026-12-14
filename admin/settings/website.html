@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website &amp; Homepage Settings | Nirman Bangla Studio CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-mount"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title">Website, Homepage, About &amp; Footer</h1>
+            <p class="admin-page-sub">Control public website copy and branding without editing code.</p>
+          </div>
+          <a href="/admin/settings.html" class="btn btn--outline">← Settings</a>
+        </div>
+
+        <form id="website-settings-form">
+          <div class="panel">
+            <div class="panel-head"><h2 class="panel-title">General Settings</h2></div>
+            <div class="form-grid form-grid--2">
+              <div class="form-field"><label class="form-label">Website Name</label><input type="text" id="siteName" class="form-input" value="Nirman Bangla Studio"></div>
+              <div class="form-field"><label class="form-label">Tagline</label><input type="text" id="tagline" class="form-input" value="Let's Create Spaces That Inspire."></div>
+              <div class="form-field"><label class="form-label">Logo URL</label><input type="text" id="logoUrl" class="form-input" value="/assets/images/logo.jpg"></div>
+              <div class="form-field"><label class="form-label">Default Language</label>
+                <select id="defaultLang" class="form-select"><option value="bn">Bangla (Default)</option><option value="en">English</option></select>
+              </div>
+              <div class="form-field form-field--full"><label class="form-label">Website Meta Description</label><textarea id="siteDesc" rows="2" class="form-textarea bn"></textarea></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2 class="panel-title">Homepage Hero &amp; Sections</h2></div>
+            <div class="form-grid form-grid--2">
+              <div class="form-field"><label class="form-label">Hero Heading (Bengali)</label><input type="text" id="heroHeadingBn" class="form-input bn"></div>
+              <div class="form-field"><label class="form-label">Hero Heading (English)</label><input type="text" id="heroHeadingEn" class="form-input"></div>
+              <div class="form-field"><label class="form-label">Hero Description (Bengali)</label><textarea id="heroDescBn" rows="2" class="form-textarea bn"></textarea></div>
+              <div class="form-field"><label class="form-label">Hero Description (English)</label><textarea id="heroDescEn" rows="2" class="form-textarea"></textarea></div>
+              <div class="form-field"><label class="form-label">Hero Image (Upload or URL)</label>
+                <input type="file" id="hero-file" accept="image/jpeg,image/png,image/webp" class="form-input">
+                <input type="text" id="heroImage" class="form-input" value="/assets/images/hero-architecture.jpg" style="margin-top:0.4rem;">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Primary CTA Text</label><input type="text" id="primaryCta" class="form-input bn" style="margin-bottom:0.5rem;">
+                <label class="form-label">Secondary CTA Text</label><input type="text" id="secondaryCta" class="form-input">
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2 class="panel-title">About Page &amp; Footer</h2></div>
+            <div class="form-grid form-grid--2">
+              <div class="form-field"><label class="form-label">Studio Introduction (Bengali)</label><textarea id="aboutIntroBn" rows="3" class="form-textarea bn"></textarea></div>
+              <div class="form-field"><label class="form-label">Studio Introduction (English)</label><textarea id="aboutIntroEn" rows="3" class="form-textarea"></textarea></div>
+              <div class="form-field"><label class="form-label">Vision (Bengali)</label><textarea id="visionBn" rows="2" class="form-textarea bn"></textarea></div>
+              <div class="form-field"><label class="form-label">Mission (Bengali)</label><textarea id="missionBn" rows="2" class="form-textarea bn"></textarea></div>
+              <div class="form-field"><label class="form-label">Footer Description (Bengali)</label><textarea id="footerDescBn" rows="2" class="form-textarea bn"></textarea></div>
+              <div class="form-field"><label class="form-label">Footer Copyright Text</label><input type="text" id="copyrightText" class="form-input" value="Nirman Bangla Studio. All rights reserved. | Jashore, Bangladesh"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;">
+            <button type="submit" id="save-web-btn" class="btn btn--primary">Save Website Settings</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { requireAdminAuth } from '/assets/js/firebase/auth-guard.js';
+    import { fetchDocument, setRecord } from '/assets/js/firebase/db.js';
+    import { uploadImageToCloudinary } from '/assets/js/firebase/uploader.js';
+    import { initAdminShell, showToast } from '/admin/assets/js/admin-shell.js';
+
+    const admin = await requireAdminAuth();
+    if (admin) {
+      initAdminShell({
+        activeKey: 'settings-website',
+        breadcrumbs: [{ label: 'Admin', href: '/admin/dashboard.html' }, { label: 'Settings', href: '/admin/settings.html' }, { label: 'Website & Home' }],
+        adminUser: admin
+      });
+      loadSettings();
+    }
+
+    async function loadSettings() {
+      try {
+        const [gen, home, about, footer] = await Promise.all([
+          fetchDocument('websiteSettings', 'general'),
+          fetchDocument('websiteSettings', 'homepage'),
+          fetchDocument('websiteSettings', 'about'),
+          fetchDocument('websiteSettings', 'footer')
+        ]);
+        if (gen) {
+          document.getElementById('siteName').value = gen.siteName || 'Nirman Bangla Studio';
+          document.getElementById('tagline').value = gen.tagline || "Let's Create Spaces That Inspire.";
+          document.getElementById('logoUrl').value = gen.logoUrl || '/assets/images/logo.jpg';
+          document.getElementById('defaultLang').value = gen.defaultLang || 'bn';
+          document.getElementById('siteDesc').value = gen.siteDesc || '';
+        }
+        if (home) {
+          document.getElementById('heroHeadingBn').value = home.heroHeadingBn || '';
+          document.getElementById('heroHeadingEn').value = home.heroHeadingEn || '';
+          document.getElementById('heroDescBn').value = home.heroDescBn || '';
+          document.getElementById('heroDescEn').value = home.heroDescEn || '';
+          document.getElementById('heroImage').value = home.heroImage || '/assets/images/hero-architecture.jpg';
+          document.getElementById('primaryCta').value = home.primaryCta || '';
+          document.getElementById('secondaryCta').value = home.secondaryCta || '';
+        }
+        if (about) {
+          document.getElementById('aboutIntroBn').value = about.introBn || '';
+          document.getElementById('aboutIntroEn').value = about.introEn || '';
+          document.getElementById('visionBn').value = about.visionBn || '';
+          document.getElementById('missionBn').value = about.missionBn || '';
+        }
+        if (footer) {
+          document.getElementById('footerDescBn').value = footer.descBn || '';
+          document.getElementById('copyrightText').value = footer.copyrightText || '';
+        }
+      } catch (err) {
+        showToast('Error loading settings: ' + err.message, 'error');
+      }
+    }
+
+    document.getElementById('hero-file').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const res = await uploadImageToCloudinary(file);
+        document.getElementById('heroImage').value = res.url;
+        showToast('Hero image uploaded.');
+      } catch (err) { showToast(err.message, 'error'); }
+    });
+
+    document.getElementById('website-settings-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        await Promise.all([
+          setRecord('websiteSettings', 'general', {
+            siteName: document.getElementById('siteName').value.trim(),
+            tagline: document.getElementById('tagline').value.trim(),
+            logoUrl: document.getElementById('logoUrl').value.trim(),
+            defaultLang: document.getElementById('defaultLang').value,
+            siteDesc: document.getElementById('siteDesc').value.trim()
+          }, admin.uid),
+          setRecord('websiteSettings', 'homepage', {
+            heroHeadingBn: document.getElementById('heroHeadingBn').value.trim(),
+            heroHeadingEn: document.getElementById('heroHeadingEn').value.trim(),
+            heroDescBn: document.getElementById('heroDescBn').value.trim(),
+            heroDescEn: document.getElementById('heroDescEn').value.trim(),
+            heroImage: document.getElementById('heroImage').value.trim(),
+            primaryCta: document.getElementById('primaryCta').value.trim(),
+            secondaryCta: document.getElementById('secondaryCta').value.trim()
+          }, admin.uid),
+          setRecord('websiteSettings', 'about', {
+            introBn: document.getElementById('aboutIntroBn').value.trim(),
+            introEn: document.getElementById('aboutIntroEn').value.trim(),
+            visionBn: document.getElementById('visionBn').value.trim(),
+            missionBn: document.getElementById('missionBn').value.trim()
+          }, admin.uid),
+          setRecord('websiteSettings', 'footer', {
+            descBn: document.getElementById('footerDescBn').value.trim(),
+            copyrightText: document.getElementById('copyrightText').value.trim()
+          }, admin.uid)
+        ]);
+        showToast('Website settings saved to Firestore.');
+      } catch (err) {
+        showToast('Save failed: ' + err.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html>

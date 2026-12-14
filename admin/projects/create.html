@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Project | Nirman Bangla Studio CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-mount"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title">Create New Project</h1>
+            <p class="admin-page-sub">Add a new architectural or engineering project to Firestore.</p>
+          </div>
+          <a href="/admin/projects.html" class="btn btn--outline">← Back to Projects</a>
+        </div>
+
+        <form id="project-form">
+          <div class="panel">
+            <div class="panel-head"><h2 class="panel-title">Bilingual Titles &amp; Metadata</h2></div>
+            <div class="form-grid form-grid--2">
+              <div class="form-field">
+                <label class="form-label" for="titleBn">Project Title (Bengali) *</label>
+                <input type="text" id="titleBn" class="form-input bn" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="titleEn">Project Title (English) *</label>
+                <input type="text" id="titleEn" class="form-input" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="slug">Slug / URL</label>
+                <input type="text" id="slug" class="form-input" placeholder="auto-generated-from-title">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="category">Project Category *</label>
+                <select id="category" class="form-select" required>
+                  <option value="Residential Architecture">Residential Architecture</option>
+                  <option value="Commercial Architecture">Commercial Architecture</option>
+                  <option value="Interior Design">Interior Design</option>
+                  <option value="Structural Design">Structural Design</option>
+                  <option value="Civil Engineering">Civil Engineering</option>
+                  <option value="3D Visualization">3D Visualization</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="location">Project Location *</label>
+                <input type="text" id="location" class="form-input" placeholder="e.g., Jashore, Bangladesh" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="projectType">Project Type</label>
+                <input type="text" id="projectType" class="form-input" placeholder="e.g., Duplex Villa / Commercial Complex">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="completionYear">Completion Year (Optional)</label>
+                <input type="text" id="completionYear" class="form-input" placeholder="e.g., 2026">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="area">Project Area (Optional)</label>
+                <input type="text" id="area" class="form-input" placeholder="e.g., 4,200 Sq. Ft.">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="clientName">Client Name (Optional)</label>
+                <input type="text" id="clientName" class="form-input">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="status">Publication Status</label>
+                <select id="status" class="form-select">
+                  <option value="draft">Draft (Hidden from public)</option>
+                  <option value="published">Published (Visible on public site)</option>
+                </select>
+              </div>
+              <div class="form-field form-field--full">
+                <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;">
+                  <input type="checkbox" id="featured">
+                  <span><strong>Featured Project</strong> — Highlight on Homepage</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2 class="panel-title">Descriptions (Bengali &amp; English)</h2></div>
+            <div class="form-grid form-grid--2">
+              <div class="form-field">
+                <label class="form-label" for="shortDescBn">Short Description (Bengali) *</label>
+                <textarea id="shortDescBn" rows="3" class="form-textarea bn" required></textarea>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="shortDescEn">Short Description (English) *</label>
+                <textarea id="shortDescEn" rows="3" class="form-textarea" required></textarea>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="fullDescBn">Full Description / Concept (Bengali)</label>
+                <textarea id="fullDescBn" rows="6" class="form-textarea bn"></textarea>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="fullDescEn">Full Description / Concept (English)</label>
+                <textarea id="fullDescEn" rows="6" class="form-textarea"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Cover &amp; Gallery Images</h2>
+              <span id="upload-progress-text" style="font-size:0.82rem;color:var(--accent);"></span>
+            </div>
+            <div class="form-grid form-grid--2">
+              <div class="form-field">
+                <label class="form-label">Main Cover Image</label>
+                <input type="file" id="cover-file-input" accept="image/jpeg,image/png,image/webp" class="form-input">
+                <input type="url" id="coverImageUrl" class="form-input" placeholder="Or paste cover image URL..." style="margin-top:0.5rem;">
+                <div id="cover-preview"></div>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Upload Multiple Gallery Images (JPG/PNG/WebP, max 5MB)</label>
+                <input type="file" id="gallery-files-input" accept="image/jpeg,image/png,image/webp" multiple class="form-input">
+                <div style="display:flex;gap:0.4rem;margin-top:0.5rem;">
+                  <input type="url" id="manual-gallery-url" class="form-input" placeholder="Or paste gallery image URL...">
+                  <button type="button" id="add-gallery-url-btn" class="btn btn--outline btn--sm">Add</button>
+                </div>
+              </div>
+              <div class="form-field form-field--full">
+                <div id="gallery-preview-grid" class="gallery-preview-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:0.75rem;justify-content:flex-end;">
+            <a href="/admin/projects.html" class="btn btn--outline">Cancel</a>
+            <button type="submit" id="save-project-btn" class="btn btn--primary">Save Project</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initProjectFormPage } from '/admin/assets/js/projects-form.js';
+    initProjectFormPage('create');
+  </script>
+</body>
+</html>

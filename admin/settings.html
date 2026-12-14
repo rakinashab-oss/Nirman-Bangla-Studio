@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings Overview | Nirman Bangla Studio CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-mount"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title">Website Settings</h1>
+            <p class="admin-page-sub">Configure site identity, homepage copy, contact details, social links, and legal documents.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <a href="/admin/settings/website.html" class="stat-card">
+            <div class="stat-label">01 / General &amp; Content</div>
+            <div class="stat-value" style="font-size:1.15rem;margin-bottom:0.4rem;">Website, Homepage &amp; About</div>
+            <p style="margin:0;font-size:0.84rem;color:var(--text-secondary);">Logo, tagline, hero copy, about page, and footer text.</p>
+          </a>
+          <a href="/admin/settings/contact.html" class="stat-card">
+            <div class="stat-label">02 / Studio Details</div>
+            <div class="stat-value" style="font-size:1.15rem;margin-bottom:0.4rem;">Contact Information</div>
+            <p style="margin:0;font-size:0.84rem;color:var(--text-secondary);">Phone, WhatsApp, email, and Jashore location.</p>
+          </a>
+          <a href="/admin/settings/social.html" class="stat-card">
+            <div class="stat-label">03 / Channels</div>
+            <div class="stat-value" style="font-size:1.15rem;margin-bottom:0.4rem;">Social Media Links</div>
+            <p style="margin:0;font-size:0.84rem;color:var(--text-secondary);">Facebook, YouTube, Instagram, LinkedIn.</p>
+          </a>
+          <a href="/admin/settings/legal.html" class="stat-card">
+            <div class="stat-label">04 / Compliance</div>
+            <div class="stat-value" style="font-size:1.15rem;margin-bottom:0.4rem;">Legal Pages</div>
+            <p style="margin:0;font-size:0.84rem;color:var(--text-secondary);">Privacy Policy, Terms, Disclaimer, and Cookies.</p>
+          </a>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module">
+    import { requireAdminAuth } from '/assets/js/firebase/auth-guard.js';
+    import { initAdminShell } from '/admin/assets/js/admin-shell.js';
+    const admin = await requireAdminAuth();
+    if (admin) {
+      initAdminShell({
+        activeKey: 'settings',
+        breadcrumbs: [{ label: 'Admin', href: '/admin/dashboard.html' }, { label: 'Settings' }],
+        adminUser: admin
+      });
+    }
+  </script>
+</body>
+</html>

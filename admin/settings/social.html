@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media Settings | Nirman Bangla Studio CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-mount"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title">Social Media Links</h1>
+            <p class="admin-page-sub">Manage official social media profiles displayed in the footer and contact page.</p>
+          </div>
+          <a href="/admin/settings.html" class="btn btn--outline">← Settings</a>
+        </div>
+
+        <form id="social-settings-form" class="panel">
+          <div class="form-grid form-grid--2">
+            <div class="form-field"><label class="form-label">Facebook URL</label><input type="url" id="facebookUrl" class="form-input" value="https://www.facebook.com/search/top?q=Nirman%20Bangla%20Studio"></div>
+            <div class="form-field"><label class="form-label">YouTube URL</label><input type="url" id="youtubeUrl" class="form-input" value="https://www.youtube.com/@nirmanbanglastudio"></div>
+            <div class="form-field"><label class="form-label">Instagram URL</label><input type="url" id="instagramUrl" class="form-input" placeholder="https://instagram.com/..."></div>
+            <div class="form-field"><label class="form-label">LinkedIn URL</label><input type="url" id="linkedinUrl" class="form-input" placeholder="https://linkedin.com/company/..."></div>
+            <div class="form-field form-field--full"><label class="form-label">Other Social / Behance / ArchDaily URL</label><input type="url" id="otherUrl" class="form-input" placeholder="https://..."></div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:1.25rem;">
+            <button type="submit" class="btn btn--primary">Save Social Links</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+  <script type="module">
+    import { requireAdminAuth } from '/assets/js/firebase/auth-guard.js';
+    import { fetchDocument, setRecord } from '/assets/js/firebase/db.js';
+    import { initAdminShell, showToast } from '/admin/assets/js/admin-shell.js';
+
+    const admin = await requireAdminAuth();
+    if (admin) {
+      initAdminShell({
+        activeKey: 'settings-social',
+        breadcrumbs: [{ label: 'Admin', href: '/admin/dashboard.html' }, { label: 'Settings', href: '/admin/settings.html' }, { label: 'Social Links' }],
+        adminUser: admin
+      });
+      const existing = await fetchDocument('websiteSettings', 'social');
+      if (existing) {
+        document.getElementById('facebookUrl').value = existing.facebookUrl || '';
+        document.getElementById('youtubeUrl').value = existing.youtubeUrl || '';
+        document.getElementById('instagramUrl').value = existing.instagramUrl || '';
+        document.getElementById('linkedinUrl').value = existing.linkedinUrl || '';
+        document.getElementById('otherUrl').value = existing.otherUrl || '';
+      }
+    }
+
+    document.getElementById('social-settings-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        await setRecord('websiteSettings', 'social', {
+          facebookUrl: document.getElementById('facebookUrl').value.trim(),
+          youtubeUrl: document.getElementById('youtubeUrl').value.trim(),
+          instagramUrl: document.getElementById('instagramUrl').value.trim(),
+          linkedinUrl: document.getElementById('linkedinUrl').value.trim(),
+          otherUrl: document.getElementById('otherUrl').value.trim()
+        }, admin.uid);
+        showToast('Social links saved.');
+      } catch (err) { showToast(err.message, 'error'); }
+    });
+  </script>
+</body>
+</html>

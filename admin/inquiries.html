@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Inquiries | Nirman Bangla Studio CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-mount"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title">Consultation Inquiries</h1>
+            <p class="admin-page-sub">Manage client consultation requests, update statuses, and record private admin notes.</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="toolbar">
+            <input type="search" id="inq-search" class="form-input" placeholder="Search by name or phone..." style="max-width:280px;">
+            <select id="inq-status-filter" class="form-select" style="max-width:190px;">
+              <option value="all">All Statuses</option>
+              <option value="new">New</option>
+              <option value="contacted">Contacted</option>
+              <option value="in_progress">In Progress</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <div id="inquiries-table-mount" class="loading-state">Loading inquiries...</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Inquiry Detail Modal -->
+  <div class="modal-backdrop" id="inq-modal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h2 style="margin:0;font-size:1.15rem;" id="inq-modal-name">Inquiry Details</h2>
+        <button type="button" id="close-inq-modal" class="btn btn--outline btn--sm">×</button>
+      </div>
+      <div id="inq-modal-body" style="font-size:0.9rem;margin-bottom:1.25rem;display:grid;gap:0.5rem;"></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.25rem;" id="inq-contact-actions"></div>
+
+      <form id="inq-update-form" class="form-grid">
+        <input type="hidden" id="inq-id">
+        <div class="form-field">
+          <label class="form-label" for="inq-status-select">Update Status</label>
+          <select id="inq-status-select" class="form-select">
+            <option value="new">New</option>
+            <option value="contacted">Contacted</option>
+            <option value="in_progress">In Progress</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="inq-notes">Internal Admin Notes (Private — never shown publicly)</label>
+          <textarea id="inq-notes" rows="3" class="form-textarea"></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+          <button type="submit" class="btn btn--primary">Save Updates</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { orderBy } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+    import { requireAdminAuth } from '/assets/js/firebase/auth-guard.js';
+    import { fetchCollection, updateRecord, deleteRecord, formatTimestamp } from '/assets/js/firebase/db.js';
+    import { initAdminShell, showToast, confirmDialog } from '/admin/assets/js/admin-shell.js';
+
+    const admin = await requireAdminAuth();
+    let inquiries = [];
+    const modal = document.getElementById('inq-modal');
+
+    if (admin) {
+      initAdminShell({
+        activeKey: 'inquiries',
+        breadcrumbs: [{ label: 'Admin', href: '/admin/dashboard.html' }, { label: 'Inquiries' }],
+        adminUser: admin
+      });
+      await loadInquiries();
+    }
+
+    async function loadInquiries() {
+      const mount = document.getElementById('inquiries-table-mount');
+      try {
+        const res = await fetchCollection('inquiries', { constraints: [orderBy('createdAt', 'desc')], pageSize: 200 });
+        inquiries = res.items;
+
+        const newCount = inquiries.filter(i => i.status === 'new').length;
+        const badge = document.getElementById('nav-inquiry-badge');
+        if (badge) {
+          badge.textContent = newCount;
+          badge.style.display = newCount > 0 ? 'inline-block' : 'none';
+        }
+        renderTable();
+      } catch (err) {
+        mount.className = 'empty-state';
+        mount.textContent = 'Error loading inquiries: ' + err.message;
+      }
+    }
+
+    function renderTable() {
+      const mount = document.getElementById('inquiries-table-mount');
+      const q = document.getElementById('inq-search').value.trim().toLowerCase();
+      const st = document.getElementById('inq-status-filter').value;
+
+      const filtered = inquiries.filter(i => {
+        const matchQ = !q || (i.fullName || '').toLowerCase().includes(q) || (i.mobileNumber || '').toLowerCase().includes(q);
+        const matchSt = st === 'all' || i.status === st;
+        return matchQ && matchSt;
+      });
+
+      if (!filtered.length) {
+        mount.className = 'empty-state';
+        mount.textContent = 'No inquiries found.';
+        return;
+      }
+
+      mount.className = 'table-wrap';
+      mount.innerHTML = `
+        <table class="data-table">
+          <thead>
+            <tr><th>Client</th><th>Location</th><th>Service</th><th>Preferred Date</th><th>Status</th><th>Submitted</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            ${filtered.map(i => `
+              <tr>
+                <td><strong>${i.fullName || '—'}</strong><br><small style="color:var(--text-muted)">${i.mobileNumber || ''}</small></td>
+                <td>${i.projectLocation || '—'}</td>
+                <td>${i.requiredService || '—'}<br><small style="color:var(--text-muted)">${i.projectType || ''}</small></td>
+                <td>${i.preferredDate || '—'}</td>
+                <td><span class="badge badge--${i.status || 'new'}">${i.status || 'new'}</span></td>
+                <td>${formatTimestamp(i.createdAt)}</td>
+                <td>
+                  <div style="display:flex;gap:0.35rem;">
+                    <button type="button" class="btn btn--outline btn--sm" data-view="${i.id}">View</button>
+                    <button type="button" class="btn btn--danger btn--sm" data-del="${i.id}">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      mount.querySelectorAll('[data-view]').forEach(btn => {
+        btn.addEventListener('click', () => openInquiry(btn.dataset.view));
+      });
+
+      mount.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const ok = await confirmDialog('Delete Inquiry', 'Permanently delete this inquiry?');
+          if (!ok) return;
+          await deleteRecord('inquiries', btn.dataset.del);
+          showToast('Inquiry deleted.');
+          await loadInquiries();
+        });
+      });
+    }
+
+    function openInquiry(id) {
+      const i = inquiries.find(x => x.id === id);
+      if (!i) return;
+      document.getElementById('inq-id').value = i.id;
+      document.getElementById('inq-modal-name').textContent = i.fullName || 'Client Inquiry';
+      document.getElementById('inq-modal-body').innerHTML = `
+        <div><strong>Mobile:</strong> ${i.mobileNumber || '—'}</div>
+        <div><strong>Email:</strong> ${i.email || '—'}</div>
+        <div><strong>Location:</strong> ${i.projectLocation || '—'}</div>
+        <div><strong>Service:</strong> ${i.requiredService || '—'} (${i.projectType || '—'})</div>
+        <div><strong>Estimated Budget:</strong> ${i.estimatedBudget || '—'}</div>
+        <div><strong>Preferred Date:</strong> ${i.preferredDate || '—'}</div>
+        <div><strong>Description:</strong><p class="bn" style="margin:0.3rem 0 0;padding:0.65rem;background:var(--bg-secondary);border:1px solid var(--border-hairline);">${i.projectDescription || '—'}</p></div>
+      `;
+
+      const cleanPhone = (i.mobileNumber || '').replace(/[^\d+]/g, '');
+      const waPhone = cleanPhone.startsWith('0') ? '88' + cleanPhone : cleanPhone.replace('+', '');
+      document.getElementById('inq-contact-actions').innerHTML = `
+        ${cleanPhone ? `<a href="tel:${cleanPhone}" class="btn btn--primary btn--sm">Call Client</a>` : ''}
+        ${waPhone ? `<a href="https://wa.me/${waPhone}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Open WhatsApp</a>` : ''}
+        ${i.email ? `<a href="mailto:${i.email}" class="btn btn--outline btn--sm">Send Email</a>` : ''}
+      `;
+
+      document.getElementById('inq-status-select').value = i.status || 'new';
+      document.getElementById('inq-notes').value = i.internalNotes || '';
+      modal.classList.add('is-open');
+    }
+
+    document.getElementById('close-inq-modal').addEventListener('click', () => modal.classList.remove('is-open'));
+
+    document.getElementById('inq-update-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const id = document.getElementById('inq-id').value;
+      try {
+        await updateRecord('inquiries', id, {
+          status: document.getElementById('inq-status-select').value,
+          internalNotes: document.getElementById('inq-notes').value.trim()
+        }, admin.uid);
+        modal.classList.remove('is-open');
+        showToast('Inquiry updated.');
+        await loadInquiries();
+      } catch (err) {
+        showToast('Update failed: ' + err.message, 'error');
+      }
+    });
+
+    document.getElementById('inq-search').addEventListener('input', renderTable);
+    document.getElementById('inq-status-filter').addEventListener('change', renderTable);
+  </script>
+</body>
+</html>
