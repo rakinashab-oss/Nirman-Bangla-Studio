@@ -105,6 +105,7 @@ async function initHomePage() {
     featuredProjectsGrid.innerHTML = list.map((project, idx) =>
       renderProjectCard(project, idx === 0, lang, idx)
     ).join('');
+    bindProjectDetailToggles(featuredProjectsGrid, lang);
   }
 
   const servicesList = document.getElementById('home-services-list');
@@ -177,6 +178,7 @@ async function initProjectsPage() {
     grid.innerHTML = filtered.map((project, idx) =>
       renderProjectCard(project, activeCategory === 'All' && idx === 0, lang, idx)
     ).join('');
+    bindProjectDetailToggles(grid, lang);
     initScrollReveal();
   };
 
@@ -207,28 +209,78 @@ function getCategoryIcon(category = '') {
 function renderProjectCard(project, isFeaturedSpan = false, lang = getLanguage(), idx = 0) {
   const title = lang === 'en' ? project.titleEn : project.title;
   const desc = lang === 'en' ? project.shortDescEn : project.shortDesc;
+  const overview = lang === 'en' ? project.overviewEn : project.overview;
   const shapeClass = `project-card--shape-${idx % 6}`;
+  const detailUrl = `project-detail.html?id=${encodeURIComponent(project.id)}`;
+  const detailsId = `proj-details-${project.id}-${idx}`;
+  const viewLabel = lang === 'en' ? 'View About Project →' : 'প্রকল্প সম্পর্কে দেখুন →';
+  const fullPageLabel = lang === 'en' ? 'Full Project Page ↗' : 'সম্পূর্ণ পেজ দেখুন ↗';
 
   return `
     <article class="project-card ${shapeClass} ${isFeaturedSpan ? 'portfolio-card--featured' : ''} reveal">
-      <a href="project-detail.html?id=${encodeURIComponent(project.id)}" aria-label="${title}">
+      <a href="${detailUrl}" class="project-card-media-link" aria-label="${title}">
         <div class="project-card-media">
           <img src="${project.coverImage}" alt="${title}" loading="lazy" decoding="async">
         </div>
-        <div class="project-card-body">
-          <div class="project-card-meta">
-            <span class="project-card-badge">
-              ${getCategoryIcon(project.category)}
-              <span>${project.category}</span>
-            </span>
-            <span class="project-card-loc">${project.location}</span>
-          </div>
-          <h3 class="project-card-title">${title}</h3>
-          <p class="project-card-desc">${desc}</p>
-        </div>
       </a>
+      <div class="project-card-body">
+        <div class="project-card-meta">
+          <span class="project-card-badge">
+            ${getCategoryIcon(project.category)}
+            <span>${project.category}</span>
+          </span>
+          <span class="project-card-loc">${project.location}</span>
+        </div>
+        <a href="${detailUrl}" class="project-card-title-link">
+          <h3 class="project-card-title">${title}</h3>
+        </a>
+
+        <div class="project-card-actions">
+          <button
+            type="button"
+            class="project-details-toggle"
+            aria-expanded="false"
+            aria-controls="${detailsId}"
+          >
+            ${viewLabel}
+          </button>
+        </div>
+
+        <div class="project-card-details" id="${detailsId}" aria-hidden="true">
+          <div class="project-card-details-inner">
+            <div class="project-card-details-box">
+              <p class="project-card-desc">${overview || desc}</p>
+              <div class="project-card-specs-mini">
+                ${project.area ? `<span>Area: ${project.area}</span>` : ''}
+                ${project.floors ? `<span>Levels: ${project.floors}</span>` : ''}
+                ${project.year ? `<span>Year: ${project.year}</span>` : ''}
+              </div>
+              <a href="${detailUrl}" class="editorial-link">${fullPageLabel}</a>
+            </div>
+          </div>
+        </div>
+      </div>
     </article>
   `;
+}
+
+function bindProjectDetailToggles(container, lang = getLanguage()) {
+  if (!container) return;
+  const viewLabel = lang === 'en' ? 'View About Project →' : 'প্রকল্প সম্পর্কে দেখুন →';
+  const hideLabel = lang === 'en' ? 'Hide Details ×' : 'বিস্তারিত বন্ধ করুন ×';
+
+  container.querySelectorAll('.project-details-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('aria-controls');
+      const panel = document.getElementById(targetId);
+      if (!panel) return;
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      btn.textContent = !isOpen ? hideLabel : viewLabel;
+      panel.classList.toggle('is-open', !isOpen);
+      panel.setAttribute('aria-hidden', String(isOpen));
+    });
+  });
 }
 
 /* ---------------- PROJECT DETAIL PAGE ---------------- */
@@ -342,7 +394,7 @@ async function initProjectDetailPage() {
               </a>
             </div>
           </div>
-          <div class="portfolio-grid">
+          <div class="portfolio-grid" id="related-projects-grid">
             ${related.map((p, idx) => renderProjectCard(p, false, lang, idx)).join('')}
           </div>
         </div>
@@ -351,6 +403,7 @@ async function initProjectDetailPage() {
   `;
 
   initLightbox(project.gallery, lang);
+  bindProjectDetailToggles(document.getElementById('related-projects-grid'), lang);
 }
 
 function initLightbox(galleryItems, lang = getLanguage()) {

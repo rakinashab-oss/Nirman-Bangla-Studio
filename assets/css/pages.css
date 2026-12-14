@@ -106,9 +106,9 @@
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(24, 23, 20, 0.88) 0%,
-    rgba(24, 23, 20, 0.52) 52%,
-    rgba(24, 23, 20, 0.14) 100%
+    rgba(20, 19, 17, 0.88) 0%,
+    rgba(20, 19, 17, 0.42) 38%,
+    rgba(20, 19, 17, 0) 68%
   );
   pointer-events: none;
   z-index: 1;
@@ -434,11 +434,20 @@
   color: var(--text-muted);
 }
 
+.project-card-media-link {
+  display: block;
+}
+
+.project-card-title-link {
+  display: block;
+}
+
 .project-card-title {
   font-size: clamp(1.15rem, 1.7vw, 1.38rem);
   font-weight: 600;
   line-height: 1.35;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.85rem;
+  color: var(--text-primary);
   transition: color 240ms var(--ease-architectural),
               transform 280ms var(--ease-architectural);
 }
@@ -448,14 +457,79 @@
   transform: translateX(3px);
 }
 
+.project-card-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.project-details-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.52rem 0.95rem;
+  background-color: var(--brand-yellow);
+  border: 1px solid var(--brand-yellow);
+  color: #1A1A1A;
+  font-family: var(--font-en);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 200ms ease, transform 180ms ease;
+}
+
+.project-details-toggle:hover {
+  background-color: var(--brand-yellow-hover);
+  border-color: var(--brand-yellow-hover);
+}
+
+.project-details-toggle[aria-expanded="true"] {
+  background-color: var(--bg-dark);
+  border-color: var(--bg-dark);
+  color: var(--text-inverse);
+}
+
+.project-card-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms var(--ease-architectural),
+              margin-top 300ms var(--ease-architectural);
+  margin-top: 0;
+}
+
+.project-card-details.is-open {
+  grid-template-rows: 1fr;
+  margin-top: 1rem;
+}
+
+.project-card-details-inner {
+  overflow: hidden;
+}
+
+.project-card-details-box {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
 .project-card-desc {
   font-size: 0.9375rem;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   line-height: 1.65;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.project-card-specs-mini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-family: var(--font-en);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.85rem;
 }
 
 /* 4. SERVICES OVERVIEW & LIST */
