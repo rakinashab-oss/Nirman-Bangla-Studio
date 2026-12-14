@@ -103,7 +103,7 @@ async function initHomePage() {
     const featured = cachedProjects.filter(p => p.featured).slice(0, 4);
     const list = featured.length ? featured : cachedProjects.slice(0, 4);
     featuredProjectsGrid.innerHTML = list.map((project, idx) =>
-      renderProjectCard(project, idx === 0, lang)
+      renderProjectCard(project, idx === 0, lang, idx)
     ).join('');
   }
 
@@ -175,7 +175,7 @@ async function initProjectsPage() {
     }
 
     grid.innerHTML = filtered.map((project, idx) =>
-      renderProjectCard(project, activeCategory === 'All' && idx === 0, lang)
+      renderProjectCard(project, activeCategory === 'All' && idx === 0, lang, idx)
     ).join('');
     initScrollReveal();
   };
@@ -184,22 +184,48 @@ async function initProjectsPage() {
   renderGrid();
 }
 
-function renderProjectCard(project, isFeaturedSpan = false, lang = getLanguage()) {
+function getCategoryIcon(category = '') {
+  const cat = category.toLowerCase();
+  if (cat.includes('residential')) {
+    return '<svg class="project-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>';
+  }
+  if (cat.includes('commercial')) {
+    return '<svg class="project-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="4" y="3" width="16" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg>';
+  }
+  if (cat.includes('interior')) {
+    return '<svg class="project-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 13h16v5H4z"/><path d="M6 13V7h12v6"/><path d="M6 18v3M18 18v3"/></svg>';
+  }
+  if (cat.includes('structural') || cat.includes('civil')) {
+    return '<svg class="project-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 20h18M5 20V8l7-4 7 4v12"/><path d="M5 13h14M12 4v16"/></svg>';
+  }
+  if (cat.includes('3d')) {
+    return '<svg class="project-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 2l8 4.5v11L12 22l-8-4.5v-11L12 2z"/><path d="M12 22V11.5M20 6.5l-8 5-8-5"/></svg>';
+  }
+  return '<svg class="project-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M9 21V9"/></svg>';
+}
+
+function renderProjectCard(project, isFeaturedSpan = false, lang = getLanguage(), idx = 0) {
   const title = lang === 'en' ? project.titleEn : project.title;
   const desc = lang === 'en' ? project.shortDescEn : project.shortDesc;
+  const shapeClass = `project-card--shape-${idx % 6}`;
 
   return `
-    <article class="project-card ${isFeaturedSpan ? 'portfolio-card--featured' : ''} reveal">
+    <article class="project-card ${shapeClass} ${isFeaturedSpan ? 'portfolio-card--featured' : ''} reveal">
       <a href="project-detail.html?id=${encodeURIComponent(project.id)}" aria-label="${title}">
         <div class="project-card-media">
           <img src="${project.coverImage}" alt="${title}" loading="lazy" decoding="async">
         </div>
-        <div class="project-card-meta">
-          <span class="project-card-cat">${project.category}</span>
-          <span class="project-card-loc">${project.location}</span>
+        <div class="project-card-body">
+          <div class="project-card-meta">
+            <span class="project-card-badge">
+              ${getCategoryIcon(project.category)}
+              <span>${project.category}</span>
+            </span>
+            <span class="project-card-loc">${project.location}</span>
+          </div>
+          <h3 class="project-card-title">${title}</h3>
+          <p class="project-card-desc">${desc}</p>
         </div>
-        <h3 class="project-card-title">${title}</h3>
-        <p class="project-card-desc">${desc}</p>
       </a>
     </article>
   `;
@@ -317,7 +343,7 @@ async function initProjectDetailPage() {
             </div>
           </div>
           <div class="portfolio-grid">
-            ${related.map(p => renderProjectCard(p, false, lang)).join('')}
+            ${related.map((p, idx) => renderProjectCard(p, false, lang, idx)).join('')}
           </div>
         </div>
       </div>

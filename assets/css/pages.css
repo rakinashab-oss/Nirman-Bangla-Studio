@@ -279,14 +279,60 @@
 .project-card {
   display: flex;
   flex-direction: column;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-hairline);
+  overflow: hidden;
+  transition: transform 320ms var(--ease-architectural),
+              border-color 280ms var(--ease-architectural),
+              box-shadow 320ms var(--ease-architectural);
+}
+
+.section--surface .project-card {
+  background-color: var(--bg-primary);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-yellow);
+  box-shadow: 0 14px 30px rgba(41, 40, 36, 0.07);
+}
+
+/* Distinct Architectural Card Silhouettes */
+.project-card--shape-0 {
+  border-radius: 0 28px 0 28px;
+}
+
+.project-card--shape-1 {
+  border-radius: 28px 0 28px 0;
+}
+
+.project-card--shape-2 {
+  border-radius: 26px 26px 4px 4px;
+}
+
+.project-card--shape-3 {
+  border-radius: 4px 4px 26px 26px;
+}
+
+.project-card--shape-4 {
+  border-radius: 4px 32px 4px 14px;
+}
+
+.project-card--shape-5 {
+  border-radius: 32px 4px 14px 4px;
+}
+
+.project-card > a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .project-card-media {
   position: relative;
   overflow: hidden;
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-tertiary);
   aspect-ratio: 16 / 10;
-  margin-bottom: 1.1rem;
 }
 
 .portfolio-card--featured .project-card-media {
@@ -311,28 +357,48 @@
   transform: scale(1.035);
 }
 
+.project-card-body {
+  padding: clamp(1.15rem, 2.2vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 .project-card-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.75rem;
 }
 
-.project-card-cat {
+.project-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  background-color: var(--brand-yellow-soft);
+  border: 1px solid rgba(226, 176, 59, 0.4);
   font-family: var(--font-en);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
-  transition: letter-spacing 280ms var(--ease-architectural),
-              color 240ms var(--ease-architectural);
+  color: var(--text-primary);
+  transition: background-color 240ms var(--ease-architectural),
+              border-color 240ms var(--ease-architectural);
 }
 
-.project-card:hover .project-card-cat {
-  letter-spacing: 0.15em;
+.project-card:hover .project-card-badge {
+  background-color: var(--brand-yellow);
+  border-color: var(--brand-yellow);
+}
+
+.project-card-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
 }
 
 .project-card-loc {
@@ -342,10 +408,10 @@
 }
 
 .project-card-title {
-  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-size: clamp(1.15rem, 1.7vw, 1.38rem);
   font-weight: 600;
   line-height: 1.35;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.5rem;
   transition: color 240ms var(--ease-architectural),
               transform 280ms var(--ease-architectural);
 }
@@ -359,6 +425,10 @@
   font-size: 0.9375rem;
   color: var(--text-secondary);
   line-height: 1.65;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* 4. SERVICES OVERVIEW & LIST */
