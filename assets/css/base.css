@@ -115,9 +115,9 @@ h1, h2, h3, h4, h5, h6, p {
 .en-label::before {
   content: "";
   display: inline-block;
-  width: 22px;
-  height: 1px;
-  background-color: currentColor;
+  width: 24px;
+  height: 2px;
+  background-color: var(--brand-yellow);
   flex-shrink: 0;
 }
 
@@ -278,7 +278,7 @@ h1, h2, h3, h4, h5, h6, p {
 .btn--outline:hover {
   background-color: var(--bg-dark);
   color: var(--text-inverse);
-  border-color: var(--bg-dark);
+  border-color: var(--brand-yellow);
 }
 
 .btn--inverse {
@@ -344,8 +344,8 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 .editorial-link:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+  color: var(--text-primary);
+  border-bottom-color: var(--brand-yellow);
 }
 
 /* Subtle Page Transition */

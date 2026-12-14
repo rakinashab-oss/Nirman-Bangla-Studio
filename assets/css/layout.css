@@ -8,7 +8,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: var(--nav-height);
+  min-height: var(--nav-height);
   z-index: 900;
   background-color: var(--header-bg);
   backdrop-filter: blur(8px);
@@ -34,7 +34,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 100%;
+  height: var(--nav-height);
   gap: var(--space-md);
 }
 
@@ -158,6 +158,53 @@
   color: var(--text-muted);
 }
 
+.mobile-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.mobile-quick-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  padding-inline: var(--gutter);
+  height: 40px;
+  border-top: 1px solid var(--border-hairline);
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.mobile-quick-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-quick-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.mobile-quick-link:hover,
+.mobile-quick-link.is-active {
+  color: var(--text-primary);
+  border-bottom-color: var(--brand-yellow);
+}
+
 @media (min-width: 1024px) {
   .nav-desktop {
     display: flex;
@@ -167,7 +214,9 @@
     display: inline-flex;
   }
 
-  .nav-toggle {
+  .nav-toggle,
+  .mobile-header-actions,
+  .mobile-quick-nav {
     display: none;
   }
 }
@@ -210,7 +259,7 @@
 /* Mobile Navigation Drawer */
 .mobile-drawer {
   position: fixed;
-  inset: var(--nav-height) 0 0 0;
+  inset: calc(var(--nav-height) + 40px) 0 0 0;
   background-color: var(--bg-primary);
   z-index: 890;
   padding: var(--space-lg) var(--gutter) var(--space-xl);
@@ -295,8 +344,14 @@
 
 /* Main Content Offset */
 .main-content {
-  padding-top: var(--nav-height);
+  padding-top: calc(var(--nav-height) + 40px);
   min-height: calc(100vh - 340px);
+}
+
+@media (min-width: 1024px) {
+  .main-content {
+    padding-top: var(--nav-height);
+  }
 }
 
 /* Page Header (Inner Pages) */

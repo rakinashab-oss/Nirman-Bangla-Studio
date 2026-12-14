@@ -73,6 +73,12 @@ function renderHeader(activePage) {
     </a>
   `).join('');
 
+  const mobileQuickLinks = NAV_ITEMS.map(item => `
+    <a href="${item.href}" class="mobile-quick-link ${item.key === activePage ? 'is-active' : ''}">
+      ${item.en}
+    </a>
+  `).join('');
+
   headerMount.innerHTML = `
     <a href="#main-content" class="skip-link">Skip to content</a>
     <header class="site-header" id="site-header">
@@ -91,18 +97,25 @@ function renderHeader(activePage) {
           </a>
         </nav>
 
-        <button
-          type="button"
-          class="nav-toggle"
-          id="nav-toggle"
-          aria-expanded="false"
-          aria-controls="mobile-drawer"
-          aria-label="Toggle navigation menu"
-        >
-          <span class="nav-toggle-line"></span>
-          <span class="nav-toggle-line"></span>
-        </button>
+        <div class="mobile-header-actions">
+          ${renderLangSwitcherHtml()}
+          <button
+            type="button"
+            class="nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="nav-toggle-line"></span>
+            <span class="nav-toggle-line"></span>
+          </button>
+        </div>
       </div>
+
+      <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
+        ${mobileQuickLinks}
+      </nav>
     </header>
 
     <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">

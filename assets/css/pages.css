@@ -450,6 +450,7 @@
 
 .service-row:hover {
   background-color: var(--bg-secondary);
+  border-bottom-color: var(--brand-yellow);
   padding-inline: 1rem;
 }
 
@@ -512,8 +513,8 @@
 }
 
 .service-card:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
+  border-color: var(--brand-yellow);
+  transform: translateY(-3px);
 }
 
 .service-card-media {
@@ -847,7 +848,8 @@
 .form-select:focus,
 .form-textarea:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--brand-yellow);
+  box-shadow: 0 0 0 2px var(--brand-yellow-soft);
   background-color: var(--bg-pure);
 }
 

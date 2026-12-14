@@ -16,9 +16,9 @@
   --kinfolk-white: #FFFFFF;
 
   /* Brand Architectural Yellow Accent */
-  --brand-yellow: #E2B03B;
-  --brand-yellow-hover: #C89726;
-  --brand-yellow-soft: rgba(226, 176, 59, 0.14);
+  --brand-yellow: #E5A93B;
+  --brand-yellow-hover: #C98F22;
+  --brand-yellow-soft: rgba(229, 169, 59, 0.14);
 
   /* Semantic Surface Tokens */
   --bg-primary: var(--kinfolk-ivory);     /* #F5F2EA — Main background */
