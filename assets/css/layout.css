@@ -82,8 +82,8 @@
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 1px;
-  background-color: var(--text-primary);
+  height: 2px;
+  background-color: var(--brand-yellow);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform var(--transition-fast);
@@ -371,7 +371,7 @@
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--brand-yellow);
   margin-bottom: 0.75rem;
 }
 

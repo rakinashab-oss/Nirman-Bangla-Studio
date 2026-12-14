@@ -2,10 +2,10 @@
    Nirman Bangla Studio — Page-Specific Editorial Layouts
    ========================================================================== */
 
-/* 1. HERO SECTION (Asymmetrical Editorial Architecture) */
+/* 1. HERO SECTION (Editorial Full-Image Overlay Architecture) */
 .hero {
-  padding-top: clamp(2.5rem, 5vw, 4.5rem);
-  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  padding-top: clamp(1.75rem, 3.5vw, 3rem);
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
   border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -37,9 +37,9 @@
   justify-content: space-between;
   align-items: center;
   gap: var(--space-sm);
-  padding-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
   border-bottom: 1px solid var(--border-hairline);
-  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
   animation: heroFadeUp 520ms var(--ease-architectural) 40ms both;
 }
 
@@ -51,22 +51,74 @@
   color: var(--text-muted);
 }
 
+.hero-media-wrap {
+  position: relative;
+}
+
+.hero-image-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  min-height: clamp(480px, 72vh, 680px);
+  display: flex;
+  align-items: flex-end;
+}
+
+.hero-image-frame > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: heroImageSettle 880ms var(--ease-architectural) 120ms both;
+}
+
+.hero-image-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(24, 23, 20, 0.88) 0%,
+    rgba(24, 23, 20, 0.52) 52%,
+    rgba(24, 23, 20, 0.14) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-overlay-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(1.75rem, 4.5vw, 3.75rem);
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(2rem, 4vw, 3.5rem);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
   align-items: end;
 }
 
 @media (min-width: 960px) {
   .hero-grid {
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1.25fr 0.75fr;
   }
 }
 
 .hero-headline {
-  margin-top: var(--space-sm);
-  animation: heroFadeUp 620ms var(--ease-architectural) 100ms both;
+  margin-top: 0;
+  color: var(--text-inverse);
+  animation: heroFadeUp 620ms var(--ease-architectural) 160ms both;
+}
+
+.hero-headline-accent {
+  display: inline-block;
+  width: 44px;
+  height: 3px;
+  background-color: var(--brand-yellow);
+  margin-bottom: 1rem;
 }
 
 .hero-intro {
@@ -76,7 +128,8 @@
 }
 
 .hero-intro .body-lead {
-  animation: heroFadeUp 600ms var(--ease-architectural) 170ms both;
+  color: rgba(245, 242, 234, 0.9);
+  animation: heroFadeUp 600ms var(--ease-architectural) 220ms both;
 }
 
 .hero-actions {
@@ -86,36 +139,11 @@
 }
 
 .hero-actions .btn:nth-child(1) {
-  animation: heroFadeUp 520ms var(--ease-architectural) 230ms both;
+  animation: heroFadeUp 520ms var(--ease-architectural) 280ms both;
 }
 
 .hero-actions .btn:nth-child(2) {
-  animation: heroFadeUp 520ms var(--ease-architectural) 300ms both;
-}
-
-.hero-media-wrap {
-  margin-top: clamp(2.5rem, 4.5vw, 3.75rem);
-  position: relative;
-}
-
-.hero-image-frame {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--bg-secondary);
-  aspect-ratio: 16 / 9;
-}
-
-@media (max-width: 640px) {
-  .hero-image-frame {
-    aspect-ratio: 4 / 3;
-  }
-}
-
-.hero-image-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  animation: heroImageSettle 880ms var(--ease-architectural) 220ms both;
+  animation: heroFadeUp 520ms var(--ease-architectural) 340ms both;
 }
 
 .hero-caption-bar {
@@ -184,9 +212,9 @@
 .philosophy-num {
   font-family: var(--font-en);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--accent);
+  color: var(--brand-yellow-hover);
   padding-top: 0.2rem;
 }
 
@@ -228,6 +256,7 @@
 .filter-btn.is-active {
   background-color: var(--bg-dark);
   border-color: var(--bg-dark);
+  border-bottom: 2px solid var(--brand-yellow);
   color: var(--text-inverse);
 }
 
@@ -364,9 +393,9 @@
 .service-index {
   font-family: var(--font-en);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--accent);
+  color: var(--brand-yellow-hover);
 }
 
 .service-titles {
@@ -488,9 +517,9 @@
 .process-step-num {
   font-family: var(--font-en);
   font-size: 2rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1;
-  color: var(--accent);
+  color: var(--brand-yellow-hover);
   margin-bottom: var(--space-md);
 }
 
@@ -585,7 +614,7 @@
 .article-prose blockquote {
   margin: 2rem 0;
   padding: 1.25rem 1.5rem;
-  border-left: 2px solid var(--accent);
+  border-left: 3px solid var(--brand-yellow);
   background-color: var(--bg-secondary);
   color: var(--text-primary);
   font-size: 1.125rem;

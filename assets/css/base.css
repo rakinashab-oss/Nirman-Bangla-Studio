@@ -107,6 +107,11 @@ h1, h2, h3, h4, h5, h6, p {
   color: var(--accent);
 }
 
+.en-label--accent::before {
+  background-color: var(--brand-yellow);
+  height: 2px;
+}
+
 .en-label::before {
   content: "";
   display: inline-block;
@@ -259,8 +264,9 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 .btn--primary:hover {
-  background-color: var(--accent);
-  border-color: var(--accent);
+  background-color: var(--brand-yellow);
+  border-color: var(--brand-yellow);
+  color: var(--text-primary);
 }
 
 .btn--outline {
@@ -282,9 +288,9 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 .btn--inverse:hover {
-  background-color: var(--accent);
-  color: var(--text-inverse);
-  border-color: var(--accent);
+  background-color: var(--brand-yellow);
+  color: var(--text-primary);
+  border-color: var(--brand-yellow);
 }
 
 .btn--inverse-outline {
@@ -297,6 +303,18 @@ h1, h2, h3, h4, h5, h6, p {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   border-color: var(--bg-primary);
+}
+
+.btn--brand-yellow {
+  background-color: var(--brand-yellow);
+  color: var(--text-primary);
+  border-color: var(--brand-yellow);
+  font-weight: 600;
+}
+
+.btn--brand-yellow:hover {
+  background-color: var(--brand-yellow-hover);
+  border-color: var(--brand-yellow-hover);
 }
 
 .btn--sm {
