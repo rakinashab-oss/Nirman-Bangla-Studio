@@ -252,6 +252,7 @@ function renderFooter() {
             <div class="footer-legal-links">
               <a href="privacy.html">${lang === 'en' ? 'Privacy Policy' : 'গোপনীয়তা নীতি'}</a>
               <a href="terms.html">${lang === 'en' ? 'Terms' : 'শর্তাবলী'}</a>
+              <a href="refund.html">${lang === 'en' ? 'Refund Policy' : 'রিফান্ড নীতি'}</a>
               <a href="disclaimer.html">${lang === 'en' ? 'Disclaimer' : 'দায়মুক্তি'}</a>
               <a href="cookies.html">${lang === 'en' ? 'Cookies' : 'কুকি নীতি'}</a>
             </div>
