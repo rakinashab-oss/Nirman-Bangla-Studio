@@ -245,7 +245,7 @@ function renderFooter() {
           <div>
             <p>© ${year} Nirman Bangla Studio. All rights reserved. | Jashore, Bangladesh</p>
             <p class="en-text" style="margin-top:0.25rem;font-size:0.78rem;letter-spacing:0.06em;">
-              Designed by <span style="color:var(--brand-yellow);font-weight:600;">Rakin Ashab</span>.
+              Designed by <a href="https://www.rakin.online" target="_blank" rel="noopener noreferrer" style="color:var(--brand-yellow);font-weight:600;text-decoration:underline;text-underline-offset:3px;">Rakin Ashab</a>.
             </p>
           </div>
           <div class="footer-bottom-right">
