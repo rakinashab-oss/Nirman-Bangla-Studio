@@ -104,10 +104,13 @@ export async function initProjectFormPage(mode = 'create') {
       document.getElementById('shortDescEn').value = existing.shortDescEn || '';
       document.getElementById('fullDescBn').value = existing.fullDescBn || '';
       document.getElementById('fullDescEn').value = existing.fullDescEn || '';
-      document.getElementById('category').value = existing.category || 'Residential Architecture';
+      document.getElementById('category').value = existing.category || 'Building Design';
       document.getElementById('location').value = existing.location || '';
       document.getElementById('projectType').value = existing.projectType || '';
       document.getElementById('completionYear').value = existing.completionYear || '';
+      if (document.getElementById('projectStatus')) {
+        document.getElementById('projectStatus').value = existing.projectStatus || 'Completed';
+      }
       document.getElementById('area').value = existing.area || '';
       document.getElementById('clientName').value = existing.clientName || '';
       document.getElementById('featured').checked = Boolean(existing.featured);
@@ -137,42 +140,58 @@ export async function initProjectFormPage(mode = 'create') {
     renderCover();
   });
 
-  // Cover file upload
-  document.getElementById('cover-file-input').addEventListener('change', async e => {
-    const file = e.target.files[0];
+  const handleCoverFile = async file => {
     if (!file) return;
     try {
-      uploadProgressEl.textContent = 'Uploading cover image: 0%';
+      uploadProgressEl.innerHTML = '<span class="spinner-inline"></span> Compressing &amp; uploading cover...';
       const res = await uploadImageToCloudinary(file, pct => {
-        uploadProgressEl.textContent = `Uploading cover image: ${pct}%`;
+        uploadProgressEl.innerHTML = `<span class="spinner-inline"></span> Uploading cover: ${pct}%`;
       });
       coverImage = res.url;
       renderCover();
-      uploadProgressEl.textContent = 'Cover image uploaded.';
+      uploadProgressEl.textContent = 'Cover image ready.';
       showToast('Cover image uploaded.');
     } catch (err) {
       uploadProgressEl.textContent = '';
       showToast(err.message, 'error');
     }
-  });
+  };
 
-  // Multiple gallery upload
-  document.getElementById('gallery-files-input').addEventListener('change', async e => {
-    const files = Array.from(e.target.files || []);
+  const handleGalleryFiles = async files => {
     if (!files.length) return;
     for (let i = 0; i < files.length; i++) {
       try {
-        uploadProgressEl.textContent = `Uploading gallery image ${i + 1}/${files.length}...`;
-        const res = await uploadImageToCloudinary(files[i], pct => {
-          uploadProgressEl.textContent = `Uploading image ${i + 1}/${files.length}: ${pct}%`;
-        });
+        uploadProgressEl.innerHTML = `<span class="spinner-inline"></span> Uploading gallery ${i + 1}/${files.length}...`;
+        const res = await uploadImageToCloudinary(files[i]);
         galleryImages.push({ url: res.url, captionBn: '', captionEn: '' });
         renderGallery();
       } catch (err) {
         showToast(err.message, 'error');
       }
     }
-    uploadProgressEl.textContent = 'Gallery upload complete.';
+    uploadProgressEl.textContent = 'Gallery images ready.';
+    showToast('Gallery images uploaded.');
+  };
+
+  document.getElementById('cover-file-input').addEventListener('change', e => handleCoverFile(e.target.files[0]));
+  document.getElementById('gallery-files-input').addEventListener('change', e => handleGalleryFiles(Array.from(e.target.files || [])));
+
+  const coverZone = document.getElementById('cover-dropzone');
+  coverZone?.addEventListener('dragover', e => { e.preventDefault(); coverZone.classList.add('is-dragover'); });
+  coverZone?.addEventListener('dragleave', () => coverZone.classList.remove('is-dragover'));
+  coverZone?.addEventListener('drop', e => {
+    e.preventDefault();
+    coverZone.classList.remove('is-dragover');
+    handleCoverFile(e.dataTransfer?.files?.[0]);
+  });
+
+  const galleryZone = document.getElementById('gallery-dropzone');
+  galleryZone?.addEventListener('dragover', e => { e.preventDefault(); galleryZone.classList.add('is-dragover'); });
+  galleryZone?.addEventListener('dragleave', () => galleryZone.classList.remove('is-dragover'));
+  galleryZone?.addEventListener('drop', e => {
+    e.preventDefault();
+    galleryZone.classList.remove('is-dragover');
+    handleGalleryFiles(Array.from(e.dataTransfer?.files || []));
   });
 
   // Add gallery URL manually
@@ -206,6 +225,7 @@ export async function initProjectFormPage(mode = 'create') {
       location: document.getElementById('location').value.trim(),
       projectType: document.getElementById('projectType').value.trim(),
       completionYear: document.getElementById('completionYear').value.trim(),
+      projectStatus: document.getElementById('projectStatus')?.value || 'Completed',
       area: document.getElementById('area').value.trim(),
       clientName: document.getElementById('clientName').value.trim(),
       coverImage: coverImage || galleryImages[0]?.url || '',
@@ -215,12 +235,13 @@ export async function initProjectFormPage(mode = 'create') {
     };
 
     try {
+      const pubMsg = payload.status === 'published' ? 'Project saved and published live!' : 'Project saved as draft.';
       if (mode === 'edit' && projectId) {
         await updateRecord('projects', projectId, payload, admin.uid);
-        showToast('Project updated successfully.');
+        showToast(pubMsg);
       } else {
         const newId = await createRecord('projects', payload, admin.uid);
-        showToast('Project created successfully.');
+        showToast(pubMsg);
         window.location.href = `/admin/projects/edit.html?id=${encodeURIComponent(newId)}`;
         return;
       }

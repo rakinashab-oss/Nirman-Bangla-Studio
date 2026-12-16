@@ -182,7 +182,7 @@ service cloud.firestore {
     function isValidProject(data) {
       return hasOnlyAllowedFields([
                'titleBn', 'titleEn', 'status', 'slug', 'englishSubtitle',
-               'category', 'location', 'projectType', 'completionYear', 'year',
+               'category', 'location', 'projectType', 'completionYear', 'projectStatus', 'year',
                'area', 'floors', 'clientName', 'featured', 'coverImage',
                'shortDesc', 'shortDescBn', 'shortDescEn',
                'fullDescBn', 'fullDescEn',
@@ -199,6 +199,7 @@ service cloud.firestore {
              isValidOptionalString('location', 0, 200) &&
              isValidOptionalString('projectType', 0, 120) &&
              isValidOptionalString('completionYear', 0, 40) &&
+             isValidOptionalString('projectStatus', 0, 40) &&
              isValidOptionalString('year', 0, 40) &&
              isValidOptionalString('area', 0, 80) &&
              isValidOptionalString('floors', 0, 80) &&

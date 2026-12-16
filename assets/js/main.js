@@ -74,6 +74,23 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 function applyCmsSettings(settings, page) {
   const lang = getLanguage();
+  if (settings.siteImages) {
+    const imgs = settings.siteImages;
+    if (imgs.logoLight) {
+      document.querySelectorAll('.brand-logo-img').forEach(el => { el.src = imgs.logoLight; });
+    }
+    if (imgs.logoDark) {
+      document.querySelectorAll('.footer-logo-img').forEach(el => { el.src = imgs.logoDark; });
+    }
+    if (page === 'home' && imgs.heroBanner) {
+      const heroImgEl = document.querySelector('.hero-image-frame img');
+      if (heroImgEl) heroImgEl.src = imgs.heroBanner;
+    }
+    if ((page === 'home' || page === 'about') && imgs.aboutStudio) {
+      const aboutImg = document.querySelector('.editorial-image--studio img, .editorial-split .editorial-image img');
+      if (aboutImg) aboutImg.src = imgs.aboutStudio;
+    }
+  }
   if (page === 'home' && settings.homepage) {
     const h = settings.homepage;
     const headlineEl = document.querySelector('.hero-headline');
@@ -85,7 +102,7 @@ function applyCmsSettings(settings, page) {
     if (leadEl && (lang === 'en' ? h.heroDescEn : h.heroDescBn)) {
       leadEl.textContent = lang === 'en' ? h.heroDescEn : h.heroDescBn;
     }
-    if (heroImgEl && h.heroImage) {
+    if (heroImgEl && h.heroImage && !settings.siteImages?.heroBanner) {
       heroImgEl.src = h.heroImage;
     }
   }

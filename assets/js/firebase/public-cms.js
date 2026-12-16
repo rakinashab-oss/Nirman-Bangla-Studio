@@ -126,14 +126,15 @@ export async function getPublicServices() {
 export async function getPublicSettings() {
   if (!isFirebaseConfigured()) return null;
   try {
-    const [general, homepage, contact, social, footer] = await Promise.all([
+    const [general, homepage, contact, social, footer, siteImages] = await Promise.all([
       fetchDocument('websiteSettings', 'general'),
       fetchDocument('websiteSettings', 'homepage'),
       fetchDocument('websiteSettings', 'contact'),
       fetchDocument('websiteSettings', 'social'),
-      fetchDocument('websiteSettings', 'footer')
+      fetchDocument('websiteSettings', 'footer'),
+      fetchDocument('websiteSettings', 'siteImages')
     ]);
-    return { general, homepage, contact, social, footer };
+    return { general, homepage, contact, social, footer, siteImages };
   } catch (err) {
     console.warn('Firestore settings fallback:', err.message);
     return null;

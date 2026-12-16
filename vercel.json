@@ -12,6 +12,7 @@
     { "source": "/admin/blogs/create", "destination": "/admin/blogs/create.html" },
     { "source": "/admin/blogs/edit", "destination": "/admin/blogs/edit.html" },
     { "source": "/admin/services", "destination": "/admin/services.html" },
+    { "source": "/admin/site-images", "destination": "/admin/site-images.html" },
     { "source": "/admin/inquiries", "destination": "/admin/inquiries.html" },
     { "source": "/admin/settings", "destination": "/admin/settings.html" },
     { "source": "/admin/settings/website", "destination": "/admin/settings/website.html" },

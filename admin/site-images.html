@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Images Manager | Nirman Bangla Studio CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-mount"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title">Website Image &amp; Media Manager</h1>
+            <p class="admin-page-sub">Replace static website visuals in real time without editing HTML or CSS.</p>
+          </div>
+          <a href="/index.html" target="_blank" class="btn btn--outline">View Live Website ↗</a>
+        </div>
+
+        <div id="site-images-mount" class="loading-state">Loading live site images...</div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { requireAdminAuth } from '/assets/js/firebase/auth-guard.js';
+    import { fetchDocument, setRecord } from '/assets/js/firebase/db.js';
+    import { compressImageToDataUrl } from '/assets/js/firebase/uploader.js';
+    import { initAdminShell, showToast } from '/admin/assets/js/admin-shell.js';
+
+    const IMAGE_SLOTS = [
+      {
+        key: 'heroBanner',
+        section: 'Homepage',
+        title: 'Homepage Hero Banner Image',
+        dimensions: 'Recommended: 1920 × 1080 px (16:9)',
+        defaultUrl: '/assets/images/hero-architecture.jpg',
+        isLogo: false
+      },
+      {
+        key: 'aboutStudio',
+        section: 'Homepage & About Page',
+        title: 'About / Studio & Philosophy Image',
+        dimensions: 'Recommended: 1200 × 900 px (4:3)',
+        defaultUrl: '/assets/images/studio-workspace.jpg',
+        isLogo: false
+      },
+      {
+        key: 'servicePreDesign',
+        section: 'Service Category Thumbnail',
+        title: 'Pre-Design Thumbnail',
+        dimensions: 'Recommended: 800 × 600 px (4:3)',
+        defaultUrl: '/assets/images/project-structural.jpg',
+        isLogo: false
+      },
+      {
+        key: 'serviceDesign',
+        section: 'Service Category Thumbnail',
+        title: 'Design Thumbnail',
+        dimensions: 'Recommended: 800 × 600 px (4:3)',
+        defaultUrl: '/assets/images/project-residential-2.jpg',
+        isLogo: false
+      },
+      {
+        key: 'serviceExecution',
+        section: 'Service Category Thumbnail',
+        title: 'Execution Thumbnail',
+        dimensions: 'Recommended: 800 × 600 px (4:3)',
+        defaultUrl: '/assets/images/project-commercial.jpg',
+        isLogo: false
+      },
+      {
+        key: 'serviceOther',
+        section: 'Service Category Thumbnail',
+        title: 'Other Services Thumbnail',
+        dimensions: 'Recommended: 800 × 600 px (4:3)',
+        defaultUrl: '/assets/images/project-pavilion.jpg',
+        isLogo: false
+      },
+      {
+        key: 'logoLight',
+        section: 'Brand Identity',
+        title: 'Brand Logo (Light Header)',
+        dimensions: 'Transparent PNG · Recommended: 600 × 200 px',
+        defaultUrl: '/assets/images/logo.png',
+        isLogo: true,
+        darkBg: false
+      },
+      {
+        key: 'logoDark',
+        section: 'Brand Identity',
+        title: 'Brand Logo (Dark Footer)',
+        dimensions: 'Transparent PNG · Recommended: 600 × 200 px',
+        defaultUrl: '/assets/images/logo.png',
+        isLogo: true,
+        darkBg: true
+      }
+    ];
+
+    const admin = await requireAdminAuth();
+    let currentImages = {};
+
+    if (admin) {
+      initAdminShell({
+        activeKey: 'site-images',
+        breadcrumbs: [{ label: 'Admin', href: '/admin/dashboard.html' }, { label: 'Site Images' }],
+        adminUser: admin
+      });
+      await loadSiteImages();
+    }
+
+    async function loadSiteImages() {
+      const mount = document.getElementById('site-images-mount');
+      try {
+        const docData = await fetchDocument('websiteSettings', 'siteImages');
+        currentImages = docData || {};
+        renderSlots();
+      } catch (err) {
+        mount.className = 'empty-state';
+        mount.textContent = 'Failed to load site images: ' + err.message;
+      }
+    }
+
+    function renderSlots() {
+      const mount = document.getElementById('site-images-mount');
+      mount.className = 'form-grid form-grid--2';
+      mount.innerHTML = IMAGE_SLOTS.map(slot => {
+        const src = currentImages[slot.key] || slot.defaultUrl;
+        const previewClasses = [
+          'site-image-preview',
+          slot.isLogo ? 'site-image-preview--logo' : '',
+          slot.darkBg ? 'site-image-preview--dark' : ''
+        ].filter(Boolean).join(' ');
+
+        return `
+          <section class="site-image-card" data-slot="${slot.key}">
+            <div>
+              <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:0.25rem;">
+                ${slot.section}
+              </div>
+              <h2 style="margin:0 0 0.25rem;font-size:1.05rem;font-weight:600;">${slot.title}</h2>
+              <p style="margin:0 0 0.85rem;font-size:0.8rem;color:var(--text-muted);">${slot.dimensions}</p>
+              <img src="${src}" alt="${slot.title}" class="${previewClasses}" id="preview-${slot.key}">
+            </div>
+
+            <div>
+              <input type="file" id="file-${slot.key}" accept="image/jpeg,image/png,image/webp" style="display:none;">
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn--primary btn--sm" data-replace="${slot.key}" id="btn-${slot.key}">
+                  Replace Image
+                </button>
+                <button type="button" class="btn btn--outline btn--sm" data-reset="${slot.key}">
+                  Reset Default
+                </button>
+              </div>
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      mount.querySelectorAll('[data-replace]').forEach(btn => {
+        const key = btn.dataset.replace;
+        const fileInput = document.getElementById(`file-${key}`);
+        btn.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', async e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          await handleUploadSlot(key, file);
+        });
+      });
+
+      // Drag and drop on each card
+      mount.querySelectorAll('[data-slot]').forEach(card => {
+        const key = card.dataset.slot;
+        card.addEventListener('dragover', e => {
+          e.preventDefault();
+          card.style.borderColor = 'var(--brand-yellow)';
+        });
+        card.addEventListener('dragleave', () => {
+          card.style.borderColor = 'var(--border-hairline)';
+        });
+        card.addEventListener('drop', async e => {
+          e.preventDefault();
+          card.style.borderColor = 'var(--border-hairline)';
+          const file = e.dataTransfer?.files?.[0];
+          if (file) await handleUploadSlot(key, file);
+        });
+      });
+
+      mount.querySelectorAll('[data-reset]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const key = btn.dataset.reset;
+          const slot = IMAGE_SLOTS.find(s => s.key === key);
+          if (!slot) return;
+          try {
+            await setRecord('websiteSettings', 'siteImages', { [key]: slot.defaultUrl }, admin.uid);
+            currentImages[key] = slot.defaultUrl;
+            document.getElementById(`preview-${key}`).src = slot.defaultUrl;
+            showToast(`${slot.title} reset to default.`);
+          } catch (err) {
+            showToast('Reset failed: ' + err.message, 'error');
+          }
+        });
+      });
+    }
+
+    async function handleUploadSlot(key, file) {
+      const btn = document.getElementById(`btn-${key}`);
+      const slot = IMAGE_SLOTS.find(s => s.key === key);
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-inline"></span> Uploading...';
+
+      try {
+        const res = await compressImageToDataUrl(file);
+        await setRecord('websiteSettings', 'siteImages', { [key]: res.url }, admin.uid);
+        currentImages[key] = res.url;
+        document.getElementById(`preview-${key}`).src = res.url;
+        showToast(`${slot?.title || 'Image'} updated and published live!`);
+      } catch (err) {
+        showToast('Upload failed: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Replace Image';
+      }
+    }
+  </script>
+</body>
+</html>

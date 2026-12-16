@@ -484,14 +484,15 @@ button, input, select, textarea {
 }
 
 .btn--primary {
-  background-color: var(--bg-dark);
-  color: var(--text-inverse);
-  border-color: var(--bg-dark);
+  background-color: var(--brand-yellow);
+  color: #1E1C1A;
+  border-color: var(--brand-yellow);
+  font-weight: 600;
 }
 
 .btn--primary:hover {
-  background-color: var(--accent);
-  border-color: var(--accent);
+  background-color: var(--brand-yellow-hover);
+  border-color: var(--brand-yellow-hover);
 }
 
 .btn--outline {
@@ -607,11 +608,59 @@ button, input, select, textarea {
 
 /* Image Uploader & Gallery Manager */
 .upload-dropzone {
-  border: 1px dashed var(--border-strong);
+  border: 1.5px dashed var(--border-strong);
   background-color: var(--bg-primary);
   padding: 1.25rem;
   text-align: center;
   cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.upload-dropzone.is-dragover,
+.upload-dropzone:hover {
+  border-color: var(--brand-yellow);
+  background-color: var(--brand-yellow-soft);
+}
+
+.site-image-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-hairline);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.site-image-preview {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-hairline);
+}
+
+.site-image-preview--logo {
+  object-fit: contain;
+  padding: 1rem;
+}
+
+.site-image-preview--dark {
+  background-color: #1E1C1A;
+}
+
+.spinner-inline {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(30, 28, 26, 0.25);
+  border-top-color: #1E1C1A;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 .gallery-preview-grid {

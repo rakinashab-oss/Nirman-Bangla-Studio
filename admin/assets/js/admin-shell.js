@@ -11,18 +11,15 @@ const ADMIN_NAV = [
   ]},
   { group: 'Content CMS', items: [
     { href: '/admin/projects.html', key: 'projects', label: 'Projects', icon: '◩' },
-    { href: '/admin/blogs.html', key: 'blogs', label: 'Journal / Blogs', icon: '▤' },
+    { href: '/admin/blogs.html', key: 'blogs', label: 'Blog / Journal', icon: '▤' },
+    { href: '/admin/site-images.html', key: 'site-images', label: 'Site Images', icon: '◲' },
     { href: '/admin/services.html', key: 'services', label: 'Services', icon: '◈' }
   ]},
   { group: 'Client Relations', items: [
     { href: '/admin/inquiries.html', key: 'inquiries', label: 'Inquiries', icon: '✉', badgeId: 'nav-inquiry-badge' }
   ]},
   { group: 'Configuration', items: [
-    { href: '/admin/settings.html', key: 'settings', label: 'Settings Overview', icon: '⚙' },
-    { href: '/admin/settings/website.html', key: 'settings-website', label: 'Website & Home', icon: '⌂' },
-    { href: '/admin/settings/contact.html', key: 'settings-contact', label: 'Contact Info', icon: '☎' },
-    { href: '/admin/settings/social.html', key: 'settings-social', label: 'Social Links', icon: '↗' },
-    { href: '/admin/settings/legal.html', key: 'settings-legal', label: 'Legal Pages', icon: '§' },
+    { href: '/admin/settings.html', key: 'settings', label: 'Settings', icon: '⚙' },
     { href: '/admin/profile.html', key: 'profile', label: 'Admin Profile', icon: '◉' }
   ]}
 ];

@@ -44,12 +44,11 @@
               <div class="form-field">
                 <label class="form-label" for="category">Project Category *</label>
                 <select id="category" class="form-select" required>
-                  <option value="Residential Architecture">Residential Architecture</option>
-                  <option value="Commercial Architecture">Commercial Architecture</option>
+                  <option value="Building Design">Building Design</option>
                   <option value="Interior Design">Interior Design</option>
-                  <option value="Structural Design">Structural Design</option>
-                  <option value="Civil Engineering">Civil Engineering</option>
-                  <option value="3D Visualization">3D Visualization</option>
+                  <option value="Landscape Design">Landscape Design</option>
+                  <option value="Digital Survey">Digital Survey</option>
+                  <option value="Project Management">Project Management</option>
                   <option value="Other">Other</option>
                 </select>
               </div>
@@ -62,8 +61,15 @@
                 <input type="text" id="projectType" class="form-input" placeholder="e.g., Duplex Villa / Commercial Complex">
               </div>
               <div class="form-field">
-                <label class="form-label" for="completionYear">Completion Year (Optional)</label>
+                <label class="form-label" for="completionYear">Project Year (Optional)</label>
                 <input type="text" id="completionYear" class="form-input" placeholder="e.g., 2026">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="projectStatus">Project Stage</label>
+                <select id="projectStatus" class="form-select">
+                  <option value="Completed">Completed</option>
+                  <option value="Ongoing">Ongoing</option>
+                </select>
               </div>
               <div class="form-field">
                 <label class="form-label" for="area">Project Area (Optional)</label>
@@ -119,13 +125,21 @@
             <div class="form-grid form-grid--2">
               <div class="form-field">
                 <label class="form-label">Main Cover Image</label>
-                <input type="file" id="cover-file-input" accept="image/jpeg,image/png,image/webp" class="form-input">
+                <label class="upload-dropzone" id="cover-dropzone" for="cover-file-input" style="display:block;">
+                  <span style="font-size:0.85rem;font-weight:600;">Drag &amp; drop cover image or click to browse</span><br>
+                  <small style="color:var(--text-muted);">JPG, PNG, WebP (Auto-compressed)</small>
+                </label>
+                <input type="file" id="cover-file-input" accept="image/jpeg,image/png,image/webp" style="display:none;">
                 <input type="url" id="coverImageUrl" class="form-input" placeholder="Or paste cover image URL..." style="margin-top:0.5rem;">
                 <div id="cover-preview"></div>
               </div>
               <div class="form-field">
-                <label class="form-label">Upload Multiple Gallery Images (JPG/PNG/WebP, max 5MB)</label>
-                <input type="file" id="gallery-files-input" accept="image/jpeg,image/png,image/webp" multiple class="form-input">
+                <label class="form-label">Project Gallery (Multiple Images)</label>
+                <label class="upload-dropzone" id="gallery-dropzone" for="gallery-files-input" style="display:block;">
+                  <span style="font-size:0.85rem;font-weight:600;">Drag &amp; drop gallery photos or click to browse</span><br>
+                  <small style="color:var(--text-muted);">Select multiple interior/exterior/3D images</small>
+                </label>
+                <input type="file" id="gallery-files-input" accept="image/jpeg,image/png,image/webp" multiple style="display:none;">
                 <div style="display:flex;gap:0.4rem;margin-top:0.5rem;">
                   <input type="url" id="manual-gallery-url" class="form-input" placeholder="Or paste gallery image URL...">
                   <button type="button" id="add-gallery-url-btn" class="btn btn--outline btn--sm">Add</button>
