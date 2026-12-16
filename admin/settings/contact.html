@@ -28,10 +28,10 @@
           <div class="form-grid form-grid--2">
             <div class="form-field"><label class="form-label">Business Name</label><input type="text" id="businessName" class="form-input" value="Nirman Bangla Studio" required></div>
             <div class="form-field"><label class="form-label">Location</label><input type="text" id="location" class="form-input" value="Jashore, Khulna, Bangladesh, 7400" required></div>
-            <div class="form-field"><label class="form-label">Primary Phone</label><input type="text" id="phone" class="form-input" value="01310-512471" required></div>
-            <div class="form-field"><label class="form-label">WhatsApp Number</label><input type="text" id="whatsapp" class="form-input" value="+8801310512471" required></div>
-            <div class="form-field"><label class="form-label">Additional Contact</label><input type="text" id="additionalPhone" class="form-input" value="+8801844871303"></div>
-            <div class="form-field"><label class="form-label">Email Address</label><input type="email" id="email" class="form-input" value="nirmanbanglastudio@gmail.com" required></div>
+            <div class="form-field"><label class="form-label">Primary Phone</label><input type="text" id="phone" class="form-input" value="01310512471" required></div>
+            <div class="form-field"><label class="form-label">WhatsApp Number</label><input type="text" id="whatsapp" class="form-input" value="01310512471" required></div>
+            <div class="form-field"><label class="form-label">Additional Contact (Optional)</label><input type="text" id="additionalPhone" class="form-input" value=""></div>
+            <div class="form-field"><label class="form-label">Email Address</label><input type="email" id="email" class="form-input" value="contact@nirmanbanglastudio.com" required></div>
           </div>
           <div style="display:flex;justify-content:flex-end;margin-top:1.25rem;">
             <button type="submit" class="btn btn--primary">Save Contact Settings</button>
@@ -56,10 +56,10 @@
       if (existing) {
         document.getElementById('businessName').value = existing.businessName || 'Nirman Bangla Studio';
         document.getElementById('location').value = existing.location || 'Jashore, Khulna, Bangladesh, 7400';
-        document.getElementById('phone').value = existing.phone || '01310-512471';
-        document.getElementById('whatsapp').value = existing.whatsapp || '+8801310512471';
-        document.getElementById('additionalPhone').value = existing.additionalPhone || '+8801844871303';
-        document.getElementById('email').value = existing.email || 'nirmanbanglastudio@gmail.com';
+        document.getElementById('phone').value = existing.phone || '01310512471';
+        document.getElementById('whatsapp').value = existing.whatsapp || '01310512471';
+        document.getElementById('additionalPhone').value = existing.additionalPhone || '';
+        document.getElementById('email').value = existing.email || 'contact@nirmanbanglastudio.com';
       }
     }
 

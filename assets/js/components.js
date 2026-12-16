@@ -132,8 +132,8 @@ function renderHeader(activePage) {
         </a>
         <div class="mobile-contact-meta">
           <span>Jashore, Khulna, Bangladesh, 7400</span>
-          <a href="tel:+8801310512471">Phone: 01310-512471</a>
-          <a href="mailto:nirmanbanglastudio@gmail.com">nirmanbanglastudio@gmail.com</a>
+          <a href="tel:+8801310512471">Phone: 01310512471</a>
+          <a href="mailto:contact@nirmanbanglastudio.com">contact@nirmanbanglastudio.com</a>
         </div>
       </div>
     </div>
@@ -222,15 +222,13 @@ function renderFooter() {
               <div class="footer-contact-item">
                 <strong>Phone &amp; WhatsApp</strong>
                 <span>
-                  <a href="tel:+8801310512471">01310-512471</a> ·
+                  <a href="tel:+8801310512471">01310512471</a> ·
                   <a href="https://wa.me/8801310512471" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                  <span style="opacity:0.45;"> | </span>
-                  <a href="tel:+8801844871303">+8801844871303</a>
                 </span>
               </div>
               <div class="footer-contact-item">
                 <strong>Email</strong>
-                <a href="mailto:nirmanbanglastudio@gmail.com">nirmanbanglastudio@gmail.com</a>
+                <a href="mailto:contact@nirmanbanglastudio.com">contact@nirmanbanglastudio.com</a>
               </div>
               <div class="footer-contact-item">
                 <strong>Social</strong>

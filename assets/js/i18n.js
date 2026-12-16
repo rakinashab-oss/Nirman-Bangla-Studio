@@ -163,7 +163,7 @@ export const EN_TRANSLATIONS = {
   'consult.s2.title': 'In-Person or Online Meeting',
   'consult.s2.desc': 'Scheduled discussion at our Jashore studio or via phone and WhatsApp.',
   'consult.s3.title': 'Direct Communication',
-  'consult.s3.desc': 'For immediate assistance, call <a href="tel:+8801310512471" class="editorial-link">01310-512471</a> or message on <a href="https://wa.me/8801310512471" target="_blank" rel="noopener noreferrer" class="editorial-link">WhatsApp</a>.',
+  'consult.s3.desc': 'For immediate assistance, call <a href="tel:+8801310512471" class="editorial-link">01310512471</a> or message on <a href="https://wa.me/8801310512471" target="_blank" rel="noopener noreferrer" class="editorial-link">WhatsApp</a>.',
 
   'form.name.label': 'Full Name * <span class="form-label-en">Required</span>',
   'form.mobile.label': 'Mobile Number * <span class="form-label-en">Required</span>',
@@ -177,9 +177,9 @@ export const EN_TRANSLATIONS = {
   'form.date.label': 'Preferred Date <span class="form-label-en">Schedule</span>',
   'form.desc.label': 'Project Description * <span class="form-label-en">Required</span>',
   'form.submit': 'Submit Consultation Request <span class="btn-arrow">→</span>',
-  'form.note': '* Your information is kept confidential. For immediate assistance, contact us via WhatsApp (+8801310512471) or Phone (01310-512471).',
+  'form.note': '* Your information is kept confidential. For immediate assistance, contact us via WhatsApp (01310512471) or Phone (01310512471).',
   'form.success.title': 'Your Request Has Been Received',
-  'form.success.note': 'Our architecture and engineering team will contact you shortly. For urgent inquiries, reach us directly on WhatsApp (+8801310512471) or Phone (01310-512471).',
+  'form.success.note': 'Our architecture and engineering team will contact you shortly. For urgent inquiries, reach us directly on WhatsApp (01310512471) or Phone (01310512471).',
   'form.success.wa': 'Message on WhatsApp',
   'form.success.reset': 'Fill Form Again',
 
@@ -195,7 +195,7 @@ export const EN_TRANSLATIONS = {
   'contact.c3.title': 'Email &amp; Social Media',
   'contact.c3.desc': 'For official proposals, documents, and design correspondence.',
   'contact.c4.title': 'Office Location',
-  'contact.map.desc': 'An interactive Google Map will be embedded here once the exact street address is finalized. Please call 01310-512471 prior to visiting.',
+  'contact.map.desc': 'An interactive Google Map will be embedded here once the exact street address is finalized. Please call 01310512471 prior to visiting.',
 
   /* ---------------- LEGAL PAGES ---------------- */
   'legal.updated': 'Last Updated: December 2026',
@@ -207,7 +207,7 @@ export const EN_TRANSLATIONS = {
   'privacy.s3.h': '3. Third-Party Sharing',
   'privacy.s3.p': 'No personal information is sold or transferred to third parties without your consent.',
   'privacy.s4.h': '4. Contact',
-  'privacy.s4.p': 'For any questions regarding this Privacy Policy, please contact: nirmanbanglastudio@gmail.com or 01310-512471.',
+  'privacy.s4.p': 'For any questions regarding this Privacy Policy, please contact: contact@nirmanbanglastudio.com or 01310512471.',
 
   'terms.title': 'Terms &amp; Conditions',
   'terms.s1.h': '1. Use of Website',
