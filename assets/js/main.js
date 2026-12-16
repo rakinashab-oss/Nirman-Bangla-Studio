@@ -112,10 +112,12 @@ async function initHomePage() {
   if (servicesList) {
     servicesList.innerHTML = cachedServices.map(s => `
       <div class="service-row reveal">
-        <span class="service-index">${s.index}</span>
-        <div class="service-titles">
-          <h3 class="heading-md">${lang === 'en' ? s.enTitle : s.bnTitle}</h3>
-          <span class="service-en-title">${s.category ? `${s.category} · ` : ''}${s.enTitle}</span>
+        <div class="service-head-inline">
+          <span class="service-index">${s.index}</span>
+          <div class="service-titles">
+            <h3 class="heading-md">${lang === 'en' ? s.enTitle : s.bnTitle}</h3>
+            <span class="service-en-title">${s.category ? `${s.category} · ` : ''}${s.enTitle}</span>
+          </div>
         </div>
         <p class="body-text">${lang === 'en' ? s.shortDescEn : s.shortDesc}</p>
         <a href="services.html#${s.id}" class="editorial-link">
@@ -552,8 +554,8 @@ async function initServicesPage() {
       return `
         <section class="service-cat-card reveal" aria-label="${cat}">
           <div class="service-cat-head">
-            <h2 class="service-cat-title">${catLabel}</h2>
             <span class="service-cat-num">${catNum}</span>
+            <h2 class="service-cat-title">${catLabel}</h2>
           </div>
           <div class="service-items-stack">
             ${items.map(s => `
