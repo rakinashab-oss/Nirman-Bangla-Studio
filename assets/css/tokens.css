@@ -4,56 +4,57 @@
    ========================================================================== */
 
 :root {
-  /* Kinfolk Editorial Gallery Foundation Palette */
-  --kinfolk-ivory: #F5F2EA;
-  --kinfolk-cream: #EAE5DA;
-  --kinfolk-sand: #D8CDBB;
+  /* Standardized Two-Tone Architectural Palette */
+  --kinfolk-ivory: #FAF9F5;       /* Color A: Crisp architectural off-white */
+  --kinfolk-cream: #EAE6DC;       /* Color B: Soft warm beige/sand */
+  --kinfolk-sand: #DCD6C8;        /* Subtle architectural border/divider */
   --kinfolk-taupe: #A89B89;
-  --kinfolk-warm-grey: #827C73;
-  --kinfolk-charcoal: #292824;
-  --kinfolk-olive-grey: #777765;
-  --kinfolk-brown: #8C7865;
-  --kinfolk-white: #FFFFFF;
+  --kinfolk-warm-grey: #57534C;   /* Crisp readable secondary ink */
+  --kinfolk-charcoal: #1E1C1A;    /* Primary dark charcoal */
+  --kinfolk-ink-soft: #2C2A27;    /* Supporting dark ink */
+  --kinfolk-olive-grey: #6E685F;
+  --kinfolk-brown: #B8860B;       /* Warm dark gold accent for text/lines */
+  --kinfolk-white: #FAF9F5;       /* Keep consistent with Color A (no stark #FFFFFF) */
 
   /* Brand Architectural Yellow Accent */
-  --brand-yellow: #E5A93B;
-  --brand-yellow-hover: #C98F22;
-  --brand-yellow-soft: rgba(229, 169, 59, 0.14);
+  --brand-yellow: #DFA63C;
+  --brand-yellow-hover: #C68E25;
+  --brand-yellow-soft: rgba(223, 166, 60, 0.16);
 
   /* Semantic Surface Tokens */
-  --bg-primary: var(--kinfolk-ivory);     /* #F5F2EA — Main background */
-  --bg-secondary: var(--kinfolk-cream);   /* #EAE5DA — Alternating sections */
-  --bg-tertiary: var(--kinfolk-sand);     /* #D8CDBB — Subtle tonal variation */
-  --bg-elevated: var(--kinfolk-ivory);    /* Calm editorial container surface */
-  --bg-pure: var(--kinfolk-white);        /* #FFFFFF — Pure white accents */
-  --bg-dark: var(--kinfolk-charcoal);     /* #292824 — Footer & dark CTA bands */
-  --bg-dark-elevated: #22211E;
+  --bg-primary: var(--kinfolk-ivory);     /* #FAF9F5 — Color A */
+  --bg-secondary: var(--kinfolk-cream);   /* #EAE6DC — Color B */
+  --bg-tertiary: var(--kinfolk-sand);     /* #DCD6C8 — Borders & subtle fills */
+  --bg-elevated: var(--kinfolk-ivory);
+  --bg-pure: var(--kinfolk-ivory);
+  --bg-dark: var(--kinfolk-charcoal);     /* #1E1C1A — Footer */
+  --bg-dark-elevated: #262320;
 
   /* Semantic Typography Tokens */
-  --text-primary: var(--kinfolk-charcoal);      /* #292824 — Primary headings & text */
-  --text-secondary: var(--kinfolk-warm-grey);   /* #827C73 — Secondary descriptions */
-  --text-muted: var(--kinfolk-olive-grey);      /* #777765 — Captions & metadata */
-  --text-inverse: var(--kinfolk-ivory);         /* #F5F2EA — Text on dark surfaces */
-  --text-inverse-muted: var(--kinfolk-taupe);   /* #A89B89 — Muted text on dark */
+  --text-primary: var(--kinfolk-charcoal);      /* #1E1C1A */
+  --text-secondary: var(--kinfolk-ink-soft);    /* #2C2A27 */
+  --text-muted: var(--kinfolk-olive-grey);      /* #6E685F */
+  --text-inverse: #FAF9F5;
+  --text-inverse-muted: #C2BCB0;
 
   /* Editorial Accent Tokens */
-  --accent: var(--kinfolk-brown);               /* #8C7865 — Muted Brown */
-  --accent-hover: var(--kinfolk-olive-grey);    /* #777765 — Olive Grey */
-  --accent-subtle: rgba(140, 120, 101, 0.12);
-  --accent-border: rgba(140, 120, 101, 0.28);
+  --accent: #B8860B;
+  --accent-hover: var(--brand-yellow-hover);
+  --accent-subtle: rgba(223, 166, 60, 0.14);
+  --accent-border: rgba(223, 166, 60, 0.45);
 
   /* Tonal & Hairline Borders */
-  --border-hairline: rgba(41, 40, 36, 0.12);
-  --border-strong: rgba(41, 40, 36, 0.30);
-  --border-inverse: rgba(245, 242, 234, 0.16);
-  --border-inverse-strong: rgba(245, 242, 234, 0.35);
+  --border-hairline: #DCD6C8;
+  --border-strong: #C5BEB0;
+  --border-inverse: rgba(250, 249, 245, 0.14);
+  --border-inverse-strong: rgba(250, 249, 245, 0.35);
 
   /* Header & Overlay Surfaces */
-  --header-bg: rgba(245, 242, 234, 0.94);
-  --header-bg-scrolled: rgba(245, 242, 234, 0.98);
-  --lightbox-bg: rgba(41, 40, 36, 0.96);
-  --overlay-dark: rgba(41, 40, 36, 0.80);
-  --grid-line: rgba(41, 40, 36, 0.05);
+  --header-bg: rgba(250, 249, 245, 0.96);
+  --header-bg-scrolled: rgba(250, 249, 245, 0.99);
+  --lightbox-bg: rgba(30, 28, 26, 0.96);
+  --overlay-dark: rgba(30, 28, 26, 0.82);
+  --grid-line: rgba(30, 28, 26, 0.05);
 
   /* Status Colors (Muted Editorial) */
   --status-success: var(--kinfolk-olive-grey);

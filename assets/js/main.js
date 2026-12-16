@@ -327,7 +327,7 @@ async function initProjectDetailPage() {
       </div>
     </section>
 
-    <section class="section" style="padding-top: 2.5rem;">
+    <section class="section section--surface" style="padding-top: 2.5rem;">
       <div class="container">
         <div class="hero-image-frame" style="margin-bottom: 2.5rem;">
           <img src="${project.coverImage}" alt="${title}">
@@ -697,7 +697,7 @@ async function initArticlePage() {
       </div>
     </section>
 
-    <section class="section" style="padding-top: 2.5rem;">
+    <section class="section section--surface" style="padding-top: 2.5rem;">
       <div class="container container--narrow">
         <div class="hero-image-frame" style="margin-bottom: 2.5rem;">
           <img src="${article.image}" alt="${title}">
@@ -722,7 +722,7 @@ async function initArticlePage() {
       </div>
     </section>
 
-    <section class="section section--surface">
+    <section class="section">
       <div class="container">
         <div class="section-header">
           <div>
