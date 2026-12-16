@@ -110,17 +110,16 @@ async function initHomePage() {
 
   const servicesList = document.getElementById('home-services-list');
   if (servicesList) {
-    const topServices = cachedServices.slice(0, 5);
-    servicesList.innerHTML = topServices.map(s => `
+    servicesList.innerHTML = cachedServices.map(s => `
       <div class="service-row reveal">
         <span class="service-index">${s.index}</span>
         <div class="service-titles">
           <h3 class="heading-md">${lang === 'en' ? s.enTitle : s.bnTitle}</h3>
-          <span class="service-en-title">${s.enTitle}</span>
+          <span class="service-en-title">${s.category ? `${s.category} · ` : ''}${s.enTitle}</span>
         </div>
         <p class="body-text">${lang === 'en' ? s.shortDescEn : s.shortDesc}</p>
         <a href="services.html#${s.id}" class="editorial-link">
-          ${lang === 'en' ? 'View Details →' : 'বিস্তারিত দেখুন →'}
+          ${lang === 'en' ? 'Consult Now →' : 'পরামর্শ নিন →'}
         </a>
       </div>
     `).join('');
@@ -492,34 +491,96 @@ function initLightbox(galleryItems, lang = getLanguage()) {
 }
 
 /* ---------------- SERVICES PAGE ---------------- */
+function getServiceLineIcon(iconKey = '') {
+  switch (iconKey) {
+    case 'survey':
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2v5M12 13v9M4 22h16M5 10h4M15 10h4"/></svg>';
+    case 'landscape':
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 20h18"/><path d="M5 20c0-5 3-9 7-9s7 4 7 9"/><path d="M12 11V4M9 7l3-3 3 3"/></svg>';
+    case 'building':
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3" width="16" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-5h4v5"/></svg>';
+    case 'interior':
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 13h16v5H4z"/><path d="M6 13V7h12v6"/><path d="M6 18v3M18 18v3"/></svg>';
+    case 'costing':
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="3" width="14" height="18"/><path d="M8 7h8M8 11h2M12 11h4M8 15h2M12 15h4"/></svg>';
+    case 'inspection':
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 11l3 3L20 6"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>';
+    case 'management':
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="7" height="7"/><rect x="14" y="4" width="7" height="7"/><rect x="8.5" y="14" width="7" height="7"/><path d="M6.5 11v2h11v-2M12 13v1"/></svg>';
+    case 'water':
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 1 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 15.5a3 3 0 0 0 3 2.5"/></svg>';
+    default:
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M9 21V9"/></svg>';
+  }
+}
+
 async function initServicesPage() {
+  const tabsMount = document.getElementById('services-filter-tabs');
   const grid = document.getElementById('services-full-grid');
   if (!grid) return;
 
   if (!cachedServices) cachedServices = await getPublicServices();
   const lang = getLanguage();
 
-  grid.innerHTML = cachedServices.map(s => `
-    <article class="service-card reveal" id="${s.id}">
-      <div>
-        <div class="service-card-media">
-          <img src="${s.image}" alt="${lang === 'en' ? s.enTitle : s.bnTitle}" loading="lazy">
-        </div>
-        <div class="service-card-body">
-          <div>
-            <span class="en-label en-label--accent" style="margin-bottom: 0.75rem;">${s.index} / ${s.enTitle}</span>
-            <h2 class="heading-md" style="margin-bottom: 0.75rem;">${lang === 'en' ? s.enTitle : s.bnTitle}</h2>
-            <p class="body-text">${lang === 'en' ? s.fullDescEn : s.fullDesc}</p>
+  const categories = ['Pre-Design', 'Design', 'Execution', 'Other Services'];
+  const tabList = ['All', ...categories];
+  let activeTab = 'All';
+
+  const renderTabs = () => {
+    if (!tabsMount) return;
+    tabsMount.innerHTML = tabList.map(cat => `
+      <button type="button" class="services-tab-btn ${cat === activeTab ? 'is-active' : ''}" data-srv-tab="${cat}">
+        ${cat}
+      </button>
+    `).join('');
+
+    tabsMount.querySelectorAll('[data-srv-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.srvTab;
+        renderTabs();
+        renderGrid();
+      });
+    });
+  };
+
+  const renderGrid = () => {
+    const visibleCats = activeTab === 'All' ? categories : [activeTab];
+    grid.classList.toggle('services-dark-grid--single', visibleCats.length === 1);
+
+    grid.innerHTML = visibleCats.map((cat, cIdx) => {
+      const items = cachedServices.filter(s => (s.category || 'Design') === cat);
+      if (!items.length) return '';
+      const catNum = String(categories.indexOf(cat) + 1).padStart(2, '0');
+      const catLabel = lang === 'en' ? cat : (items[0]?.categoryBn ? `${cat} — ${items[0].categoryBn}` : cat);
+
+      return `
+        <section class="service-cat-card reveal" aria-label="${cat}">
+          <div class="service-cat-head">
+            <h2 class="service-cat-title">${catLabel}</h2>
+            <span class="service-cat-num">${catNum}</span>
           </div>
-          <div>
-            <a href="consultation.html?service=${encodeURIComponent(s.enTitle)}" class="btn btn--outline btn--sm">
-              ${lang === 'en' ? 'Book Consultation' : 'পরামর্শ বুক করুন'} <span class="btn-arrow">→</span>
-            </a>
+          <div class="service-items-stack">
+            ${items.map(s => `
+              <div class="service-item-row" id="${s.id}">
+                <div class="service-item-icon">${getServiceLineIcon(s.icon)}</div>
+                <div>
+                  <h3 class="service-item-title">${lang === 'en' ? s.enTitle : s.bnTitle}</h3>
+                  <p class="service-item-desc">${lang === 'en' ? s.shortDescEn : s.shortDesc}</p>
+                </div>
+                <a href="consultation.html?service=${encodeURIComponent(s.enTitle)}" class="service-item-cta">
+                  ${lang === 'en' ? 'Consult Now' : 'পরামর্শ নিন'} →
+                </a>
+              </div>
+            `).join('')}
           </div>
-        </div>
-      </div>
-    </article>
-  `).join('');
+        </section>
+      `;
+    }).join('');
+    initScrollReveal();
+  };
+
+  renderTabs();
+  renderGrid();
 }
 
 /* ---------------- JOURNAL PAGE ---------------- */

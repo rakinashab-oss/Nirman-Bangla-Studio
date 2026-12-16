@@ -90,8 +90,8 @@ export const EN_TRANSLATIONS = {
   'home.projects.link': 'View All Projects →',
 
   'home.services.heading': 'Our Integrated Services',
-  'home.services.desc': 'Comprehensive architectural, structural, and interior solutions from initial planning to execution.',
-  'home.services.link': 'Explore All 9 Services →',
+  'home.services.desc': 'Structured solutions across Pre-Design, Design, Execution, and Project Management.',
+  'home.services.link': 'Explore All Services →',
 
   'home.process.heading': 'Our Disciplined Working Process',
   'home.process.desc': 'Every project progresses with transparency, punctuality, and close collaboration with our clients.',

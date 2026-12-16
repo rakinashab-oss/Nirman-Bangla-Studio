@@ -78,6 +78,8 @@ function mapFirestoreService(doc, idx) {
   return {
     id: doc.id,
     index: String(idx + 1).padStart(2, '0'),
+    category: doc.category || 'Design',
+    icon: doc.icon || 'building',
     enTitle: doc.titleEn || doc.titleBn || '',
     bnTitle: doc.titleBn || doc.titleEn || '',
     image: doc.image || 'assets/images/hero-architecture.jpg',
