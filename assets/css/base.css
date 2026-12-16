@@ -144,6 +144,18 @@ h1, h2, h3, h4, h5, h6, p {
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.page-hero .heading-xl::after,
+.services-dark-hero .heading-xl::after,
+.section-header .heading-xl::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  background-color: var(--brand-yellow);
+  margin-top: 0.7rem;
 }
 
 .heading-lg {

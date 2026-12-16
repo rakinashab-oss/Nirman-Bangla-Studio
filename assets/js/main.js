@@ -344,15 +344,13 @@ async function initProjectDetailPage() {
 
         <div class="editorial-split" style="margin-bottom: 4.5rem;">
           <div>
-            <span class="en-label">01 / Project Overview</span>
-            <h2 class="heading-lg" style="margin-top: 0.75rem; margin-bottom: 1rem;">
+            <h2 class="heading-lg" style="margin-bottom: 1rem;">
               ${lang === 'en' ? 'Project Overview' : 'প্রকল্পের সারসংক্ষেপ'}
             </h2>
             <p class="body-text">${overview}</p>
           </div>
           <div>
-            <span class="en-label">02 / Design Concept</span>
-            <h2 class="heading-lg" style="margin-top: 0.75rem; margin-bottom: 1rem;">
+            <h2 class="heading-lg" style="margin-bottom: 1rem;">
               ${lang === 'en' ? 'Architectural Concept & Materiality' : 'স্থাপত্যিক ভাবনা ও উপাদান'}
             </h2>
             <p class="body-text">${concept}</p>
@@ -362,8 +360,7 @@ async function initProjectDetailPage() {
         <div style="margin-bottom: 4.5rem;">
           <div class="section-header">
             <div>
-              <span class="en-label">03 / Architectural Gallery</span>
-              <h2 class="heading-lg" style="margin-top: 0.6rem;">
+              <h2 class="heading-lg">
                 ${lang === 'en' ? 'Project Gallery (Click to View Full Size)' : 'প্রকল্পের গ্যালারি (পূর্ণ আকারে দেখতে ক্লিক করুন)'}
               </h2>
             </div>
@@ -382,9 +379,8 @@ async function initProjectDetailPage() {
         <div>
           <div class="section-header section-header--split">
             <div>
-              <span class="en-label">04 / Related Projects</span>
-              <h2 class="heading-lg" style="margin-top: 0.6rem;">
-                ${lang === 'en' ? 'More Projects' : 'অন্যান্য প্রকল্পসমূহ'}
+              <h2 class="heading-lg">
+                ${lang === 'en' ? 'Related Projects' : 'অন্যান্য প্রকল্পসমূহ'}
               </h2>
             </div>
             <div>
@@ -726,8 +722,7 @@ async function initArticlePage() {
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="en-label">More From Journal</span>
-            <h2 class="heading-lg" style="margin-top: 0.5rem;">
+            <h2 class="heading-lg">
               ${lang === 'en' ? 'More Articles' : 'আরও পড়ুন'}
             </h2>
           </div>
