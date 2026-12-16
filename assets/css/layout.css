@@ -445,14 +445,16 @@
 
 .footer-brand-badge {
   display: inline-block;
-  background-color: var(--bg-pure);
-  padding: 0.65rem 0.9rem;
+  background-color: transparent;
+  padding: 0;
   margin-bottom: var(--space-md);
 }
 
 .footer-logo-img {
-  height: 66px;
+  height: 70px;
   width: auto;
+  filter: invert(1);
+  mix-blend-mode: screen;
 }
 
 .footer-tagline {
