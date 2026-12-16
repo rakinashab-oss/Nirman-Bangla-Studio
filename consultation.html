@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Book a Consultation | Nirman Bangla Studio</title>
-  <meta name="description" content="Nirman Bangla Studio — স্থাপত্য, স্ট্রাকচারাল ও ইন্টেরিয়র ডিজাইন পরামর্শের জন্য অনলাইন বুকিং ফর্ম।">
+  <meta name="description" content="Nirman Bangla Studio — স্থাপত্য, ডিজাইন ও প্রকৌশল পরামর্শের জন্য সরাসরি WhatsApp-এ বুকিং করুন।">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
 <body data-page="consultation">
   <div id="site-header-mount"></div>
 
-  <main id="main-content" class="main-content">
+  <main id="main-content" class="main-content consult-dark-page">
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumb">
@@ -31,7 +31,7 @@
           </div>
           <div>
             <p class="body-lead" data-i18n="consult.hero.desc">
-              আপনার নতুন বাড়ি, বাণিজ্যিক ভবন বা ইন্টেরিয়র প্রকল্প নিয়ে প্রাথমিক আলোচনা শুরু করতে নিচের ফর্মটি পূরণ করুন।
+              আপনার নতুন বাড়ি, বাণিজ্যিক ভবন বা ইন্টেরিয়র প্রকল্প নিয়ে সরাসরি WhatsApp-এ আলোচনা শুরু করতে নিচের ফর্মটি পূরণ করুন।
             </p>
           </div>
         </div>
@@ -87,7 +87,7 @@
 
               <div class="form-field">
                 <label for="mobileNumber" class="form-label" data-i18n="form.mobile.label">
-                  মোবাইল নম্বর * <span class="form-label-en">Mobile</span>
+                  মোবাইল নম্বর * <span class="form-label-en">Phone Number</span>
                 </label>
                 <input type="tel" id="mobileNumber" name="mobileNumber" class="form-input" placeholder="01XXXXXXXXX" required>
                 <span class="form-error" id="mobileNumber-error"></span>
@@ -95,23 +95,15 @@
 
               <div class="form-field">
                 <label for="emailAddress" class="form-label" data-i18n="form.email.label">
-                  ইমেইল (ঐচ্ছিক) <span class="form-label-en">Email</span>
+                  ইমেইল (ঐচ্ছিক) <span class="form-label-en">Email Address</span>
                 </label>
                 <input type="email" id="emailAddress" name="emailAddress" class="form-input" placeholder="name@example.com">
                 <span class="form-error" id="emailAddress-error"></span>
               </div>
 
               <div class="form-field">
-                <label for="projectLocation" class="form-label" data-i18n="form.location.label">
-                  প্রকল্পের অবস্থান * <span class="form-label-en">Location</span>
-                </label>
-                <input type="text" id="projectLocation" name="projectLocation" class="form-input" placeholder="যেমন: যশোর সদর / খুলনা" data-i18n-placeholder="form.location.ph" required>
-                <span class="form-error" id="projectLocation-error"></span>
-              </div>
-
-              <div class="form-field">
                 <label for="requiredService" class="form-label" data-i18n="form.service.label">
-                  প্রয়োজনীয় সেবা * <span class="form-label-en">Service</span>
+                  প্রয়োজনীয় সেবা * <span class="form-label-en">Select Service</span>
                 </label>
                 <select id="requiredService" name="requiredService" class="form-select" required>
                   <option value="" data-i18n="form.service.opt0">সেবা নির্বাচন করুন...</option>
@@ -128,64 +120,51 @@
               </div>
 
               <div class="form-field">
-                <label for="projectType" class="form-label" data-i18n="form.type.label">
-                  প্রকল্পের ধরন * <span class="form-label-en">Project Type</span>
+                <label for="projectLocation" class="form-label" data-i18n="form.location.label">
+                  প্রকল্পের অবস্থান * <span class="form-label-en">Project Location</span>
                 </label>
-                <select id="projectType" name="projectType" class="form-select" required>
-                  <option value="" data-i18n="form.type.opt0">ধরন নির্বাচন করুন...</option>
-                  <option value="Residential">আবাসিক (Residential)</option>
-                  <option value="Duplex / Villa">ডুপ্লেক্স / ভিলা (Duplex / Villa)</option>
-                  <option value="Commercial">বাণিজ্যিক (Commercial)</option>
-                  <option value="Interior">ইন্টেরিয়র (Interior)</option>
-                  <option value="Institutional / Other">প্রাতিষ্ঠানিক / অন্যান্য</option>
-                </select>
-                <span class="form-error" id="projectType-error"></span>
+                <input type="text" id="projectLocation" name="projectLocation" class="form-input" placeholder="যেমন: যশোর / ঢাকা" data-i18n-placeholder="form.location.ph" required>
+                <span class="form-error" id="projectLocation-error"></span>
               </div>
 
               <div class="form-field">
-                <label for="estimatedBudget" class="form-label" data-i18n="form.budget.label">
-                  সম্ভাব্য বাজেট (ঐচ্ছিক) <span class="form-label-en">Budget</span>
+                <label for="landSize" class="form-label" data-i18n="form.landSize.label">
+                  জমির মাপ / প্রকল্পের আকার (ঐচ্ছিক) <span class="form-label-en">Land Area / Size</span>
                 </label>
-                <input type="text" id="estimatedBudget" name="estimatedBudget" class="form-input" placeholder="যেমন: ৫০ লক্ষ টাকা" data-i18n-placeholder="form.budget.ph">
-              </div>
-
-              <div class="form-field">
-                <label for="preferredDate" class="form-label" data-i18n="form.date.label">
-                  আলোচনার পছন্দের তারিখ <span class="form-label-en">Preferred Date</span>
-                </label>
-                <input type="date" id="preferredDate" name="preferredDate" class="form-input">
+                <input type="text" id="landSize" name="landSize" class="form-input" placeholder="যেমন: ৫ কাঠা / ২,৪০০ বর্গফুট" data-i18n-placeholder="form.landSize.ph">
               </div>
 
               <div class="form-field form-field--full">
                 <label for="projectDescription" class="form-label" data-i18n="form.desc.label">
-                  প্রকল্পের সংক্ষিপ্ত বিবরণ * <span class="form-label-en">Project Brief</span>
+                  প্রকল্পের বিবরণ * <span class="form-label-en">Project Details / Message</span>
                 </label>
-                <textarea id="projectDescription" name="projectDescription" rows="4" class="form-textarea" placeholder="জমির পরিমাণ (কাঠা/শতক), তলার সংখ্যা এবং আপনার বিশেষ কোনো চাহিদা থাকলে লিখুন..." data-i18n-placeholder="form.desc.ph" required></textarea>
+                <textarea id="projectDescription" name="projectDescription" rows="4" class="form-textarea" placeholder="জমির পরিমাণ, তলার সংখ্যা এবং আপনার বিশেষ কোনো চাহিদা থাকলে লিখুন..." data-i18n-placeholder="form.desc.ph" required></textarea>
                 <span class="form-error" id="projectDescription-error"></span>
               </div>
 
               <div class="form-field form-field--full" style="margin-top: 0.5rem;">
-                <button type="submit" class="btn btn--primary" data-i18n="form.submit">
-                  পরামর্শ বুকিং জমা দিন <span class="btn-arrow">→</span>
+                <button type="submit" class="btn btn--brand-yellow" data-i18n="form.submit">
+                  <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2a9.97 9.97 0 0 0-8.44 15.27L2 22l4.86-1.56A9.97 9.97 0 1 0 12.03 2zm5.79 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.67.79 1.95.93.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+                  <span>Book Consultation via WhatsApp</span>
                 </button>
-                <p class="text-muted" style="font-size: 0.8125rem; margin-top: 0.6rem;" data-i18n="form.note">
-                  * আপনার প্রদত্ত তথ্য গোপনীয়তার সাথে সংরক্ষিত হবে। প্রয়োজনে সরাসরি হোয়াটসঅ্যাপ (01310512471) বা ফোন (01310512471)-এ যোগাযোগ করুন।
+                <p class="text-muted" style="font-size: 0.8125rem; margin-top: 0.6rem; color: #A89B89;" data-i18n="form.note">
+                  * ফর্মটি সাবমিট করলে আপনার প্রদত্ত সব তথ্য সুন্দরভাবে সাজিয়ে সরাসরি আমাদের WhatsApp (01310512471)-এ ওপেন হবে।
                 </p>
               </div>
             </form>
 
             <div id="consultation-success" class="form-success-box" role="status" aria-live="polite">
-              <span class="en-label en-label--accent" style="margin-bottom: 0.85rem;">BOOKING RECEIVED</span>
-              <h3 class="heading-lg" style="margin-bottom: 0.65rem;" data-i18n="form.success.title">আপনার অনুরোধটি সফলভাবে গৃহীত হয়েছে</h3>
+              <span class="en-label en-label--accent" style="margin-bottom: 0.85rem;">WHATSAPP REDIRECT</span>
+              <h3 class="heading-lg" style="margin-bottom: 0.65rem;" data-i18n="form.success.title">আপনার পরামর্শ বুকিং সম্পন্ন করতে WhatsApp-এ রিডাইরেক্ট করা হচ্ছে...</h3>
               <p class="body-text" id="success-summary-text" style="margin-bottom: 1rem;"></p>
               <p class="body-text" style="margin-bottom: 1.5rem;" data-i18n="form.success.note">
-                আমাদের স্থাপত্য ও প্রকৌশল টিম শীঘ্রই আপনার সাথে যোগাযোগ করবে। জরুরি প্রয়োজনে সরাসরি WhatsApp (01310512471) বা ফোন (01310512471)-এ যোগাযোগ করতে পারেন।
+                যদি স্বয়ংক্রিয়ভাবে WhatsApp ওপেন না হয়, নিচের বাটনে ক্লিক করে সরাসরি মেসেজ পাঠান।
               </p>
               <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
-                <a href="https://wa.me/8801310512471" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm" data-i18n="form.success.wa">
-                  WhatsApp-এ বার্তা পাঠান
+                <a id="wa-fallback-link" href="https://wa.me/8801310512471" target="_blank" rel="noopener noreferrer" class="btn btn--brand-yellow btn--sm" data-i18n="form.success.wa">
+                  Open WhatsApp Directly →
                 </a>
-                <button type="button" id="consultation-reset" class="btn btn--outline btn--sm" data-i18n="form.success.reset">
+                <button type="button" id="consultation-reset" class="btn btn--inverse-outline btn--sm" data-i18n="form.success.reset">
                   আবার ফর্ম পূরণ করুন
                 </button>
               </div>

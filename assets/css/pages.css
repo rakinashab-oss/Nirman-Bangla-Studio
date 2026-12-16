@@ -1247,6 +1247,91 @@
   color: #1A1A1A;
 }
 
+/* Dark Architectural Consultation Page */
+.consult-dark-page {
+  background-color: #1E1C1A;
+  color: #F5F2EA;
+}
+
+.consult-dark-page .page-hero {
+  background-color: #1E1C1A;
+  border-bottom: 1px solid rgba(245, 242, 234, 0.14);
+}
+
+.consult-dark-page .breadcrumb {
+  color: #A89B89;
+}
+
+.consult-dark-page .breadcrumb a:hover {
+  color: var(--brand-yellow);
+}
+
+.consult-dark-page .heading-xl,
+.consult-dark-page .heading-lg,
+.consult-dark-page .philosophy-title {
+  color: #F5F2EA;
+}
+
+.consult-dark-page .body-lead,
+.consult-dark-page .body-text {
+  color: #D6D1C7;
+}
+
+.consult-dark-page .philosophy-list,
+.consult-dark-page .philosophy-item {
+  border-color: rgba(245, 242, 234, 0.14);
+}
+
+.consult-dark-page .form-panel {
+  background-color: #252320;
+  border: 1px solid rgba(245, 242, 234, 0.16);
+}
+
+.consult-dark-page .form-label {
+  color: #F5F2EA;
+}
+
+.consult-dark-page .form-label-en {
+  color: #A89B89;
+}
+
+.consult-dark-page .form-input,
+.consult-dark-page .form-select,
+.consult-dark-page .form-textarea {
+  background-color: #1E1C1A;
+  border: 1px solid rgba(245, 242, 234, 0.22);
+  color: #F5F2EA;
+}
+
+.consult-dark-page .form-input::placeholder,
+.consult-dark-page .form-textarea::placeholder {
+  color: #8A8479;
+}
+
+.consult-dark-page .form-input:focus,
+.consult-dark-page .form-select:focus,
+.consult-dark-page .form-textarea:focus {
+  background-color: #171513;
+  border-color: var(--brand-yellow);
+  box-shadow: 0 0 0 2px rgba(229, 169, 59, 0.22);
+}
+
+.consult-dark-page .form-success-box {
+  background-color: #1E1C1A;
+  border: 1px solid var(--brand-yellow);
+}
+
+.consult-dark-page .editorial-link {
+  color: var(--brand-yellow);
+  border-bottom-color: rgba(229, 169, 59, 0.5);
+}
+
+.wa-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
 /* 9. LEGAL PAGES (Dark Architectural Policy Layout) */
 .legal-dark-page {
   background-color: #1E1C1A;

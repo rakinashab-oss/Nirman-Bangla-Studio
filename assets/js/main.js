@@ -761,7 +761,7 @@ async function initLegalCmsPage() {
   }
 }
 
-/* ---------------- CONSULTATION BOOKING PAGE ---------------- */
+/* ---------------- CONSULTATION BOOKING PAGE (WhatsApp Redirect) ---------------- */
 function initConsultationPage() {
   const form = document.getElementById('consultation-form');
   const successBox = document.getElementById('consultation-success');
@@ -777,23 +777,23 @@ function initConsultationPage() {
     });
   }
 
-  form.addEventListener('submit', async e => {
+  form.addEventListener('submit', e => {
     e.preventDefault();
     const lang = getLanguage();
     let isValid = true;
 
     const requiredFields = [
       { id: 'fullName', msgBn: 'অনুগ্রহ করে আপনার পূর্ণ নাম লিখুন।', msgEn: 'Please enter your full name.' },
-      { id: 'mobileNumber', msgBn: 'সঠিক মোবাইল নম্বর প্রদান করুন (যেমন: 01XXXXXXXXX)।', msgEn: 'Please provide a valid mobile number (e.g., 01XXXXXXXXX).' },
+      { id: 'mobileNumber', msgBn: 'সঠিক মোবাইল নম্বর প্রদান করুন (যেমন: 01XXXXXXXXX)।', msgEn: 'Please provide a valid phone number (e.g., 01XXXXXXXXX).' },
+      { id: 'requiredService', msgBn: 'একটি সেবা নির্বাচন করুন।', msgEn: 'Please select a service.' },
       { id: 'projectLocation', msgBn: 'প্রকল্পের অবস্থান উল্লেখ করুন।', msgEn: 'Please enter your project location.' },
-      { id: 'requiredService', msgBn: 'একটি সেবা নির্বাচন করুন।', msgEn: 'Please select a required service.' },
-      { id: 'projectType', msgBn: 'প্রকল্পের ধরন নির্বাচন করুন।', msgEn: 'Please select a project type.' },
-      { id: 'projectDescription', msgBn: 'প্রকল্প সম্পর্কে সংক্ষিপ্ত বিবরণ লিখুন।', msgEn: 'Please provide a brief project description.' }
+      { id: 'projectDescription', msgBn: 'প্রকল্প সম্পর্কে সংক্ষিপ্ত বিবরণ লিখুন।', msgEn: 'Please provide brief project details.' }
     ];
 
     requiredFields.forEach(({ id, msgBn, msgEn }) => {
       const input = document.getElementById(id);
       const errEl = document.getElementById(`${id}-error`);
+      if (!input) return;
       const val = input.value.trim();
 
       let fieldValid = val.length > 0;
@@ -813,50 +813,58 @@ function initConsultationPage() {
 
     if (!isValid) return;
 
-    const formData = {
-      fullName: document.getElementById('fullName').value.trim(),
-      mobileNumber: document.getElementById('mobileNumber').value.trim(),
-      email: document.getElementById('emailAddress').value.trim(),
-      projectLocation: document.getElementById('projectLocation').value.trim(),
-      requiredService: document.getElementById('requiredService').value,
-      projectType: document.getElementById('projectType').value,
-      estimatedBudget: document.getElementById('estimatedBudget').value.trim(),
-      preferredDate: document.getElementById('preferredDate').value,
-      projectDescription: document.getElementById('projectDescription').value.trim()
-    };
+    const fullName = document.getElementById('fullName').value.trim();
+    const mobileNumber = document.getElementById('mobileNumber').value.trim();
+    const email = document.getElementById('emailAddress').value.trim() || 'N/A';
+    const requiredService = document.getElementById('requiredService').value;
+    const projectLocation = document.getElementById('projectLocation').value.trim();
+    const landSize = document.getElementById('landSize')?.value.trim() || 'N/A';
+    const projectDescription = document.getElementById('projectDescription').value.trim();
 
-    const submitBtn = form.querySelector('button[type="submit"]');
-    submitBtn.disabled = true;
+    // Non-blocking Firestore log if Firebase is configured
+    if (isFirebaseConfigured()) {
+      submitPublicInquiry({
+        fullName,
+        mobileNumber,
+        email: email === 'N/A' ? '' : email,
+        projectLocation,
+        requiredService,
+        projectType: landSize === 'N/A' ? 'Consultation' : landSize,
+        estimatedBudget: '',
+        preferredDate: '',
+        projectDescription
+      }).catch(err => console.warn('Optional inquiry log skipped:', err.message));
+    }
+
+    const whatsappMessage = [
+      '*New Consultation Request - Nirman Bangla Studio*',
+      '---------------------------------------',
+      `*Name:* ${fullName}`,
+      `*Phone:* ${mobileNumber}`,
+      `*Email:* ${email}`,
+      `*Service Needed:* ${requiredService}`,
+      `*Project Location:* ${projectLocation}`,
+      `*Land/Project Size:* ${landSize}`,
+      `*Details:* ${projectDescription}`
+    ].join('\n');
+
+    const whatsappUrl = `https://wa.me/8801310512471?text=${encodeURIComponent(whatsappMessage)}`;
+
+    const fallbackLink = document.getElementById('wa-fallback-link');
+    if (fallbackLink) fallbackLink.href = whatsappUrl;
 
     const summaryEl = document.getElementById('success-summary-text');
-
-    if (isFirebaseConfigured()) {
-      try {
-        await submitPublicInquiry(formData);
-        if (summaryEl) {
-          summaryEl.textContent = lang === 'en'
-            ? `Thank you, ${formData.fullName}. Your consultation inquiry for "${formData.requiredService}" has been saved and our team will contact you shortly.`
-            : `ধন্যবাদ ${formData.fullName}। "${formData.requiredService}" সংক্রান্ত আপনার পরামর্শ অনুরোধটি সফলভাবে জমা হয়েছে। শীঘ্রই আমাদের টিম যোগাযোগ করবে।`;
-        }
-        form.style.display = 'none';
-        successBox.classList.add('is-visible');
-        successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } catch (err) {
-        alert((lang === 'en' ? 'Submission failed: ' : 'জমা দিতে সমস্যা হয়েছে: ') + err.message);
-      } finally {
-        submitBtn.disabled = false;
-      }
-    } else {
-      if (summaryEl) {
-        summaryEl.textContent = lang === 'en'
-          ? `Thank you, ${formData.fullName}. Your consultation details for "${formData.requiredService}" have been received.`
-          : `ধন্যবাদ ${formData.fullName}। "${formData.requiredService}" সংক্রান্ত আপনার পরামর্শ অনুরোধটি গৃহীত হয়েছে।`;
-      }
-      submitBtn.disabled = false;
-      form.style.display = 'none';
-      successBox.classList.add('is-visible');
-      successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (summaryEl) {
+      summaryEl.textContent = lang === 'en'
+        ? `Thank you, ${fullName}. Your "${requiredService}" request has been formatted for WhatsApp.`
+        : `ধন্যবাদ ${fullName}। "${requiredService}" সংক্রান্ত আপনার তথ্যগুলো WhatsApp মেসেজ হিসেবে প্রস্তুত করা হয়েছে।`;
     }
+
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    form.reset();
+    form.style.display = 'none';
+    successBox.classList.add('is-visible');
+    successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
   resetBtn?.addEventListener('click', () => {

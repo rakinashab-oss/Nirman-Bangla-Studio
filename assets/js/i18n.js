@@ -62,9 +62,9 @@ export function applyStaticTranslations(lang = getLanguage()) {
 
 export const EN_PLACEHOLDERS = {
   'form.name.ph': 'e.g., Tanvir Ahmed',
-  'form.location.ph': 'e.g., Jashore Sadar / Khulna',
-  'form.budget.ph': 'e.g., 50 Lakh BDT',
-  'form.desc.ph': 'Share your land area (Katha/Decimal), number of storeys, and any specific requirements...'
+  'form.location.ph': 'e.g., Jashore / Dhaka',
+  'form.landSize.ph': 'e.g., 5 Katha / 2,400 Sq. Ft.',
+  'form.desc.ph': 'Share your land area, number of storeys, and any specific requirements...'
 };
 
 export const EN_TRANSLATIONS = {
@@ -166,21 +166,18 @@ export const EN_TRANSLATIONS = {
   'consult.s3.desc': 'For immediate assistance, call <a href="tel:+8801310512471" class="editorial-link">01310512471</a> or message on <a href="https://wa.me/8801310512471" target="_blank" rel="noopener noreferrer" class="editorial-link">WhatsApp</a>.',
 
   'form.name.label': 'Full Name * <span class="form-label-en">Required</span>',
-  'form.mobile.label': 'Mobile Number * <span class="form-label-en">Required</span>',
-  'form.email.label': 'Email (Optional) <span class="form-label-en">Optional</span>',
+  'form.mobile.label': 'Phone Number * <span class="form-label-en">Required</span>',
+  'form.email.label': 'Email Address (Optional) <span class="form-label-en">Optional</span>',
   'form.location.label': 'Project Location * <span class="form-label-en">Required</span>',
-  'form.service.label': 'Required Service * <span class="form-label-en">Required</span>',
+  'form.service.label': 'Select Service * <span class="form-label-en">Required</span>',
   'form.service.opt0': 'Select a service...',
-  'form.type.label': 'Project Type * <span class="form-label-en">Required</span>',
-  'form.type.opt0': 'Select project type...',
-  'form.budget.label': 'Estimated Budget (Optional) <span class="form-label-en">Optional</span>',
-  'form.date.label': 'Preferred Date <span class="form-label-en">Schedule</span>',
-  'form.desc.label': 'Project Description * <span class="form-label-en">Required</span>',
-  'form.submit': 'Submit Consultation Request <span class="btn-arrow">→</span>',
-  'form.note': '* Your information is kept confidential. For immediate assistance, contact us via WhatsApp (01310512471) or Phone (01310512471).',
-  'form.success.title': 'Your Request Has Been Received',
-  'form.success.note': 'Our architecture and engineering team will contact you shortly. For urgent inquiries, reach us directly on WhatsApp (01310512471) or Phone (01310512471).',
-  'form.success.wa': 'Message on WhatsApp',
+  'form.landSize.label': 'Land Area / Project Size (Optional) <span class="form-label-en">Optional</span>',
+  'form.desc.label': 'Project Details / Message * <span class="form-label-en">Required</span>',
+  'form.submit': '<svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2a9.97 9.97 0 0 0-8.44 15.27L2 22l4.86-1.56A9.97 9.97 0 1 0 12.03 2zm5.79 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.67.79 1.95.93.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg><span>Book Consultation via WhatsApp</span>',
+  'form.note': '* Submitting this form formats your details and redirects directly to our official WhatsApp (01310512471).',
+  'form.success.title': 'Redirecting to WhatsApp to complete your consultation booking...',
+  'form.success.note': 'If WhatsApp did not open automatically, click the button below to send your pre-filled consultation message.',
+  'form.success.wa': 'Open WhatsApp Directly →',
   'form.success.reset': 'Fill Form Again',
 
   /* ---------------- CONTACT PAGE ---------------- */
