@@ -204,40 +204,15 @@ function renderFooter() {
     <footer class="site-footer">
       <div class="container">
         <div class="footer-top-grid">
-          <div>
+          <div class="footer-brand-col">
             <a href="index.html" class="footer-brand-badge" aria-label="Nirman Bangla Studio">
               <img src="assets/images/logo.png" alt="Nirman Bangla Studio Logo" class="footer-logo-img" width="198" height="66">
             </a>
-            <p class="footer-tagline">Let's Create Spaces That Inspire.</p>
+            <p class="footer-tagline">LET'S CREATE SPACES THAT INSPIRE.</p>
             <p class="footer-desc">${desc}</p>
           </div>
 
-          <div>
-            <h3 class="footer-col-title">Navigation</h3>
-            <ul class="footer-nav">
-              <li><a href="index.html" class="footer-link">${lang === 'en' ? 'Home' : 'Home — হোম'}</a></li>
-              <li><a href="about.html" class="footer-link">${lang === 'en' ? 'About Us' : 'About — আমাদের সম্পর্কে'}</a></li>
-              <li><a href="services.html" class="footer-link">${lang === 'en' ? 'Services' : 'Services — সেবাসমূহ'}</a></li>
-              <li><a href="projects.html" class="footer-link">${lang === 'en' ? 'Projects' : 'Projects — প্রকল্পসমূহ'}</a></li>
-              <li><a href="journal.html" class="footer-link">${lang === 'en' ? 'Journal' : 'Journal — জার্নাল'}</a></li>
-              <li><a href="consultation.html" class="footer-link">${lang === 'en' ? 'Book Consultation' : 'Consultation — পরামর্শ বুকিং'}</a></li>
-              <li><a href="contact.html" class="footer-link">${lang === 'en' ? 'Contact' : 'Contact — যোগাযোগ'}</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 class="footer-col-title">Core Services</h3>
-            <ul class="footer-nav">
-              <li><a href="services.html" class="footer-link">Architectural Design</a></li>
-              <li><a href="services.html" class="footer-link">Structural Design</a></li>
-              <li><a href="services.html" class="footer-link">Civil Engineering Consultancy</a></li>
-              <li><a href="services.html" class="footer-link">Interior Design</a></li>
-              <li><a href="services.html" class="footer-link">3D Visualization</a></li>
-              <li><a href="services.html" class="footer-link">Building Planning</a></li>
-            </ul>
-          </div>
-
-          <div>
+          <div class="footer-contact-col">
             <h3 class="footer-col-title">Studio &amp; Contact</h3>
             <div class="footer-contact-list">
               <div class="footer-contact-item">
@@ -246,9 +221,12 @@ function renderFooter() {
               </div>
               <div class="footer-contact-item">
                 <strong>Phone &amp; WhatsApp</strong>
-                <a href="tel:+8801310512471">01310-512471</a> ·
-                <a href="https://wa.me/8801310512471" target="_blank" rel="noopener noreferrer">WhatsApp</a><br>
-                <a href="tel:+8801844871303">+8801844871303</a>
+                <span>
+                  <a href="tel:+8801310512471">01310-512471</a> ·
+                  <a href="https://wa.me/8801310512471" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                  <span style="opacity:0.45;"> | </span>
+                  <a href="tel:+8801844871303">+8801844871303</a>
+                </span>
               </div>
               <div class="footer-contact-item">
                 <strong>Email</strong>
@@ -256,8 +234,10 @@ function renderFooter() {
               </div>
               <div class="footer-contact-item">
                 <strong>Social</strong>
-                <a href="https://www.facebook.com/search/top?q=Nirman%20Bangla%20Studio" target="_blank" rel="noopener noreferrer">Facebook</a> ·
-                <a href="https://www.youtube.com/@nirmanbanglastudio" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <span>
+                  <a href="https://www.facebook.com/search/top?q=Nirman%20Bangla%20Studio" target="_blank" rel="noopener noreferrer">Facebook</a> ·
+                  <a href="https://www.youtube.com/@nirmanbanglastudio" target="_blank" rel="noopener noreferrer">YouTube</a>
+                </span>
               </div>
             </div>
           </div>
@@ -266,20 +246,29 @@ function renderFooter() {
         <div class="footer-bottom">
           <div>
             <p>© ${year} Nirman Bangla Studio. All rights reserved. | Jashore, Bangladesh</p>
-            <p class="en-text" style="margin-top:0.3rem;font-size:0.78rem;letter-spacing:0.06em;">
+            <p class="en-text" style="margin-top:0.25rem;font-size:0.78rem;letter-spacing:0.06em;">
               Designed by <span style="color:var(--brand-yellow);font-weight:600;">Rakin Ashab</span>.
             </p>
           </div>
-          <div class="footer-legal-links">
-            <a href="privacy.html">${lang === 'en' ? 'Privacy Policy' : 'গোপনীয়তা নীতি (Privacy)'}</a>
-            <a href="terms.html">${lang === 'en' ? 'Terms & Conditions' : 'শর্তাবলী (Terms)'}</a>
-            <a href="disclaimer.html">${lang === 'en' ? 'Disclaimer' : 'দায়মুক্তি (Disclaimer)'}</a>
-            <a href="cookies.html">${lang === 'en' ? 'Cookie Policy' : 'কুকি নীতি (Cookies)'}</a>
+          <div class="footer-bottom-right">
+            <div class="footer-legal-links">
+              <a href="privacy.html">${lang === 'en' ? 'Privacy Policy' : 'গোপনীয়তা নীতি'}</a>
+              <a href="terms.html">${lang === 'en' ? 'Terms' : 'শর্তাবলী'}</a>
+              <a href="disclaimer.html">${lang === 'en' ? 'Disclaimer' : 'দায়মুক্তি'}</a>
+              <a href="cookies.html">${lang === 'en' ? 'Cookies' : 'কুকি নীতি'}</a>
+            </div>
+            <button type="button" class="footer-top-btn" id="footer-top-btn" aria-label="Back to top">
+              Back to Top ↑
+            </button>
           </div>
         </div>
       </div>
     </footer>
   `;
+
+  document.getElementById('footer-top-btn')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 }
 
 function initBackToTop() {
