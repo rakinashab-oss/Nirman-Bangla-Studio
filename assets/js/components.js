@@ -237,8 +237,9 @@ function renderFooter() {
               <div class="footer-contact-item">
                 <strong>Social</strong>
                 <span>
-                  <a href="https://www.facebook.com/search/top?q=Nirman%20Bangla%20Studio" target="_blank" rel="noopener noreferrer">Facebook</a> ·
-                  <a href="https://www.youtube.com/@nirmanbanglastudio" target="_blank" rel="noopener noreferrer">YouTube</a>
+                  <a href="https://www.facebook.com/share/1Av9JSDris/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a> ·
+                  <a href="https://www.instagram.com/nirmanbanglastudio?hvrq=cnJoeXdtdGRsOXdy&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a> ·
+                  <a href="https://youtube.com/@nirmanbanglastudio?si=2wO5w1QlRgVd5qNz" target="_blank" rel="noopener noreferrer">YouTube</a>
                 </span>
               </div>
             </div>
