@@ -131,8 +131,9 @@ function renderHeader(activePage) {
           Book a Consultation <span class="btn-arrow">→</span>
         </a>
         <div class="mobile-contact-meta">
-          <span>Jashore, Khulna, Bangladesh, 7400</span>
-          <a href="tel:+8801310512471">Phone: 01310512471</a>
+          <span><strong>Jashore Office:</strong> 690, Balia Vakutia, Jashore-7400.</span>
+          <span><strong>Dhaka Office:</strong> Ground Floor, House: 48, Road: 1, Block: D, Aftabnagar, Rampura, Dhaka.</span>
+          <a href="tel:+8801310512471">Phone / WhatsApp: 01310512471</a>
           <a href="mailto:contact@nirmanbanglastudio.com">contact@nirmanbanglastudio.com</a>
         </div>
       </div>
@@ -216,8 +217,11 @@ function renderFooter() {
             <h3 class="footer-col-title">Studio &amp; Contact</h3>
             <div class="footer-contact-list">
               <div class="footer-contact-item">
-                <strong>Location</strong>
-                <span>Jashore, Khulna, Bangladesh, 7400</span>
+                <strong>Office Locations</strong>
+                <span style="display:grid;gap:0.3rem;">
+                  <span><b style="color:var(--text-inverse);font-weight:600;">Jashore Office:</b> 690, Balia Vakutia, Jashore-7400.</span>
+                  <span><b style="color:var(--text-inverse);font-weight:600;">Dhaka Office:</b> Ground Floor, House: 48, Road: 1, Block: D, Aftabnagar, Rampura, Dhaka.</span>
+                </span>
               </div>
               <div class="footer-contact-item">
                 <strong>Phone &amp; WhatsApp</strong>

@@ -161,9 +161,10 @@ export const EN_TRANSLATIONS = {
   'consult.s1.title': 'Initial Information Review',
   'consult.s1.desc': 'Reviewing project location, plot characteristics, and required scope of service.',
   'consult.s2.title': 'In-Person or Online Meeting',
-  'consult.s2.desc': 'Scheduled discussion at our Jashore studio or via phone and WhatsApp.',
+  'consult.s2.desc': 'Scheduled discussion at our Jashore or Dhaka office, or via phone and WhatsApp.',
   'consult.s3.title': 'Direct Communication',
   'consult.s3.desc': 'For immediate assistance, call <a href="tel:+8801310512471" class="editorial-link">01310512471</a> or message on <a href="https://wa.me/8801310512471" target="_blank" rel="noopener noreferrer" class="editorial-link">WhatsApp</a>.',
+  'consult.s4.title': 'Office Locations',
 
   'form.name.label': 'Full Name * <span class="form-label-en">Required</span>',
   'form.mobile.label': 'Phone Number * <span class="form-label-en">Required</span>',
@@ -191,7 +192,7 @@ export const EN_TRANSLATIONS = {
   'contact.c2.btn': 'Start WhatsApp Chat →',
   'contact.c3.title': 'Email &amp; Social Media',
   'contact.c3.desc': 'For official proposals, documents, and design correspondence.',
-  'contact.c4.title': 'Office Location',
+  'contact.c4.title': 'Studio Offices',
   'contact.map.desc': 'An interactive Google Map will be embedded here once the exact street address is finalized. Please call 01310512471 prior to visiting.',
 
   /* ---------------- LEGAL PAGES ---------------- */
