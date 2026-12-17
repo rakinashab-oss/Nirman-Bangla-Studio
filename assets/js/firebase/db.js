@@ -122,25 +122,39 @@ export async function submitPublicInquiry(formData) {
   return ref.id;
 }
 
+function toMillis(ts) {
+  if (!ts) return 0;
+  if (typeof ts.toMillis === 'function') return ts.toMillis();
+  if (typeof ts.toDate === 'function') return ts.toDate().getTime();
+  const ms = new Date(ts).getTime();
+  return Number.isNaN(ms) ? 0 : ms;
+}
+
 export async function fetchPublishedProjects() {
-  return fetchCollection('projects', {
-    constraints: [where('status', '==', 'published'), orderBy('createdAt', 'desc')],
-    pageSize: 50
+  const res = await fetchCollection('projects', {
+    constraints: [where('status', '==', 'published')],
+    pageSize: 100
   });
+  res.items.sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+  return res;
 }
 
 export async function fetchPublishedBlogs() {
-  return fetchCollection('blogs', {
-    constraints: [where('status', '==', 'published'), orderBy('createdAt', 'desc')],
-    pageSize: 50
+  const res = await fetchCollection('blogs', {
+    constraints: [where('status', '==', 'published')],
+    pageSize: 100
   });
+  res.items.sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+  return res;
 }
 
 export async function fetchEnabledServices() {
-  return fetchCollection('services', {
-    constraints: [where('enabled', '==', true), orderBy('order', 'asc')],
-    pageSize: 30
+  const res = await fetchCollection('services', {
+    constraints: [where('enabled', '==', true)],
+    pageSize: 50
   });
+  res.items.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+  return res;
 }
 
 export function formatTimestamp(ts) {
