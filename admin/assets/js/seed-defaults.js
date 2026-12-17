@@ -4,7 +4,7 @@
  * so administrators can edit, reorder, or replace them from the Admin CMS.
  */
 
-import { doc, getDoc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getFirebaseServices } from '/assets/js/firebase/config.js';
 import { fetchCollection } from '/assets/js/firebase/db.js';
 import { PROJECTS } from '/assets/js/data/projects.js';
@@ -22,13 +22,7 @@ function normalizeAssetPath(src) {
 async function writeSeedDoc(db, colName, docId, payload) {
   const ref = doc(db, colName, docId);
   try {
-    const existing = await getDoc(ref);
-    if (existing.exists()) {
-      const { createdAt, createdBy, ...updatePayload } = payload;
-      await setDoc(ref, updatePayload, { merge: true });
-    } else {
-      await setDoc(ref, payload);
-    }
+    await setDoc(ref, payload);
   } catch (err) {
     throw new Error(`[${colName}/${docId}] ${err.message}`);
   }
