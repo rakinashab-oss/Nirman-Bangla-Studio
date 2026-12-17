@@ -75,6 +75,10 @@
     const params = new URLSearchParams(window.location.search);
     if (params.get('reason') === 'unauthorized') {
       showAlert('This account does not have active administrator permissions in Firestore.');
+    } else if (params.get('reason') === 'timeout') {
+      showAlert('Connection to Firebase timed out. Please ensure Firestore Database is created and nirmanbanglastudio.com is added to Firebase Authorized Domains.');
+    } else if (params.get('reason') === 'error') {
+      showAlert('Admin verification error: ' + (params.get('msg') || 'Check Firestore Rules and admins/{uid} document.'));
     } else if (params.get('reason') === 'unconfigured' || !isFirebaseConfigured()) {
       showAlert('Firebase is not configured yet. Add your Firebase Web App config in assets/js/firebase/config.js to enable authentication.');
     }

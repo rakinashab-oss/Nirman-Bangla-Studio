@@ -21,15 +21,13 @@ import { getFirebaseServices, isFirebaseConfigured } from './config.js';
 
 export async function requireAdminAuth() {
   if (!isFirebaseConfigured()) {
-    // Allow viewing UI shell with clear unconfigured banner? No — strict security:
-    // Redirect to login where setup instructions are shown cleanly.
     window.location.replace('/admin/login.html?reason=unconfigured');
     return null;
   }
 
   const { auth, db } = getFirebaseServices();
 
-  return new Promise(resolve => {
+  const authCheckPromise = new Promise(resolve => {
     const unsubscribe = onAuthStateChanged(auth, async user => {
       unsubscribe();
       if (!user) {
@@ -56,11 +54,20 @@ export async function requireAdminAuth() {
         });
       } catch (err) {
         console.error('Admin verification failed:', err);
-        window.location.replace('/admin/login.html?reason=error');
+        window.location.replace('/admin/login.html?reason=error&msg=' + encodeURIComponent(err.code || err.message || 'unknown'));
         resolve(null);
       }
     });
   });
+
+  const timeoutPromise = new Promise(resolve => {
+    setTimeout(() => {
+      window.location.replace('/admin/login.html?reason=timeout');
+      resolve(null);
+    }, 7000);
+  });
+
+  return Promise.race([authCheckPromise, timeoutPromise]);
 }
 
 export async function loginAdmin(email, password, remember = true) {
