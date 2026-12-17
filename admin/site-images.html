@@ -220,12 +220,13 @@
       btn.innerHTML = '<span class="spinner-inline"></span> Uploading...';
 
       try {
-        const res = await compressImageToDataUrl(file);
+        const res = await compressImageToDataUrl(file, () => {}, { maxChars: 85000 });
         await setRecord('websiteSettings', 'siteImages', { [key]: res.url }, admin.uid);
         currentImages[key] = res.url;
         document.getElementById(`preview-${key}`).src = res.url;
         showToast(`${slot?.title || 'Image'} updated and published live!`);
       } catch (err) {
+        console.error('Site image upload error:', err);
         showToast('Upload failed: ' + err.message, 'error');
       } finally {
         btn.disabled = false;

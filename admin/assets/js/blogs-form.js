@@ -149,12 +149,13 @@ export async function initBlogFormPage(mode = 'create') {
     };
 
     try {
+      const pubMsg = payload.status === 'published' ? 'Blog post saved and published live!' : 'Article saved as draft.';
       if (mode === 'edit' && blogId) {
         await updateRecord('blogs', blogId, payload, admin.uid);
-        showToast('Article updated.');
+        showToast(pubMsg);
       } else {
         const newId = await createRecord('blogs', payload, admin.uid);
-        showToast('Article saved.');
+        showToast(pubMsg);
         window.location.href = `/admin/blogs/edit.html?id=${encodeURIComponent(newId)}`;
         return;
       }
