@@ -31,6 +31,18 @@
           </div>
         </div>
 
+        <section id="seed-banner" class="panel" style="display:none;margin-bottom:1.25rem;border-left:3px solid #DFA63C;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+            <div>
+              <h2 style="font-size:1rem;margin:0 0 0.25rem;">Import Website Demo Content</h2>
+              <p style="margin:0;font-size:0.875rem;color:var(--text-muted);">
+                Your Firestore CMS is empty, so the public site is currently showing static fallback projects &amp; articles. Click to import them so you can edit or replace them here.
+              </p>
+            </div>
+            <button type="button" id="btn-seed-content" class="btn btn--primary btn--sm">Import Demo Projects &amp; Content</button>
+          </div>
+        </section>
+
         <section class="stats-grid" id="stats-grid">
           <div class="stat-card"><div class="stat-label">Total Projects</div><div class="stat-value" id="stat-projects-total">—</div></div>
           <div class="stat-card"><div class="stat-label">Published Projects</div><div class="stat-value" id="stat-projects-pub">—</div></div>
@@ -76,6 +88,7 @@
     import { requireAdminAuth } from '/assets/js/firebase/auth-guard.js';
     import { fetchCollection, formatTimestamp } from '/assets/js/firebase/db.js';
     import { initAdminShell, showToast } from '/admin/assets/js/admin-shell.js';
+    import { seedInitialContent } from '/admin/assets/js/seed-defaults.js';
 
     const admin = await requireAdminAuth();
     if (admin) {
@@ -86,6 +99,25 @@
       });
       loadDashboardData();
     }
+
+    document.getElementById('btn-seed-content')?.addEventListener('click', async btnEv => {
+      const btn = btnEv.currentTarget;
+      btn.disabled = true;
+      btn.textContent = 'Importing...';
+      try {
+        const res = await seedInitialContent(admin?.uid || '', { onlyIfEmpty: true });
+        showToast(
+          `Imported ${res.projectsAdded} projects, ${res.blogsAdded} articles, ${res.servicesAdded} services.`,
+          'success'
+        );
+        await loadDashboardData();
+      } catch (err) {
+        console.error(err);
+        showToast('Import failed: ' + err.message, 'error');
+        btn.disabled = false;
+        btn.textContent = 'Import Demo Projects & Content';
+      }
+    });
 
     async function loadDashboardData() {
       try {
@@ -98,6 +130,11 @@
         const projects = projRes.items;
         const blogs = blogRes.items;
         const inquiries = inqRes.items;
+
+        const seedBanner = document.getElementById('seed-banner');
+        if (seedBanner) {
+          seedBanner.style.display = (projects.length === 0 || blogs.length === 0) ? 'block' : 'none';
+        }
 
         document.getElementById('stat-projects-total').textContent = projects.length;
         document.getElementById('stat-projects-pub').textContent = projects.filter(p => p.status === 'published').length;

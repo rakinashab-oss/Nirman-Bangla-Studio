@@ -61,6 +61,7 @@
     import { requireAdminAuth } from '/assets/js/firebase/auth-guard.js';
     import { fetchCollection, deleteRecord, formatTimestamp } from '/assets/js/firebase/db.js';
     import { initAdminShell, showToast, confirmDialog } from '/admin/assets/js/admin-shell.js';
+    import { seedInitialContent } from '/admin/assets/js/seed-defaults.js';
 
     const admin = await requireAdminAuth();
     let allProjects = [];
@@ -121,7 +122,29 @@
 
       if (!filtered.length) {
         mount.className = 'empty-state';
-        mount.textContent = 'No projects match your filter criteria.';
+        if (allProjects.length === 0) {
+          mount.innerHTML = `
+            <p style="margin-bottom:0.75rem;">No projects in Firestore yet. Import the existing website demo projects to edit or replace them.</p>
+            <button type="button" id="btn-seed-projects" class="btn btn--primary btn--sm">Import Demo Projects</button>
+          `;
+          document.getElementById('btn-seed-projects')?.addEventListener('click', async ev => {
+            const btn = ev.currentTarget;
+            btn.disabled = true;
+            btn.textContent = 'Importing...';
+            try {
+              const res = await seedInitialContent(admin?.uid || '', { onlyIfEmpty: true });
+              showToast(`Imported ${res.projectsAdded} projects!`, 'success');
+              await loadProjects();
+            } catch (err) {
+              console.error(err);
+              showToast('Import failed: ' + err.message, 'error');
+              btn.disabled = false;
+              btn.textContent = 'Import Demo Projects';
+            }
+          });
+        } else {
+          mount.textContent = 'No projects match your filter criteria.';
+        }
         pagBar.innerHTML = '';
         return;
       }
