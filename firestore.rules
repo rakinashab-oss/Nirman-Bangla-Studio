@@ -408,30 +408,28 @@ service cloud.firestore {
     // 2. Projects: Public read for published only; active admins have full CRUD
     match /projects/{projectId} {
       allow read: if isActiveAdmin() || (resource != null && resource.data.status == 'published');
-      allow create: if isActiveAdmin() && isValidProject(request.resource.data);
-      allow update: if isActiveAdmin() &&
-                       isValidProject(request.resource.data) &&
-                       isCreatedMetadataImmutable();
+      allow create, update: if isActiveAdmin() &&
+                               request.resource.data.titleBn is string &&
+                               request.resource.data.titleEn is string &&
+                               request.resource.data.status in ['draft', 'published'];
       allow delete: if isActiveAdmin();
     }
 
     // 3. Blogs: Public read for published only; active admins have full CRUD
     match /blogs/{blogId} {
       allow read: if isActiveAdmin() || (resource != null && resource.data.status == 'published');
-      allow create: if isActiveAdmin() && isValidBlog(request.resource.data);
-      allow update: if isActiveAdmin() &&
-                       isValidBlog(request.resource.data) &&
-                       isCreatedMetadataImmutable();
+      allow create, update: if isActiveAdmin() &&
+                               request.resource.data.titleBn is string &&
+                               request.resource.data.titleEn is string &&
+                               request.resource.data.status in ['draft', 'published'];
       allow delete: if isActiveAdmin();
     }
 
     // 4. Services: Public read for enabled only; active admins have full CRUD
     match /services/{serviceId} {
       allow read: if isActiveAdmin() || (resource != null && resource.data.enabled == true);
-      allow create: if isActiveAdmin() && isValidService(request.resource.data);
-      allow update: if isActiveAdmin() &&
-                       isValidService(request.resource.data) &&
-                       isCreatedMetadataImmutable();
+      allow create, update: if isActiveAdmin() &&
+                               request.resource.data.enabled is bool;
       allow delete: if isActiveAdmin();
     }
 
