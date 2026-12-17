@@ -92,9 +92,17 @@ export async function loginAdmin(email, password, remember = true) {
     throw err;
   }
 
-  if (!adminSnap.exists() || adminSnap.data()?.active !== true) {
+  if (!adminSnap.exists()) {
     await signOut(auth);
-    throw new Error('Access denied: This account is not provisioned as an active administrator.');
+    throw new Error(
+      `Access denied: No admin document found at admins/${cred.user.uid}. Check the Document ID in Firestore.`
+    );
+  }
+  if (adminSnap.data()?.active !== true) {
+    await signOut(auth);
+    throw new Error(
+      `Access denied: Admin document admins/${cred.user.uid} has active=${String(adminSnap.data()?.active)} (must be boolean true).`
+    );
   }
 
   return cred.user;
