@@ -78,8 +78,20 @@ export async function loginAdmin(email, password, remember = true) {
 
   await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
   const cred = await signInWithEmailAndPassword(auth, email, password);
+  await cred.user.getIdToken(true);
 
-  const adminSnap = await getDoc(doc(db, 'admins', cred.user.uid));
+  let adminSnap;
+  try {
+    adminSnap = await getDoc(doc(db, 'admins', cred.user.uid));
+  } catch (err) {
+    if (err?.code === 'permission-denied') {
+      throw new Error(
+        `Permission denied for UID: ${cred.user.uid}. Please verify Firestore Rules are published for the (default) database.`
+      );
+    }
+    throw err;
+  }
+
   if (!adminSnap.exists() || adminSnap.data()?.active !== true) {
     await signOut(auth);
     throw new Error('Access denied: This account is not provisioned as an active administrator.');

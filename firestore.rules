@@ -394,9 +394,9 @@ service cloud.firestore {
     // Collection Rules
     // ===============================================================
 
-    // 1. Admins: Active admins can read or update only their own doc; no self-escalation
+    // 1. Admins: Signed-in users can read only their own doc; active admins can update their own profile without self-escalation
     match /admins/{uid} {
-      allow read: if isOwner(uid) && isActiveAdmin();
+      allow read: if isOwner(uid);
       allow create: if false;
       allow update: if isOwner(uid) &&
                        isActiveAdmin() &&
