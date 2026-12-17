@@ -2,8 +2,8 @@
  * Nirman Bangla Studio — Admin Shared Shell (Sidebar, Topbar, Toasts, Confirm Dialogs)
  */
 
-import { isFirebaseConfigured } from '../../assets/js/firebase/config.js';
-import { logoutAdmin } from '../../assets/js/firebase/auth-guard.js';
+import { isFirebaseConfigured } from '/assets/js/firebase/config.js';
+import { logoutAdmin } from '/assets/js/firebase/auth-guard.js';
 
 const ADMIN_NAV = [
   { group: 'Overview', items: [
