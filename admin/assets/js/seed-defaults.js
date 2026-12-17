@@ -4,7 +4,7 @@
  * so administrators can edit, reorder, or replace them from the Admin CMS.
  */
 
-import { doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc, getDoc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getFirebaseServices } from '/assets/js/firebase/config.js';
 import { fetchCollection } from '/assets/js/firebase/db.js';
 import { PROJECTS } from '/assets/js/data/projects.js';
@@ -17,6 +17,21 @@ function normalizeAssetPath(src) {
     return src;
   }
   return '/' + src.replace(/^\.\//, '');
+}
+
+async function writeSeedDoc(db, colName, docId, payload) {
+  const ref = doc(db, colName, docId);
+  try {
+    const existing = await getDoc(ref);
+    if (existing.exists()) {
+      const { createdAt, createdBy, ...updatePayload } = payload;
+      await setDoc(ref, updatePayload, { merge: true });
+    } else {
+      await setDoc(ref, payload);
+    }
+  } catch (err) {
+    throw new Error(`[${colName}/${docId}] ${err.message}`);
+  }
 }
 
 export async function seedInitialContent(adminUid, { onlyIfEmpty = true } = {}) {
@@ -76,7 +91,7 @@ export async function seedInitialContent(adminUid, { onlyIfEmpty = true } = {}) 
         ...(adminUid ? { createdBy: adminUid, updatedBy: adminUid } : {})
       };
 
-      await setDoc(doc(db, 'projects', p.id), payload, { merge: true });
+      await writeSeedDoc(db, 'projects', p.id, payload);
       projectsAdded++;
     }
   }
@@ -119,7 +134,7 @@ export async function seedInitialContent(adminUid, { onlyIfEmpty = true } = {}) 
         ...(adminUid ? { createdBy: adminUid, updatedBy: adminUid } : {})
       };
 
-      await setDoc(doc(db, 'blogs', a.id), payload, { merge: true });
+      await writeSeedDoc(db, 'blogs', a.id, payload);
       blogsAdded++;
     }
   }
@@ -147,7 +162,7 @@ export async function seedInitialContent(adminUid, { onlyIfEmpty = true } = {}) 
         ...(adminUid ? { createdBy: adminUid, updatedBy: adminUid } : {})
       };
 
-      await setDoc(doc(db, 'services', s.id), payload, { merge: true });
+      await writeSeedDoc(db, 'services', s.id, payload);
       servicesAdded++;
     }
   }
