@@ -27,10 +27,16 @@ export async function requireAdminAuth() {
 
   const { auth, db } = getFirebaseServices();
 
+  let timeoutId;
+  let settled = false;
+
   const authCheckPromise = new Promise(resolve => {
     const unsubscribe = onAuthStateChanged(auth, async user => {
       unsubscribe();
+      if (settled) return;
       if (!user) {
+        settled = true;
+        clearTimeout(timeoutId);
         window.location.replace('/admin/login.html');
         resolve(null);
         return;
@@ -38,6 +44,9 @@ export async function requireAdminAuth() {
 
       try {
         const adminSnap = await getDoc(doc(db, 'admins', user.uid));
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeoutId);
         if (!adminSnap.exists() || adminSnap.data()?.active !== true) {
           await signOut(auth);
           window.location.replace('/admin/login.html?reason=unauthorized');
@@ -53,6 +62,9 @@ export async function requireAdminAuth() {
           rawUser: user
         });
       } catch (err) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeoutId);
         console.error('Admin verification failed:', err);
         window.location.replace('/admin/login.html?reason=error&msg=' + encodeURIComponent(err.code || err.message || 'unknown'));
         resolve(null);
@@ -61,10 +73,12 @@ export async function requireAdminAuth() {
   });
 
   const timeoutPromise = new Promise(resolve => {
-    setTimeout(() => {
+    timeoutId = setTimeout(() => {
+      if (settled) return;
+      settled = true;
       window.location.replace('/admin/login.html?reason=timeout');
       resolve(null);
-    }, 7000);
+    }, 15000);
   });
 
   return Promise.race([authCheckPromise, timeoutPromise]);
