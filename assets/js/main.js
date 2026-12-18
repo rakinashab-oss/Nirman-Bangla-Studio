@@ -131,13 +131,14 @@ async function initHomePage() {
       <div class="service-row reveal">
         <div class="service-head-inline">
           <span class="service-index">${s.index}</span>
+          <span class="service-row-icon" aria-hidden="true">${getServiceLineIcon(s.icon)}</span>
           <div class="service-titles">
             <h3 class="heading-md">${lang === 'en' ? s.enTitle : s.bnTitle}</h3>
             <span class="service-en-title">${s.category ? `${s.category} · ` : ''}${s.enTitle}</span>
           </div>
         </div>
         <p class="body-text">${lang === 'en' ? s.shortDescEn : s.shortDesc}</p>
-        <a href="services.html#${s.id}" class="editorial-link">
+        <a href="consultation.html?service=${encodeURIComponent(s.enTitle)}" class="editorial-link">
           ${lang === 'en' ? 'Consult Now →' : 'পরামর্শ নিন →'}
         </a>
       </div>
@@ -509,23 +510,31 @@ function initLightbox(galleryItems, lang = getLanguage()) {
 function getServiceLineIcon(iconKey = '') {
   switch (iconKey) {
     case 'survey':
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2v5M12 13v9M4 22h16M5 10h4M15 10h4"/></svg>';
+      // Topographic contour / GPS survey crosshair
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
     case 'landscape':
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 20h18"/><path d="M5 20c0-5 3-9 7-9s7 4 7 9"/><path d="M12 11V4M9 7l3-3 3 3"/></svg>';
+      // Courtyard tree / botanical garden plan
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M12 20v-7"/><path d="M12 13c-3.5 0-6-2.4-6-5.5C6 4.7 8.7 2.5 12 2.5s6 2.2 6 5c0 3.1-2.5 5.5-6 5.5z"/><path d="M12 9.5l2.5-2M12 11l-2.2-1.8"/></svg>';
     case 'building':
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3" width="16" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-5h4v5"/></svg>';
+      // Architectural multi-story facade line icon
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><rect x="5" y="4" width="9" height="17"/><path d="M14 9h5v12"/><path d="M8 8h3M8 12h3M16.5 13h.5M16.5 16h.5M8.5 21v-4h2v4"/></svg>';
     case 'interior':
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 13h16v5H4z"/><path d="M6 13V7h12v6"/><path d="M6 18v3M18 18v3"/></svg>';
+      // Sofa & lighting room-layout icon
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M9.5 6h5"/><path d="M4 13a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4H4v-4z"/><path d="M6 11V8.5A1.5 1.5 0 0 1 7.5 7h9A1.5 1.5 0 0 1 18 8.5V11"/><path d="M6 17v3M18 17v3"/></svg>';
     case 'costing':
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="3" width="14" height="18"/><path d="M8 7h8M8 11h2M12 11h4M8 15h2M12 15h4"/></svg>';
+      // Calculator / cost-sheet & ruler icon
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h8M8 11h2M12 11h4M8 15h2M12 15h4M8 18h2M12 18h4"/></svg>';
     case 'inspection':
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 11l3 3L20 6"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>';
+      // Inspection checkmark blueprint icon
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2.5 2.5L17 8"/><path d="M19 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>';
     case 'management':
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="7" height="7"/><rect x="14" y="4" width="7" height="7"/><rect x="8.5" y="14" width="7" height="7"/><path d="M6.5 11v2h11v-2M12 13v1"/></svg>';
+      // Gantt / timeline milestone clipboard icon
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 9h5M10 13h6M8 17h4"/></svg>';
     case 'water':
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 1 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 15.5a3 3 0 0 0 3 2.5"/></svg>';
+      // Water droplet with filtration layers icon
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s5.5 6.2 5.5 10.2a5.5 5.5 0 1 1-11 0C6.5 9.2 12 3 12 3z"/><path d="M7.5 14.5h9M8.8 17.2h6.4"/></svg>';
     default:
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M9 21V9"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M9 21V9"/></svg>';
   }
 }
 

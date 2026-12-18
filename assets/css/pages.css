@@ -590,12 +590,12 @@
 
 .service-head-inline {
   display: flex;
-  align-items: baseline;
-  gap: 14px;
+  align-items: center;
+  gap: 12px;
 }
 
 .service-index {
-  min-width: 36px;
+  min-width: 32px;
   flex-shrink: 0;
   font-family: var(--font-en);
   font-size: 0.875rem;
@@ -603,6 +603,30 @@
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
+}
+
+.service-row-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(200, 138, 43, 0.4);
+  background-color: var(--bg-primary);
+  color: #c88a2b;
+  transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease;
+}
+
+.service-row-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.service-row:hover .service-row-icon {
+  transform: scale(1.06);
+  border-color: #c88a2b;
+  background-color: rgba(223, 166, 60, 0.12);
 }
 
 .service-titles {
