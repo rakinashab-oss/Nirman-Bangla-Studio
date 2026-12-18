@@ -117,10 +117,10 @@ async function initHomePage() {
 
   const featuredProjectsGrid = document.getElementById('home-featured-projects');
   if (featuredProjectsGrid) {
-    const featured = cachedProjects.filter(p => p.featured).slice(0, 4);
-    const list = featured.length ? featured : cachedProjects.slice(0, 4);
+    const featured = cachedProjects.filter(p => p.featured).slice(0, 6);
+    const list = featured.length ? featured : cachedProjects.slice(0, 6);
     featuredProjectsGrid.innerHTML = list.map((project, idx) =>
-      renderProjectCard(project, idx === 0, lang, idx)
+      renderProjectCard(project, false, lang, idx)
     ).join('');
     bindProjectDetailToggles(featuredProjectsGrid, lang);
   }
