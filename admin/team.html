@@ -36,7 +36,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: grayscale(100%) contrast(1.06);
     }
     .team-live-initials {
       font-weight: 700;
@@ -242,7 +241,7 @@
                 <td><strong>#${m.order ?? 1}</strong></td>
                 <td>
                   ${m.image
-                    ? `<img src="${m.image}" alt="${m.name || ''}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;filter:grayscale(100%);">`
+                    ? `<img src="${m.image}" alt="${m.name || ''}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;">`
                     : `<span style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--bg-secondary);align-items:center;justify-content:center;font-weight:700;font-size:0.75rem;">${(m.name || 'NB').slice(0, 2).toUpperCase()}</span>`}
                 </td>
                 <td><strong>${m.name || '—'}</strong></td>
