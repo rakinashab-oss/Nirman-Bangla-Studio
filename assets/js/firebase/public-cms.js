@@ -10,6 +10,7 @@ import {
   fetchPublishedBlogs,
   fetchEnabledServices,
   fetchActiveTeamMembers,
+  fetchActiveInteriorProjects,
   fetchDocument
 } from './db.js';
 import { PROJECTS as FALLBACK_PROJECTS } from '../data/projects.js';
@@ -164,6 +165,51 @@ export async function getPublicTeamMembers() {
     return res.items || [];
   } catch (err) {
     console.warn('Firestore teamMembers fallback:', err.message);
+    return [];
+  }
+}
+
+export async function getPublicInteriorProjects() {
+  if (!isFirebaseConfigured()) return [];
+  try {
+    const res = await fetchActiveInteriorProjects();
+    return (res.items || []).map(doc => {
+      const cover = doc.coverImage || 'assets/images/hero-architecture.jpg';
+      const gallery = Array.isArray(doc.gallery) && doc.gallery.length
+        ? doc.gallery.map(g => ({
+            src: typeof g === 'string' ? g : (g.url || g.src || cover),
+            caption: g.captionBn || doc.title || '',
+            captionEn: g.captionEn || doc.titleEn || doc.title || ''
+          }))
+        : [{ src: cover, caption: doc.title || '', captionEn: doc.titleEn || doc.title || '' }];
+
+      return {
+        id: doc.id,
+        title: doc.title || doc.titleEn || 'Interior Project',
+        titleEn: doc.titleEn || doc.title || 'Interior Project',
+        englishSubtitle: doc.category || 'Interior Design',
+        category: doc.category || 'Interior Design',
+        location: doc.location || 'Bangladesh',
+        year: doc.year || '—',
+        area: doc.area || '—',
+        isDemo: false,
+        featured: Boolean(doc.featured),
+        coverImage: cover,
+        shortDesc: doc.shortDesc || '',
+        shortDescEn: doc.shortDescEn || doc.shortDesc || '',
+        overview: doc.shortDesc || '',
+        overviewEn: doc.shortDescEn || doc.shortDesc || '',
+        concept: doc.shortDesc || '',
+        conceptEn: doc.shortDescEn || doc.shortDesc || '',
+        specs: [
+          { label: 'Style / Category', value: doc.category || 'Interior Design' },
+          { label: 'Location', value: doc.location || '—' }
+        ],
+        gallery
+      };
+    });
+  } catch (err) {
+    console.warn('Firestore interiorProjects fallback:', err.message);
     return [];
   }
 }

@@ -11,6 +11,7 @@ const ADMIN_NAV = [
   ]},
   { group: 'Content CMS', items: [
     { href: '/admin/projects.html', key: 'projects', label: 'Projects', icon: '◩' },
+    { href: '/admin/interior-projects.html', key: 'interior-projects', label: 'Interior Projects', icon: '◰' },
     { href: '/admin/blogs.html', key: 'blogs', label: 'Blog / Journal', icon: '▤' },
     { href: '/admin/site-images.html', key: 'site-images', label: 'Site Images', icon: '◲' },
     { href: '/admin/services.html', key: 'services', label: 'Services', icon: '◈' },

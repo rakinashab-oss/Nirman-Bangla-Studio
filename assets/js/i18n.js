@@ -89,6 +89,10 @@ export const EN_TRANSLATIONS = {
   'home.projects.desc': 'A curated presentation of our architectural and engineering design approach, materiality, and spatial planning.',
   'home.projects.link': 'View All Projects →',
 
+  'home.interior.heading': 'Our Interior Projects',
+  'home.interior.desc': 'Thoughtful, functional, and refined interior spaces crafted for residential, commercial, and office environments.',
+  'home.interior.link': 'View All Interior →',
+
   'home.services.heading': 'Our Integrated Services',
   'home.services.desc': 'Structured solutions across Pre-Design, Design, Execution, and Project Management.',
   'home.services.link': 'Explore All Services →',

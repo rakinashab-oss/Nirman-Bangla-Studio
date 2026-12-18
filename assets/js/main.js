@@ -13,7 +13,8 @@ import {
   getPublicServices,
   getPublicSettings,
   getPublicLegalPage,
-  getPublicTeamMembers
+  getPublicTeamMembers,
+  getPublicInteriorProjects
 } from './firebase/public-cms.js';
 
 let cachedProjects = null;
@@ -21,6 +22,7 @@ let cachedBlogs = null;
 let cachedServices = null;
 let cachedSettings = null;
 let cachedTeamMembers = null;
+let cachedInteriorProjects = null;
 
 document.addEventListener('DOMContentLoaded', async () => {
   const page = document.body.dataset.page || 'home';
@@ -128,6 +130,25 @@ async function initHomePage() {
       renderProjectCard(project, false, lang, idx)
     ).join('');
     bindProjectDetailToggles(featuredProjectsGrid, lang);
+  }
+
+  const interiorProjectsGrid = document.getElementById('home-interior-projects');
+  if (interiorProjectsGrid) {
+    if (!cachedInteriorProjects) cachedInteriorProjects = await getPublicInteriorProjects();
+    const featuredInt = cachedInteriorProjects.filter(p => p.featured).slice(0, 6);
+    const intList = featuredInt.length ? featuredInt : cachedInteriorProjects.slice(0, 6);
+    if (intList.length) {
+      interiorProjectsGrid.innerHTML = intList.map((project, idx) =>
+        renderProjectCard(project, false, lang, idx)
+      ).join('');
+      bindProjectDetailToggles(interiorProjectsGrid, lang);
+    } else {
+      interiorProjectsGrid.innerHTML = `
+        <div class="team-state" style="grid-column:1/-1;">
+          ${lang === 'en' ? 'Interior projects will be published soon.' : 'ইন্টেরিয়র প্রকল্পসমূহ শীঘ্রই প্রকাশ করা হবে।'}
+        </div>
+      `;
+    }
   }
 
   const servicesList = document.getElementById('home-services-list');

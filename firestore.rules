@@ -473,6 +473,15 @@ service cloud.firestore {
       allow delete: if isActiveAdmin();
     }
 
+    // 9. Interior Projects: Public read for active only; active admins have full CRUD
+    match /interiorProjects/{projectId} {
+      allow read: if isActiveAdmin() || (resource != null && resource.data.active == true);
+      allow create, update: if isActiveAdmin() &&
+                               request.resource.data.title is string &&
+                               request.resource.data.active is bool;
+      allow delete: if isActiveAdmin();
+    }
+
     // ===============================================================
     // Default Deny All Other Paths
     // ===============================================================

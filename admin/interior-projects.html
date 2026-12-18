@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interior Projects CMS | Nirman Bangla Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+  <style>
+    .int-preview-wrap {
+      max-width: 340px;
+      margin: 0 auto 1.15rem;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-primary);
+      overflow: hidden;
+      border-radius: 0 22px 0 22px;
+    }
+    .int-preview-media {
+      aspect-ratio: 16 / 10;
+      background-color: var(--bg-secondary);
+      overflow: hidden;
+    }
+    .int-preview-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .int-preview-body {
+      padding: 0.9rem 1rem;
+    }
+    .int-preview-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .int-preview-badge {
+      padding: 0.2rem 0.5rem;
+      background-color: rgba(223, 166, 60, 0.16);
+      border: 1px solid rgba(223, 166, 60, 0.45);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .int-preview-loc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .int-preview-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 0.65rem;
+      color: var(--text-primary);
+    }
+    .int-preview-btn {
+      display: inline-block;
+      padding: 0.42rem 0.78rem;
+      background-color: #DFA63C;
+      color: #1A1A1A;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .int-gallery-thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .int-gallery-thumb {
+      position: relative;
+      width: 64px;
+      height: 48px;
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+    .int-gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .int-gallery-thumb button {
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      width: 18px;
+      height: 18px;
+      border: none;
+      background: rgba(0,0,0,0.75);
+      color: #fff;
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-mount"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title">Interior Projects CMS</h1>
+            <p class="admin-page-sub">Manage "Our Interior Projects" displayed directly below Selected Projects on the Home page.</p>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <a href="/index.html#home-interior-section" target="_blank" rel="noopener noreferrer" class="btn btn--outline">View Home Section ↗</a>
+            <button type="button" id="new-int-btn" class="btn btn--primary">+ Add Interior Project</button>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div id="int-table-mount" class="loading-state">Loading interior projects...</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Interior Project Modal -->
+  <div class="modal-backdrop" id="int-modal">
+    <div class="modal-card" style="max-width:680px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h2 style="margin:0;font-size:1.15rem;" id="int-modal-title">Add Interior Project</h2>
+        <button type="button" id="close-int-modal" class="btn btn--outline btn--sm">×</button>
+      </div>
+
+      <div class="int-preview-wrap" aria-label="Live Home Card Preview">
+        <div class="int-preview-media" id="prev-media">
+          <img src="/assets/images/hero-architecture.jpg" alt="Preview">
+        </div>
+        <div class="int-preview-body">
+          <div class="int-preview-meta">
+            <span class="int-preview-badge" id="prev-cat">Residential</span>
+            <span class="int-preview-loc" id="prev-loc">Jashore, Bangladesh</span>
+          </div>
+          <h3 class="int-preview-title" id="prev-title">Interior Project Title</h3>
+          <span class="int-preview-btn">View About Project →</span>
+        </div>
+      </div>
+
+      <form id="int-form" class="form-grid form-grid--2">
+        <input type="hidden" id="int-id">
+
+        <div class="form-field">
+          <label class="form-label" for="int-title">Project Title (Bengali / Main) *</label>
+          <input type="text" id="int-title" class="form-input bn" placeholder="e.g. আধুনিক ডুপ্লেক্স ইন্টেরিয়র, যশোর" required>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="int-titleEn">Project Title (English)</label>
+          <input type="text" id="int-titleEn" class="form-input" placeholder="e.g. Modern Duplex Interior">
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="int-location">Location *</label>
+          <input type="text" id="int-location" class="form-input" placeholder="e.g. Jashore, Bangladesh" required>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="int-category">Category / Style Tag</label>
+          <select id="int-category" class="form-select">
+            <option value="Residential">Residential</option>
+            <option value="Commercial">Commercial</option>
+            <option value="Office">Office</option>
+            <option value="Hospitality">Hospitality</option>
+            <option value="Retail">Retail</option>
+            <option value="Interior Design">Interior Design</option>
+          </select>
+        </div>
+
+        <div class="form-field form-field--full">
+          <label class="form-label" for="int-shortDesc">Short Description (Bengali / Main)</label>
+          <textarea id="int-shortDesc" rows="2" class="form-textarea bn" placeholder="প্রজেক্টের সংক্ষিপ্ত বিবরণ..."></textarea>
+        </div>
+
+        <div class="form-field form-field--full">
+          <label class="form-label" for="int-shortDescEn">Short Description (English)</label>
+          <textarea id="int-shortDescEn" rows="2" class="form-textarea" placeholder="Brief English description..."></textarea>
+        </div>
+
+        <div class="form-field form-field--full">
+          <label class="form-label" for="int-cover-file">Cover Image (Upload or Paste URL) *</label>
+          <input type="file" id="int-cover-file" accept="image/jpeg,image/png,image/webp" class="form-input">
+          <input type="text" id="int-coverImage" class="form-input" placeholder="/assets/images/... or https://..." style="margin-top:0.4rem;" required>
+        </div>
+
+        <div class="form-field form-field--full">
+          <label class="form-label" for="int-gallery-file">Optional Gallery Images</label>
+          <input type="file" id="int-gallery-file" accept="image/jpeg,image/png,image/webp" multiple class="form-input">
+          <div class="int-gallery-thumbs" id="int-gallery-thumbs"></div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="int-order">Display Order</label>
+          <input type="number" id="int-order" class="form-input" value="1" min="0" max="1000">
+        </div>
+
+        <div class="form-field" style="display:flex;flex-direction:column;justify-content:flex-end;gap:0.4rem;">
+          <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;">
+            <input type="checkbox" id="int-active" checked>
+            <span>Active (Published on Home page)</span>
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;">
+            <input type="checkbox" id="int-featured" checked>
+            <span>Feature on Home</span>
+          </label>
+        </div>
+
+        <div class="form-field form-field--full" style="display:flex;justify-content:flex-end;gap:0.5rem;">
+          <button type="submit" id="int-save-btn" class="btn btn--primary">Save Interior Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { requireAdminAuth } from '/assets/js/firebase/auth-guard.js';
+    import { fetchCollection, createRecord, updateRecord, deleteRecord } from '/assets/js/firebase/db.js';
+    import { compressImageToDataUrl } from '/assets/js/firebase/uploader.js';
+    import { initAdminShell, showToast, confirmDialog } from '/admin/assets/js/admin-shell.js';
+
+    const admin = await requireAdminAuth();
+    let items = [];
+    let galleryList = [];
+
+    if (admin) {
+      initAdminShell({
+        activeKey: 'interior-projects',
+        breadcrumbs: [{ label: 'Admin', href: '/admin/dashboard.html' }, { label: 'Interior Projects' }],
+        adminUser: admin
+      });
+      await loadItems();
+    }
+
+    async function loadItems() {
+      const mount = document.getElementById('int-table-mount');
+      try {
+        const res = await fetchCollection('interiorProjects', { pageSize: 100 });
+        items = (res.items || []).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+        renderTable();
+      } catch (err) {
+        mount.className = 'empty-state';
+        mount.textContent = 'Error loading interior projects: ' + err.message;
+      }
+    }
+
+    function renderTable() {
+      const mount = document.getElementById('int-table-mount');
+      if (!items.length) {
+        mount.className = 'empty-state';
+        mount.textContent = 'No interior projects added yet. Click "+ Add Interior Project" to create one.';
+        return;
+      }
+
+      mount.className = 'table-wrap';
+      mount.innerHTML = `
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Thumb</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${items.map(p => `
+              <tr>
+                <td><strong>#${p.order ?? 1}</strong></td>
+                <td><img src="${p.coverImage || '/assets/images/hero-architecture.jpg'}" alt="" class="table-thumb"></td>
+                <td>
+                  <strong>${p.title || p.titleEn || 'Untitled'}</strong>
+                  ${p.titleEn && p.title ? `<br><small style="color:var(--text-muted)">${p.titleEn}</small>` : ''}
+                </td>
+                <td>${p.category || 'Interior Design'}</td>
+                <td>${p.location || '—'}</td>
+                <td>
+                  <button type="button" class="badge badge--${p.active ? 'published' : 'draft'}" data-toggle="${p.id}" style="cursor:pointer;border:none;">
+                    ${p.active ? 'Active' : 'Draft'}
+                  </button>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn--outline btn--sm" data-edit="${p.id}">Edit</button>
+                    <button type="button" class="btn btn--danger btn--sm" data-del="${p.id}">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      mount.querySelectorAll('[data-toggle]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const item = items.find(x => x.id === btn.dataset.toggle);
+          if (!item) return;
+          try {
+            await updateRecord('interiorProjects', item.id, { active: !item.active }, admin.uid);
+            showToast(item.active ? 'Project hidden (Draft).' : 'Project published on Home page.');
+            await loadItems();
+          } catch (err) {
+            showToast('Toggle failed: ' + err.message, 'error');
+          }
+        });
+      });
+
+      mount.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = items.find(x => x.id === btn.dataset.edit);
+          if (item) openModal(item);
+        });
+      });
+
+      mount.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const item = items.find(x => x.id === btn.dataset.del);
+          const ok = await confirmDialog({
+            title: 'Delete Interior Project',
+            message: `Delete "${item?.title || item?.titleEn || 'this project'}" permanently?`
+          });
+          if (!ok) return;
+          try {
+            await deleteRecord('interiorProjects', item.id);
+            showToast('Interior project deleted.');
+            await loadItems();
+          } catch (err) {
+            showToast('Delete failed: ' + err.message, 'error');
+          }
+        });
+      });
+    }
+
+    function renderGalleryThumbs() {
+      const mount = document.getElementById('int-gallery-thumbs');
+      mount.innerHTML = galleryList.map((g, idx) => {
+        const src = typeof g === 'string' ? g : (g.url || g.src || '');
+        return `
+          <div class="int-gallery-thumb">
+            <img src="${src}" alt="">
+            <button type="button" data-rm-gal="${idx}" aria-label="Remove">×</button>
+          </div>
+        `;
+      }).join('');
+      mount.querySelectorAll('[data-rm-gal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          galleryList.splice(Number(btn.dataset.rmGal), 1);
+          renderGalleryThumbs();
+        });
+      });
+    }
+
+    function updatePreview() {
+      const title = document.getElementById('int-title').value.trim() || document.getElementById('int-titleEn').value.trim() || 'Interior Project Title';
+      const loc = document.getElementById('int-location').value.trim() || 'Jashore, Bangladesh';
+      const cat = document.getElementById('int-category').value || 'Residential';
+      const cover = document.getElementById('int-coverImage').value.trim() || '/assets/images/hero-architecture.jpg';
+
+      document.getElementById('prev-title').textContent = title;
+      document.getElementById('prev-loc').textContent = loc;
+      document.getElementById('prev-cat').textContent = cat;
+      document.getElementById('prev-media').innerHTML = `<img src="${cover}" alt="Preview">`;
+    }
+
+    function openModal(item = null) {
+      document.getElementById('int-modal-title').textContent = item ? 'Edit Interior Project' : 'Add Interior Project';
+      document.getElementById('int-id').value = item?.id || '';
+      document.getElementById('int-title').value = item?.title || '';
+      document.getElementById('int-titleEn').value = item?.titleEn || '';
+      document.getElementById('int-location').value = item?.location || 'Jashore, Bangladesh';
+      document.getElementById('int-category').value = item?.category || 'Residential';
+      document.getElementById('int-shortDesc').value = item?.shortDesc || '';
+      document.getElementById('int-shortDescEn').value = item?.shortDescEn || '';
+      document.getElementById('int-coverImage').value = item?.coverImage || '';
+      document.getElementById('int-order').value = item ? (item.order ?? 1) : (items.length + 1);
+      document.getElementById('int-active').checked = item ? Boolean(item.active) : true;
+      document.getElementById('int-featured').checked = item ? Boolean(item.featured) : true;
+      document.getElementById('int-cover-file').value = '';
+      document.getElementById('int-gallery-file').value = '';
+      galleryList = Array.isArray(item?.gallery) ? [...item.gallery] : [];
+      renderGalleryThumbs();
+      updatePreview();
+      document.getElementById('int-modal').classList.add('is-open');
+    }
+
+    ['int-title', 'int-titleEn', 'int-location', 'int-category', 'int-coverImage'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', updatePreview);
+      document.getElementById(id)?.addEventListener('change', updatePreview);
+    });
+
+    document.getElementById('new-int-btn').addEventListener('click', () => openModal(null));
+    document.getElementById('close-int-modal').addEventListener('click', () => {
+      document.getElementById('int-modal').classList.remove('is-open');
+    });
+
+    document.getElementById('int-cover-file').addEventListener('change', async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const res = await compressImageToDataUrl(file);
+        document.getElementById('int-coverImage').value = res.url;
+        updatePreview();
+        showToast('Cover image compressed and ready.');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('int-gallery-file').addEventListener('change', async e => {
+      const files = Array.from(e.target.files || []);
+      for (const f of files) {
+        if (galleryList.length >= 6) {
+          showToast('Maximum 6 gallery images recommended per project.', 'error');
+          break;
+        }
+        try {
+          const res = await compressImageToDataUrl(f);
+          galleryList.push({ url: res.url, captionBn: '', captionEn: '' });
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      }
+      renderGalleryThumbs();
+    });
+
+    document.getElementById('int-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const saveBtn = document.getElementById('int-save-btn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+
+      const id = document.getElementById('int-id').value.trim();
+      const payload = {
+        title: document.getElementById('int-title').value.trim(),
+        titleEn: document.getElementById('int-titleEn').value.trim(),
+        location: document.getElementById('int-location').value.trim(),
+        category: document.getElementById('int-category').value,
+        shortDesc: document.getElementById('int-shortDesc').value.trim(),
+        shortDescEn: document.getElementById('int-shortDescEn').value.trim(),
+        coverImage: document.getElementById('int-coverImage').value.trim(),
+        gallery: galleryList,
+        order: Number(document.getElementById('int-order').value) || 1,
+        active: document.getElementById('int-active').checked,
+        featured: document.getElementById('int-featured').checked
+      };
+
+      try {
+        if (id) {
+          await updateRecord('interiorProjects', id, payload, admin.uid);
+          showToast('Interior project updated!');
+        } else {
+          await createRecord('interiorProjects', payload, admin.uid);
+          showToast('Interior project created!');
+        }
+        document.getElementById('int-modal').classList.remove('is-open');
+        await loadItems();
+      } catch (err) {
+        showToast('Save failed: ' + err.message, 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save Interior Project';
+      }
+    });
+  </script>
+</body>
+</html>
