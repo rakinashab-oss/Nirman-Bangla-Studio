@@ -75,18 +75,24 @@ function mapFirestoreBlog(doc) {
 }
 
 function mapFirestoreService(doc, idx) {
+  const fallback = FALLBACK_SERVICES.find(s => s.id === doc.id) || {};
   return {
     id: doc.id,
-    index: String(idx + 1).padStart(2, '0'),
-    category: doc.category || 'Design',
-    icon: doc.icon || 'building',
-    enTitle: doc.titleEn || doc.titleBn || '',
-    bnTitle: doc.titleBn || doc.titleEn || '',
+    index: doc.index || fallback.index || String(idx + 1).padStart(2, '0'),
+    category: doc.category || fallback.category || 'Design',
+    categoryBn: doc.categoryBn || fallback.categoryBn || '',
+    icon: doc.icon || fallback.icon || 'building',
+    enTitle: doc.titleEn || doc.enTitle || doc.titleBn || fallback.enTitle || '',
+    bnTitle: doc.titleBn || doc.bnTitle || doc.titleEn || fallback.bnTitle || '',
     image: doc.image || 'assets/images/hero-architecture.jpg',
-    shortDesc: doc.shortDescBn || doc.shortDescEn || '',
-    shortDescEn: doc.shortDescEn || doc.shortDescBn || '',
-    fullDesc: doc.fullDescBn || doc.shortDescBn || '',
-    fullDescEn: doc.fullDescEn || doc.shortDescEn || ''
+    shortDesc: doc.shortDescBn || doc.shortDesc || doc.shortDescEn || fallback.shortDesc || '',
+    shortDescEn: doc.shortDescEn || doc.shortDescBn || doc.shortDesc || fallback.shortDescEn || '',
+    fullDesc: doc.fullDescBn || doc.fullDesc || doc.shortDescBn || fallback.fullDesc || '',
+    fullDescEn: doc.fullDescEn || doc.fullDesc || doc.shortDescEn || fallback.fullDescEn || '',
+    overview: doc.overview || fallback.overview || '',
+    overviewEn: doc.overviewEn || fallback.overviewEn || '',
+    steps: Array.isArray(doc.steps) && doc.steps.length ? doc.steps : (fallback.steps || []),
+    stepsEn: Array.isArray(doc.stepsEn) && doc.stepsEn.length ? doc.stepsEn : (fallback.stepsEn || [])
   };
 }
 

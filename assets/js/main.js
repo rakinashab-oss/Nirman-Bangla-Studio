@@ -575,22 +575,89 @@ async function initServicesPage() {
             <h2 class="service-cat-title">${catLabel}</h2>
           </div>
           <div class="service-items-stack">
-            ${items.map(s => `
-              <div class="service-item-row" id="${s.id}">
-                <div class="service-item-icon">${getServiceLineIcon(s.icon)}</div>
-                <div>
-                  <h3 class="service-item-title">${lang === 'en' ? s.enTitle : s.bnTitle}</h3>
-                  <p class="service-item-desc">${lang === 'en' ? s.shortDescEn : s.shortDesc}</p>
-                </div>
-                <a href="consultation.html?service=${encodeURIComponent(s.enTitle)}" class="service-item-cta">
-                  ${lang === 'en' ? 'Consult Now' : 'পরামর্শ নিন'} →
-                </a>
-              </div>
-            `).join('')}
+            ${items.map(s => {
+              const titleText = lang === 'en' ? s.enTitle : s.bnTitle;
+              const shortText = lang === 'en' ? s.shortDescEn : s.shortDesc;
+              const overviewText = lang === 'en' ? (s.overviewEn || s.fullDescEn || shortText) : (s.overview || s.fullDesc || shortText);
+              const stepsList = lang === 'en'
+                ? (Array.isArray(s.stepsEn) && s.stepsEn.length ? s.stepsEn : s.steps || [])
+                : (Array.isArray(s.steps) && s.steps.length ? s.steps : s.stepsEn || []);
+              const panelId = `service-panel-${s.id}`;
+              const seeDetailsLabel = lang === 'en' ? 'See Details' : 'বিস্তারিত দেখুন';
+              const hideDetailsLabel = lang === 'en' ? 'Hide Details' : 'সংক্ষেপ করুন';
+
+              return `
+                <article class="service-item-row" id="${s.id}">
+                  <div class="service-item-head">
+                    <div class="service-item-icon">${getServiceLineIcon(s.icon)}</div>
+                    <div class="service-item-summary">
+                      <h3 class="service-item-title">${titleText}</h3>
+                      <p class="service-item-desc">${shortText}</p>
+                    </div>
+                    <div class="service-item-actions">
+                      <button
+                        type="button"
+                        class="service-details-toggle"
+                        aria-expanded="false"
+                        aria-controls="${panelId}"
+                        data-label-open="${hideDetailsLabel}"
+                        data-label-closed="${seeDetailsLabel}"
+                      >
+                        <span class="service-toggle-text">${seeDetailsLabel}</span>
+                        <svg class="service-toggle-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                          <path d="M4 6l4 4 4-4"/>
+                        </svg>
+                      </button>
+                      <a href="consultation.html?service=${encodeURIComponent(s.enTitle)}" class="service-item-cta">
+                        ${lang === 'en' ? 'Consult Now' : 'পরামর্শ নিন'} →
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="service-item-panel" id="${panelId}" role="region" aria-hidden="true">
+                    <div class="service-item-panel-inner">
+                      <p class="service-panel-overview">${overviewText}</p>
+                      ${stepsList.length ? `
+                        <div class="service-panel-steps-wrap">
+                          <h4 class="service-panel-label">${lang === 'en' ? 'Scope & Key Deliverables' : 'কাজের ধাপ ও অন্তর্ভুক্ত বিষয়সমূহ'}</h4>
+                          <ol class="service-panel-steps ${stepsList.length >= 7 ? 'service-panel-steps--cols' : ''}">
+                            ${stepsList.map(step => `<li>${step}</li>`).join('')}
+                          </ol>
+                        </div>
+                      ` : ''}
+                      <div class="service-panel-footer">
+                        <span class="service-panel-note">${lang === 'en' ? 'Final deliverables are tailored to project scope & site requirements.' : 'চূড়ান্ত ড্রয়িং ও ডেলিভারেবলস প্রকল্পের ধরন ও প্রয়োজন অনুযায়ী নির্ধারিত হয়।'}</span>
+                        <a href="consultation.html?service=${encodeURIComponent(s.enTitle)}" class="service-panel-link">
+                          ${lang === 'en' ? 'Consult on this service' : 'এই সেবা সম্পর্কে পরামর্শ নিন'} →
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
           </div>
         </section>
       `;
     }).join('');
+
+    grid.querySelectorAll('.service-details-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.service-item-row');
+        const panel = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!card || !panel) return;
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        const nextOpen = !isOpen;
+        btn.setAttribute('aria-expanded', String(nextOpen));
+        panel.setAttribute('aria-hidden', String(!nextOpen));
+        card.classList.toggle('is-expanded', nextOpen);
+        const textSpan = btn.querySelector('.service-toggle-text');
+        if (textSpan) {
+          textSpan.textContent = nextOpen ? btn.dataset.labelOpen : btn.dataset.labelClosed;
+        }
+      });
+    });
+
     initScrollReveal();
   };
 
