@@ -525,8 +525,8 @@
 
 .footer-mobile-2col {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem 1rem;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 1.1rem 0.9rem;
   padding-bottom: 1.1rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -538,14 +538,17 @@
   display: grid;
   gap: 0.55rem;
   font-size: 0.78rem;
-  line-height: 1.4;
+  line-height: 1.45;
   color: #e5e7eb;
 }
 
 .footer-mobile-bullet-list li {
   position: relative;
   padding-left: 0.75rem;
-  word-break: break-word;
+}
+
+.footer-mobile-email a {
+  overflow-wrap: anywhere;
 }
 
 .footer-mobile-bullet-list li::before {

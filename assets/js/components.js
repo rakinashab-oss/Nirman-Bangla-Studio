@@ -247,10 +247,10 @@ function renderFooter() {
             <div class="footer-col">
               <h3 class="footer-col-title">${lang === 'en' ? 'Office & Contact' : 'অফিস ও যোগাযোগ'}</h3>
               <ul class="footer-mobile-bullet-list footer-mobile-contact-list">
-                <li><strong>Dhaka:</strong> House 48, Road 1, Aftabnagar</li>
-                <li><strong>Jashore:</strong> 690, Balia Vakutia</li>
+                <li><strong>Jashore:</strong> 690, Balia Vakutia, Jashore-7400.</li>
+                <li><strong>Dhaka:</strong> Ground Floor, House: 48, Road: 1, Block: D, Aftabnagar, Rampura, Dhaka.</li>
                 <li><strong>Call:</strong> <a href="tel:+8801310512471">01310512471</a></li>
-                <li><strong>Email:</strong> <a href="mailto:contact@nirmanbanglastudio.com">contact@nirmanbanglastudio.com</a></li>
+                <li class="footer-mobile-email"><strong>Email:</strong> <a href="mailto:contact@nirmanbanglastudio.com">contact@nirmanbanglastudio.com</a></li>
               </ul>
             </div>
           </div>
