@@ -12,13 +12,15 @@ import {
   getPublicBlogs,
   getPublicServices,
   getPublicSettings,
-  getPublicLegalPage
+  getPublicLegalPage,
+  getPublicTeamMembers
 } from './firebase/public-cms.js';
 
 let cachedProjects = null;
 let cachedBlogs = null;
 let cachedServices = null;
 let cachedSettings = null;
+let cachedTeamMembers = null;
 
 document.addEventListener('DOMContentLoaded', async () => {
   const page = document.body.dataset.page || 'home';
@@ -36,6 +38,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     switch (page) {
       case 'home':
         await initHomePage();
+        break;
+      case 'about':
+        await initAboutPage();
         break;
       case 'projects':
         await initProjectsPage();
@@ -672,6 +677,100 @@ async function initServicesPage() {
 
   renderTabs();
   renderGrid();
+}
+
+/* ---------------- ABOUT PAGE: MEET OUR TEAM ---------------- */
+function getTeamSocialSvg(platform) {
+  switch (platform) {
+    case 'facebook':
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>';
+    case 'twitter':
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>';
+    case 'instagram':
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.75" fill="currentColor"/></svg>';
+    case 'linkedin':
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>';
+    default:
+      return '';
+  }
+}
+
+function renderTeamMemberCard(member) {
+  const name = member.name || 'Team Member';
+  const role = member.role || '';
+  const bio = member.bio || '';
+  const initials = name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(w => w[0].toUpperCase())
+    .join('');
+
+  const avatarHtml = member.image
+    ? `<img src="${member.image}" alt="${name}" class="team-avatar" loading="lazy">`
+    : `<span class="team-avatar-fallback" aria-hidden="true">${initials || 'NB'}</span>`;
+
+  const socialPlatforms = [
+    { key: 'facebook', label: 'Facebook', url: member.facebook },
+    { key: 'twitter', label: 'X / Twitter', url: member.twitter },
+    { key: 'instagram', label: 'Instagram', url: member.instagram },
+    { key: 'linkedin', label: 'LinkedIn', url: member.linkedin }
+  ].filter(item => typeof item.url === 'string' && item.url.trim().length > 0);
+
+  const socialsHtml = socialPlatforms.length
+    ? `<div class="team-socials" aria-label="${name} social links">
+        ${socialPlatforms.map(s => `
+          <a href="${s.url.trim()}" target="_blank" rel="noopener noreferrer" class="team-social-link" aria-label="${s.label}" title="${s.label}">
+            ${getTeamSocialSvg(s.key)}
+          </a>
+        `).join('')}
+      </div>`
+    : '';
+
+  return `
+    <article class="team-card reveal">
+      <div class="team-avatar-wrap">${avatarHtml}</div>
+      <h3 class="team-name">${name}</h3>
+      ${role ? `<p class="team-role">${role}</p>` : ''}
+      ${bio ? `<p class="team-bio">${bio}</p>` : ''}
+      ${socialsHtml}
+    </article>
+  `;
+}
+
+async function initAboutPage() {
+  const mount = document.getElementById('meet-our-team-mount');
+  if (!mount) return;
+  const lang = getLanguage();
+
+  try {
+    if (!cachedTeamMembers) {
+      cachedTeamMembers = await getPublicTeamMembers();
+    }
+    if (!cachedTeamMembers.length) {
+      mount.innerHTML = `<div class="team-state">${lang === 'en' ? 'Team member profiles will be published soon.' : 'টিম সদস্যদের তথ্য শীঘ্রই প্রকাশ করা হবে।'}</div>`;
+      return;
+    }
+
+    const rows = [];
+    for (let i = 0; i < cachedTeamMembers.length; i += 3) {
+      rows.push(cachedTeamMembers.slice(i, i + 3));
+    }
+
+    mount.innerHTML = rows
+      .map((row, idx) => `
+        <div class="team-grid">
+          ${row.map(renderTeamMemberCard).join('')}
+        </div>
+        ${idx < rows.length - 1 ? '<div class="team-row-divider" aria-hidden="true"></div>' : ''}
+      `)
+      .join('');
+
+    initScrollReveal();
+  } catch (err) {
+    console.error('Failed to load team members:', err);
+    mount.innerHTML = `<div class="team-state">${lang === 'en' ? 'Unable to load team members right now.' : 'এই মুহূর্তে টিম তথ্য লোড করা যাচ্ছে না।'}</div>`;
+  }
 }
 
 /* ---------------- JOURNAL PAGE ---------------- */

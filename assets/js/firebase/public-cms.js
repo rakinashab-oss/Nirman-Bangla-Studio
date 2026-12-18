@@ -9,6 +9,7 @@ import {
   fetchPublishedProjects,
   fetchPublishedBlogs,
   fetchEnabledServices,
+  fetchActiveTeamMembers,
   fetchDocument
 } from './db.js';
 import { PROJECTS as FALLBACK_PROJECTS } from '../data/projects.js';
@@ -153,5 +154,16 @@ export async function getPublicLegalPage(pageId) {
     return await fetchDocument('legalPages', pageId);
   } catch {
     return null;
+  }
+}
+
+export async function getPublicTeamMembers() {
+  if (!isFirebaseConfigured()) return [];
+  try {
+    const res = await fetchActiveTeamMembers();
+    return res.items || [];
+  } catch (err) {
+    console.warn('Firestore teamMembers fallback:', err.message);
+    return [];
   }
 }

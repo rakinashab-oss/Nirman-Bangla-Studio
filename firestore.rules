@@ -33,7 +33,7 @@ service cloud.firestore {
     //
     // Collection: blogs
     // Document ID: {blogId}
-    // Fields:
+    // Fields: 
     //   - titleBn: string (required, 1..250 chars)
     //   - titleEn: string (required, 1..250 chars)
     //   - status: string (required, 'draft' | 'published')
@@ -460,6 +460,16 @@ service cloud.firestore {
       allow update: if isActiveAdmin() &&
                        isValidLegalPage(request.resource.data) &&
                        isCreatedMetadataImmutable();
+      allow delete: if isActiveAdmin();
+    }
+
+    // 8. Team Members: Public read for active only; active admins have full CRUD
+    match /teamMembers/{memberId} {
+      allow read: if isActiveAdmin() || (resource != null && resource.data.active == true);
+      allow create, update: if isActiveAdmin() &&
+                               request.resource.data.name is string &&
+                               request.resource.data.role is string &&
+                               request.resource.data.active is bool;
       allow delete: if isActiveAdmin();
     }
 

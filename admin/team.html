@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Members CMS | Nirman Bangla Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+  <style>
+    .team-live-preview {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-secondary);
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .team-live-avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--border-hairline);
+      background-color: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+    }
+    .team-live-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.06);
+    }
+    .team-live-initials {
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+    }
+    .team-live-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+    .team-live-role {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+    }
+    .team-live-bio {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      max-width: 34ch;
+      margin-bottom: 0.75rem;
+    }
+    .team-live-socials {
+      display: flex;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .team-live-socials span {
+      padding: 0.2rem 0.45rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="admin-sidebar-mount"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title">Team Members</h1>
+            <p class="admin-page-sub">Manage "Meet Our Team" profiles displayed strictly on the About page.</p>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <a href="/about.html#meet-our-team" target="_blank" rel="noopener noreferrer" class="btn btn--outline">View About Page ↗</a>
+            <button type="button" id="new-member-btn" class="btn btn--primary">+ Add Team Member</button>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div id="team-table-mount" class="loading-state">Loading team members...</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Team Member Modal -->
+  <div class="modal-backdrop" id="member-modal">
+    <div class="modal-card" style="max-width:660px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h2 style="margin:0;font-size:1.15rem;" id="member-modal-title">Add Team Member</h2>
+        <button type="button" id="close-member-modal" class="btn btn--outline btn--sm">×</button>
+      </div>
+
+      <div class="team-live-preview" aria-label="Live card preview">
+        <div class="team-live-avatar" id="prev-avatar">
+          <span class="team-live-initials">NB</span>
+        </div>
+        <div class="team-live-name" id="prev-name">MEMBER NAME</div>
+        <div class="team-live-role" id="prev-role">Role / Designation</div>
+        <div class="team-live-bio" id="prev-bio">Short bio preview will appear here...</div>
+        <div class="team-live-socials" id="prev-socials"></div>
+      </div>
+
+      <form id="member-form" class="form-grid form-grid--2">
+        <input type="hidden" id="tm-id">
+
+        <div class="form-field">
+          <label class="form-label" for="tm-name">Full Name *</label>
+          <input type="text" id="tm-name" class="form-input" placeholder="e.g. Ar. Mahmudul Hasan" required>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="tm-role">Role / Designation *</label>
+          <input type="text" id="tm-role" class="form-input" placeholder="e.g. Principal Architect" required>
+        </div>
+
+        <div class="form-field form-field--full">
+          <label class="form-label" for="tm-bio">Short Bio (2–3 lines)</label>
+          <textarea id="tm-bio" rows="3" class="form-textarea" placeholder="Brief introduction about expertise and studio role..."></textarea>
+        </div>
+
+        <div class="form-field form-field--full">
+          <label class="form-label" for="tm-file">Portrait Photo (Upload or Paste URL)</label>
+          <input type="file" id="tm-file" accept="image/jpeg,image/png,image/webp" class="form-input">
+          <input type="text" id="tm-image" class="form-input" placeholder="https://... or /assets/images/..." style="margin-top:0.4rem;">
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="tm-facebook">Facebook URL</label>
+          <input type="url" id="tm-facebook" class="form-input" placeholder="https://facebook.com/...">
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="tm-twitter">X / Twitter URL</label>
+          <input type="url" id="tm-twitter" class="form-input" placeholder="https://x.com/...">
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="tm-instagram">Instagram URL</label>
+          <input type="url" id="tm-instagram" class="form-input" placeholder="https://instagram.com/...">
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="tm-linkedin">LinkedIn URL</label>
+          <input type="url" id="tm-linkedin" class="form-input" placeholder="https://linkedin.com/in/...">
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="tm-order">Display Order</label>
+          <input type="number" id="tm-order" class="form-input" value="1" min="0" max="1000">
+        </div>
+
+        <div class="form-field" style="display:flex;align-items:flex-end;">
+          <label style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;padding-bottom:0.5rem;">
+            <input type="checkbox" id="tm-active" checked>
+            <span>Active (Published on About page)</span>
+          </label>
+        </div>
+
+        <div class="form-field form-field--full" style="display:flex;justify-content:flex-end;gap:0.5rem;">
+          <button type="submit" id="tm-save-btn" class="btn btn--primary">Save Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { requireAdminAuth } from '/assets/js/firebase/auth-guard.js';
+    import { fetchCollection, createRecord, updateRecord, deleteRecord } from '/assets/js/firebase/db.js';
+    import { compressImageToDataUrl } from '/assets/js/firebase/uploader.js';
+    import { initAdminShell, showToast, confirmDialog } from '/admin/assets/js/admin-shell.js';
+
+    const admin = await requireAdminAuth();
+    let members = [];
+
+    if (admin) {
+      initAdminShell({
+        activeKey: 'team',
+        breadcrumbs: [{ label: 'Admin', href: '/admin/dashboard.html' }, { label: 'Team Members' }],
+        adminUser: admin
+      });
+      await loadMembers();
+    }
+
+    async function loadMembers() {
+      const mount = document.getElementById('team-table-mount');
+      try {
+        const res = await fetchCollection('teamMembers', { pageSize: 100 });
+        members = (res.items || []).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+        renderTable();
+      } catch (err) {
+        mount.className = 'empty-state';
+        mount.textContent = 'Error loading team members: ' + err.message;
+      }
+    }
+
+    function renderTable() {
+      const mount = document.getElementById('team-table-mount');
+      if (!members.length) {
+        mount.className = 'empty-state';
+        mount.textContent = 'No team members added yet. Click "+ Add Team Member" to publish your first profile.';
+        return;
+      }
+
+      mount.className = 'table-wrap';
+      mount.innerHTML = `
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Photo</th>
+              <th>Name</th>
+              <th>Role / Designation</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${members.map(m => `
+              <tr>
+                <td><strong>#${m.order ?? 1}</strong></td>
+                <td>
+                  ${m.image
+                    ? `<img src="${m.image}" alt="${m.name || ''}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;filter:grayscale(100%);">`
+                    : `<span style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--bg-secondary);align-items:center;justify-content:center;font-weight:700;font-size:0.75rem;">${(m.name || 'NB').slice(0, 2).toUpperCase()}</span>`}
+                </td>
+                <td><strong>${m.name || '—'}</strong></td>
+                <td>${m.role || '—'}</td>
+                <td>
+                  <button type="button" class="badge badge--${m.active ? 'published' : 'draft'}" data-toggle="${m.id}" style="cursor:pointer;border:none;">
+                    ${m.active ? 'Active' : 'Draft'}
+                  </button>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn--outline btn--sm" data-edit="${m.id}">Edit</button>
+                    <button type="button" class="btn btn--danger btn--sm" data-del="${m.id}">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      mount.querySelectorAll('[data-toggle]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const item = members.find(x => x.id === btn.dataset.toggle);
+          if (!item) return;
+          try {
+            await updateRecord('teamMembers', item.id, { active: !item.active }, admin.uid);
+            showToast(item.active ? 'Member hidden (Draft).' : 'Member published on About page.');
+            await loadMembers();
+          } catch (err) {
+            showToast('Toggle failed: ' + err.message, 'error');
+          }
+        });
+      });
+
+      mount.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = members.find(x => x.id === btn.dataset.edit);
+          if (item) openModal(item);
+        });
+      });
+
+      mount.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const item = members.find(x => x.id === btn.dataset.del);
+          const ok = await confirmDialog({
+            title: 'Delete Team Member',
+            message: `Remove "${item?.name || 'this member'}" from Meet Our Team?`
+          });
+          if (!ok) return;
+          try {
+            await deleteRecord('teamMembers', item.id);
+            showToast('Team member deleted.');
+            await loadMembers();
+          } catch (err) {
+            showToast('Delete failed: ' + err.message, 'error');
+          }
+        });
+      });
+    }
+
+    function updatePreview() {
+      const name = document.getElementById('tm-name').value.trim() || 'MEMBER NAME';
+      const role = document.getElementById('tm-role').value.trim() || 'Role / Designation';
+      const bio = document.getElementById('tm-bio').value.trim() || 'Short bio preview will appear here...';
+      const image = document.getElementById('tm-image').value.trim();
+
+      const avatarEl = document.getElementById('prev-avatar');
+      const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'NB';
+      avatarEl.innerHTML = image
+        ? `<img src="${image}" alt="${name}">`
+        : `<span class="team-live-initials">${initials}</span>`;
+
+      document.getElementById('prev-name').textContent = name;
+      document.getElementById('prev-role').textContent = role;
+      document.getElementById('prev-bio').textContent = bio;
+
+      const socials = [
+        { label: 'FB', val: document.getElementById('tm-facebook').value.trim() },
+        { label: 'X', val: document.getElementById('tm-twitter').value.trim() },
+        { label: 'IG', val: document.getElementById('tm-instagram').value.trim() },
+        { label: 'IN', val: document.getElementById('tm-linkedin').value.trim() }
+      ].filter(s => s.val);
+
+      document.getElementById('prev-socials').innerHTML = socials.map(s => `<span>${s.label}</span>`).join('');
+    }
+
+    function openModal(item = null) {
+      document.getElementById('member-modal-title').textContent = item ? 'Edit Team Member' : 'Add Team Member';
+      document.getElementById('tm-id').value = item?.id || '';
+      document.getElementById('tm-name').value = item?.name || '';
+      document.getElementById('tm-role').value = item?.role || '';
+      document.getElementById('tm-bio').value = item?.bio || '';
+      document.getElementById('tm-image').value = item?.image || '';
+      document.getElementById('tm-facebook').value = item?.facebook || '';
+      document.getElementById('tm-twitter').value = item?.twitter || '';
+      document.getElementById('tm-instagram').value = item?.instagram || '';
+      document.getElementById('tm-linkedin').value = item?.linkedin || '';
+      document.getElementById('tm-order').value = item ? (item.order ?? 1) : (members.length + 1);
+      document.getElementById('tm-active').checked = item ? Boolean(item.active) : true;
+      document.getElementById('tm-file').value = '';
+      updatePreview();
+      document.getElementById('member-modal').classList.add('is-open');
+    }
+
+    ['tm-name', 'tm-role', 'tm-bio', 'tm-image', 'tm-facebook', 'tm-twitter', 'tm-instagram', 'tm-linkedin'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', updatePreview);
+    });
+
+    document.getElementById('new-member-btn').addEventListener('click', () => openModal(null));
+    document.getElementById('close-member-modal').addEventListener('click', () => {
+      document.getElementById('member-modal').classList.remove('is-open');
+    });
+
+    document.getElementById('tm-file').addEventListener('change', async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const res = await compressImageToDataUrl(file);
+        document.getElementById('tm-image').value = res.url;
+        updatePreview();
+        showToast('Portrait compressed and ready.');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('member-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const saveBtn = document.getElementById('tm-save-btn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+
+      const id = document.getElementById('tm-id').value.trim();
+      const payload = {
+        name: document.getElementById('tm-name').value.trim(),
+        role: document.getElementById('tm-role').value.trim(),
+        bio: document.getElementById('tm-bio').value.trim(),
+        image: document.getElementById('tm-image').value.trim(),
+        facebook: document.getElementById('tm-facebook').value.trim(),
+        twitter: document.getElementById('tm-twitter').value.trim(),
+        instagram: document.getElementById('tm-instagram').value.trim(),
+        linkedin: document.getElementById('tm-linkedin').value.trim(),
+        order: Number(document.getElementById('tm-order').value) || 1,
+        active: document.getElementById('tm-active').checked
+      };
+
+      try {
+        if (id) {
+          await updateRecord('teamMembers', id, payload, admin.uid);
+          showToast('Team member updated!');
+        } else {
+          await createRecord('teamMembers', payload, admin.uid);
+          showToast('Team member added!');
+        }
+        document.getElementById('member-modal').classList.remove('is-open');
+        await loadMembers();
+      } catch (err) {
+        showToast('Save failed: ' + err.message, 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save Member';
+      }
+    });
+  </script>
+</body>
+</html>

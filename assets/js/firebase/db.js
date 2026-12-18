@@ -157,6 +157,15 @@ export async function fetchEnabledServices() {
   return res;
 }
 
+export async function fetchActiveTeamMembers() {
+  const res = await fetchCollection('teamMembers', {
+    constraints: [where('active', '==', true)],
+    pageSize: 50
+  });
+  res.items.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+  return res;
+}
+
 export function formatTimestamp(ts) {
   if (!ts) return '—';
   const date = typeof ts.toDate === 'function' ? ts.toDate() : new Date(ts);

@@ -13,7 +13,8 @@ const ADMIN_NAV = [
     { href: '/admin/projects.html', key: 'projects', label: 'Projects', icon: '◩' },
     { href: '/admin/blogs.html', key: 'blogs', label: 'Blog / Journal', icon: '▤' },
     { href: '/admin/site-images.html', key: 'site-images', label: 'Site Images', icon: '◲' },
-    { href: '/admin/services.html', key: 'services', label: 'Services', icon: '◈' }
+    { href: '/admin/services.html', key: 'services', label: 'Services', icon: '◈' },
+    { href: '/admin/team.html', key: 'team', label: 'Team Members', icon: '◎' }
   ]},
   { group: 'Client Relations', items: [
     { href: '/admin/inquiries.html', key: 'inquiries', label: 'Inquiries', icon: '✉', badgeId: 'nav-inquiry-badge' }
