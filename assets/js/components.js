@@ -209,6 +209,52 @@ function renderFooter() {
 
       <div class="footer-body">
         <div class="container">
+          <!-- Mobile-only compact header (Logo + Studio Name + 3 Social Icons) -->
+          <div class="footer-mobile-brand-bar">
+            <div class="footer-mobile-brand-left">
+              <a href="index.html" class="footer-brand-badge" aria-label="Nirman Bangla Studio">
+                <img src="assets/images/logo.png" alt="Nirman Bangla Studio Logo" class="footer-logo-img" width="120" height="40">
+              </a>
+              <div class="footer-mobile-brand-text">
+                <p class="footer-wordmark">Nirman Bangla Studio</p>
+                <p class="footer-tagline">LET'S CREATE SPACES THAT INSPIRE.</p>
+              </div>
+            </div>
+            <div class="footer-social-circles" aria-label="Social Media">
+              <a href="https://www.facebook.com/share/1Av9JSDris/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="footer-social-circle" aria-label="Facebook" title="Facebook">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+              <a href="https://www.instagram.com/nirmanbanglastudio?hvrq=cnJoeXdtdGRsOXdy&utm_source=qr" target="_blank" rel="noopener noreferrer" class="footer-social-circle" aria-label="Instagram" title="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.75" fill="currentColor"/></svg>
+              </a>
+              <a href="https://youtube.com/@nirmanbanglastudio?si=2wO5w1QlRgVd5qNz" target="_blank" rel="noopener noreferrer" class="footer-social-circle" aria-label="YouTube" title="YouTube">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Mobile-only compact 2-column Services + Office & Contact -->
+          <div class="footer-mobile-2col">
+            <div class="footer-col">
+              <h3 class="footer-col-title">${lang === 'en' ? 'Services' : 'সেবাসমূহ'}</h3>
+              <ul class="footer-mobile-bullet-list">
+                <li><a href="services.html#building-design">Building &amp; Landscape Design</a></li>
+                <li><a href="services.html#digital-survey">Digital Survey &amp; Supervision</a></li>
+                <li><a href="services.html#estimating-and-costing">Estimating &amp; Costing</a></li>
+                <li><a href="services.html#project-management">Project Management</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h3 class="footer-col-title">${lang === 'en' ? 'Office & Contact' : 'অফিস ও যোগাযোগ'}</h3>
+              <ul class="footer-mobile-bullet-list footer-mobile-contact-list">
+                <li><strong>Dhaka:</strong> House 48, Road 1, Aftabnagar</li>
+                <li><strong>Jashore:</strong> 690, Balia Vakutia</li>
+                <li><strong>Call:</strong> <a href="tel:+8801310512471">01310512471</a></li>
+                <li><strong>Email:</strong> <a href="mailto:contact@nirmanbanglastudio.com">contact@nirmanbanglastudio.com</a></li>
+              </ul>
+            </div>
+          </div>
+
           <div class="footer-5col-grid">
             <!-- Col 1: Navigation -->
             <div class="footer-col">
@@ -284,19 +330,21 @@ function renderFooter() {
           </div>
 
           <div class="footer-bottom">
-            <a href="index.html" class="footer-brand-badge" aria-label="Nirman Bangla Studio">
+            <a href="index.html" class="footer-brand-badge footer-bottom-logo" aria-label="Nirman Bangla Studio">
               <img src="assets/images/logo.png" alt="Nirman Bangla Studio Logo" class="footer-logo-img" width="132" height="44">
             </a>
 
             <div class="footer-legal-links">
-              <a href="terms.html">${lang === 'en' ? 'Terms & Conditions' : 'শর্তাবলী'}</a>
-              <a href="refund.html">${lang === 'en' ? 'Refund & Cancellation Policy' : 'রিফান্ড নীতি'}</a>
+              <a href="terms.html">${lang === 'en' ? 'Terms' : 'শর্তাবলী'}</a>
+              <span class="footer-legal-sep" aria-hidden="true">|</span>
+              <a href="refund.html">${lang === 'en' ? 'Refund Policy' : 'রিফান্ড নীতি'}</a>
+              <span class="footer-legal-sep" aria-hidden="true">|</span>
               <a href="privacy.html">${lang === 'en' ? 'Privacy Policy' : 'গোপনীয়তা নীতি'}</a>
             </div>
 
             <p class="footer-copyright">
-              © ${year} Nirman Bangla Studio. All rights reserved. ·
-              <span class="en-text">Designed by <a href="https://www.rakin.online" target="_blank" rel="noopener noreferrer" class="footer-credit-link">Rakin Ashab</a>.</span>
+              © ${year} Nirman Bangla Studio ·
+              <span class="en-text">Designed by <a href="https://www.rakin.online" target="_blank" rel="noopener noreferrer" class="footer-credit-link">Rakin Ashab</a></span>
             </p>
           </div>
         </div>
