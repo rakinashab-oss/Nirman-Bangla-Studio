@@ -287,9 +287,7 @@ function renderFooter() {
                 <li><a href="services.html#quality-inspection-supervision">Quality Inspection &amp; Site Supervision</a></li>
                 <li><a href="services.html#project-management">Project Management</a></li>
                 <li><a href="services.html#water-treatment-filtering">Water Treatment &amp; Filtering</a></li>
-                <li><a href="terms.html">${lang === 'en' ? 'Terms & Conditions' : 'শর্তাবলী'}</a></li>
                 <li><a href="refund.html">${lang === 'en' ? 'Refund & Cancellation Policy' : 'রিফান্ড নীতি'}</a></li>
-                <li><a href="privacy.html">${lang === 'en' ? 'Privacy Policy' : 'গোপনীয়তা নীতি'}</a></li>
               </ul>
             </div>
 
