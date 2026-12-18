@@ -198,31 +198,61 @@ function renderFooter() {
   const year = new Date().getFullYear();
 
   const desc = lang === 'en'
-    ? 'An architecture and engineering studio based in Jashore, Bangladesh, committed to creating aesthetic, structurally sound, and sustainable spaces.'
-    : 'আধুনিক স্থাপত্য নকশা, স্ট্রাকচারাল ইঞ্জিনিয়ারিং এবং সুপরিকল্পিত নির্মাণের সমন্বয়ে যশোর ও সারা বাংলাদেশে নান্দনিক ও টেকসই স্থান নির্মাণে প্রতিশ্রুতিবদ্ধ একটি স্থাপত্য ও প্রকৌশল স্টুডিও।';
+    ? 'An architecture & engineering studio in Jashore crafting aesthetic, structurally sound, and sustainable spaces.'
+    : 'যশোর ও বাংলাদেশে নান্দনিক, নিরাপদ ও টেকসই স্থাপত্য ও প্রকৌশল নকশায় প্রতিশ্রুতিবদ্ধ একটি স্টুডিও।';
 
   footerMount.innerHTML = `
-    <footer class="site-footer">
+    <footer class="site-footer" id="site-footer">
       <div class="container">
         <div class="footer-top-grid">
           <div class="footer-brand-col">
             <a href="index.html" class="footer-brand-badge" aria-label="Nirman Bangla Studio">
-              <img src="assets/images/logo.png" alt="Nirman Bangla Studio Logo" class="footer-logo-img" width="198" height="66">
+              <img src="assets/images/logo.png" alt="Nirman Bangla Studio Logo" class="footer-logo-img" width="150" height="50">
             </a>
             <p class="footer-tagline">LET'S CREATE SPACES THAT INSPIRE.</p>
             <p class="footer-desc">${desc}</p>
+            <div class="footer-social-links" aria-label="Social Media">
+              <a href="https://www.facebook.com/share/1Av9JSDris/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <span class="footer-dot" aria-hidden="true">·</span>
+              <a href="https://www.instagram.com/nirmanbanglastudio?hvrq=cnJoeXdtdGRsOXdy&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <span class="footer-dot" aria-hidden="true">·</span>
+              <a href="https://youtube.com/@nirmanbanglastudio?si=2wO5w1QlRgVd5qNz" target="_blank" rel="noopener noreferrer">YouTube</a>
+            </div>
+          </div>
+
+          <div class="footer-nav-col">
+            <h3 class="footer-col-title">${lang === 'en' ? 'Navigation' : 'নেভিগেশন'}</h3>
+            <ul class="footer-nav-list">
+              <li><a href="index.html">${lang === 'en' ? 'Home' : 'হোম'}</a></li>
+              <li><a href="projects.html">${lang === 'en' ? 'Projects' : 'প্রকল্পসমূহ'}</a></li>
+              <li><a href="services.html">${lang === 'en' ? 'Services' : 'সেবাসমূহ'}</a></li>
+              <li><a href="about.html">${lang === 'en' ? 'About' : 'আমাদের সম্পর্কে'}</a></li>
+              <li><a href="contact.html">${lang === 'en' ? 'Contact' : 'যোগাযোগ'}</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-offices-col">
+            <h3 class="footer-col-title">${lang === 'en' ? 'Offices' : 'অফিসসমূহ'}</h3>
+            <div class="footer-office-list">
+              <div class="footer-office-item">
+                <strong>Jashore Office</strong>
+                <span>690, Balia Vakutia, Jashore-7400.</span>
+              </div>
+              <div class="footer-office-item">
+                <strong>Dhaka Office</strong>
+                <span>Ground Floor, House: 48, Road: 1, Block: D, Aftabnagar, Rampura, Dhaka.</span>
+              </div>
+            </div>
           </div>
 
           <div class="footer-contact-col">
-            <h3 class="footer-col-title">Studio &amp; Contact</h3>
+            <div class="footer-contact-head">
+              <h3 class="footer-col-title">${lang === 'en' ? 'Contact' : 'যোগাযোগ'}</h3>
+              <button type="button" class="footer-top-btn" id="footer-top-btn" aria-label="Back to top">
+                Back to Top ↑
+              </button>
+            </div>
             <div class="footer-contact-list">
-              <div class="footer-contact-item">
-                <strong>Office Locations</strong>
-                <span style="display:grid;gap:0.3rem;">
-                  <span><b style="color:var(--text-inverse);font-weight:600;">Jashore Office:</b> 690, Balia Vakutia, Jashore-7400.</span>
-                  <span><b style="color:var(--text-inverse);font-weight:600;">Dhaka Office:</b> Ground Floor, House: 48, Road: 1, Block: D, Aftabnagar, Rampura, Dhaka.</span>
-                </span>
-              </div>
               <div class="footer-contact-item">
                 <strong>Phone &amp; WhatsApp</strong>
                 <span>
@@ -234,36 +264,21 @@ function renderFooter() {
                 <strong>Email</strong>
                 <a href="mailto:contact@nirmanbanglastudio.com">contact@nirmanbanglastudio.com</a>
               </div>
-              <div class="footer-contact-item">
-                <strong>Social</strong>
-                <span>
-                  <a href="https://www.facebook.com/share/1Av9JSDris/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a> ·
-                  <a href="https://www.instagram.com/nirmanbanglastudio?hvrq=cnJoeXdtdGRsOXdy&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a> ·
-                  <a href="https://youtube.com/@nirmanbanglastudio?si=2wO5w1QlRgVd5qNz" target="_blank" rel="noopener noreferrer">YouTube</a>
-                </span>
-              </div>
             </div>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <div>
-            <p>© ${year} Nirman Bangla Studio. All rights reserved. | Jashore, Bangladesh</p>
-            <p class="en-text" style="margin-top:0.25rem;font-size:0.78rem;letter-spacing:0.06em;">
-              Designed by <a href="https://www.rakin.online" target="_blank" rel="noopener noreferrer" style="color:var(--brand-yellow);font-weight:600;text-decoration:underline;text-underline-offset:3px;">Rakin Ashab</a>.
-            </p>
-          </div>
-          <div class="footer-bottom-right">
-            <div class="footer-legal-links">
-              <a href="privacy.html">${lang === 'en' ? 'Privacy Policy' : 'গোপনীয়তা নীতি'}</a>
-              <a href="terms.html">${lang === 'en' ? 'Terms' : 'শর্তাবলী'}</a>
-              <a href="refund.html">${lang === 'en' ? 'Refund Policy' : 'রিফান্ড নীতি'}</a>
-              <a href="disclaimer.html">${lang === 'en' ? 'Disclaimer' : 'দায়মুক্তি'}</a>
-              <a href="cookies.html">${lang === 'en' ? 'Cookies' : 'কুকি নীতি'}</a>
-            </div>
-            <button type="button" class="footer-top-btn" id="footer-top-btn" aria-label="Back to top">
-              Back to Top ↑
-            </button>
+          <p class="footer-copyright">
+            © ${year} Nirman Bangla Studio. All rights reserved. | Jashore, Bangladesh ·
+            <span class="en-text">Designed by <a href="https://www.rakin.online" target="_blank" rel="noopener noreferrer" class="footer-credit-link">Rakin Ashab</a>.</span>
+          </p>
+          <div class="footer-legal-links">
+            <a href="privacy.html">${lang === 'en' ? 'Privacy Policy' : 'গোপনীয়তা নীতি'}</a>
+            <a href="terms.html">${lang === 'en' ? 'Terms' : 'শর্তাবলী'}</a>
+            <a href="refund.html">${lang === 'en' ? 'Refund Policy' : 'রিফান্ড নীতি'}</a>
+            <a href="disclaimer.html">${lang === 'en' ? 'Disclaimer' : 'দায়মুক্তি'}</a>
+            <a href="cookies.html">${lang === 'en' ? 'Cookies' : 'কুকি নীতি'}</a>
           </div>
         </div>
       </div>
@@ -283,8 +298,18 @@ function initBackToTop() {
   btn.innerHTML = '↑';
   document.body.appendChild(btn);
 
+  let footerVisible = false;
+  const footerEl = document.getElementById('site-footer');
+  if (footerEl && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      footerVisible = entries.some(e => e.isIntersecting);
+      toggleVisibility();
+    }, { threshold: 0.05 });
+    observer.observe(footerEl);
+  }
+
   const toggleVisibility = () => {
-    if (window.scrollY > 450) {
+    if (window.scrollY > 450 && !footerVisible) {
       btn.classList.add('is-visible');
     } else {
       btn.classList.remove('is-visible');
