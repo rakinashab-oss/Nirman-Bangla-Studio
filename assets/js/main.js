@@ -122,10 +122,14 @@ async function initHomePage() {
   if (!cachedServices) cachedServices = await getPublicServices();
   if (!cachedBlogs) cachedBlogs = await getPublicBlogs();
 
+  const isInteriorProject = project =>
+    String(project?.category || '').trim().toLowerCase().includes('interior');
+
   const featuredProjectsGrid = document.getElementById('home-featured-projects');
   if (featuredProjectsGrid) {
-    const featured = cachedProjects.filter(p => p.featured).slice(0, 6);
-    const list = featured.length ? featured : cachedProjects.slice(0, 6);
+    const archProjects = cachedProjects.filter(p => !isInteriorProject(p));
+    const featured = archProjects.filter(p => p.featured).slice(0, 6);
+    const list = featured.length ? featured : archProjects.slice(0, 6);
     featuredProjectsGrid.innerHTML = list.map((project, idx) =>
       renderProjectCard(project, false, lang, idx)
     ).join('');
@@ -135,8 +139,14 @@ async function initHomePage() {
   const interiorProjectsGrid = document.getElementById('home-interior-projects');
   if (interiorProjectsGrid) {
     if (!cachedInteriorProjects) cachedInteriorProjects = await getPublicInteriorProjects();
-    const featuredInt = cachedInteriorProjects.filter(p => p.featured).slice(0, 6);
-    const intList = featuredInt.length ? featuredInt : cachedInteriorProjects.slice(0, 6);
+    const fromMain = cachedProjects.filter(isInteriorProject);
+    const mergedMap = new Map();
+    [...cachedInteriorProjects, ...fromMain].forEach(p => {
+      if (p && p.id && !mergedMap.has(p.id)) mergedMap.set(p.id, p);
+    });
+    const allInterior = Array.from(mergedMap.values());
+    const featuredInt = allInterior.filter(p => p.featured).slice(0, 6);
+    const intList = featuredInt.length ? featuredInt : allInterior.slice(0, 6);
     if (intList.length) {
       interiorProjectsGrid.innerHTML = intList.map((project, idx) =>
         renderProjectCard(project, false, lang, idx)
@@ -185,9 +195,24 @@ async function initProjectsPage() {
   if (!filterBar || !grid) return;
 
   if (!cachedProjects) cachedProjects = await getPublicProjects();
+  if (!cachedInteriorProjects) cachedInteriorProjects = await getPublicInteriorProjects();
 
-  const uniqueCats = ['All', ...new Set(cachedProjects.map(p => p.category).filter(Boolean))];
+  const mergedMap = new Map();
+  [...cachedProjects, ...cachedInteriorProjects].forEach(p => {
+    if (p && p.id && !mergedMap.has(p.id)) mergedMap.set(p.id, p);
+  });
+  const allProjects = Array.from(mergedMap.values());
+
+  const uniqueCats = ['All', ...new Set(allProjects.map(p => String(p.category || '').trim()).filter(Boolean))];
+  const urlCat = String(new URLSearchParams(window.location.search).get('category') || '').trim().toLowerCase();
   let activeCategory = 'All';
+  if (urlCat) {
+    const matched = uniqueCats.find(c => {
+      const lc = c.toLowerCase();
+      return lc === urlCat || (urlCat.includes('interior') && lc.includes('interior'));
+    });
+    if (matched) activeCategory = matched;
+  }
 
   const renderFilters = () => {
     filterBar.innerHTML = uniqueCats.map(cat => `
@@ -212,8 +237,8 @@ async function initProjectsPage() {
   const renderGrid = () => {
     const lang = getLanguage();
     const filtered = activeCategory === 'All'
-      ? cachedProjects
-      : cachedProjects.filter(p => p.category === activeCategory);
+      ? allProjects
+      : allProjects.filter(p => String(p.category || '').trim().toLowerCase() === activeCategory.toLowerCase());
 
     if (!filtered.length) {
       grid.innerHTML = `<p class="body-text">${lang === 'en' ? 'No projects found in this category.' : 'এই বিভাগে কোনো প্রকল্প পাওয়া যায়নি।'}</p>`;
@@ -221,7 +246,7 @@ async function initProjectsPage() {
     }
 
     grid.innerHTML = filtered.map((project, idx) =>
-      renderProjectCard(project, activeCategory === 'All' && idx === 0, lang, idx)
+      renderProjectCard(project, false, lang, idx)
     ).join('');
     bindProjectDetailToggles(grid, lang);
     initScrollReveal();
