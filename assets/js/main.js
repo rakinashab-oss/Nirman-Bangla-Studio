@@ -178,9 +178,6 @@ async function initHomePage() {
           <button type="button" class="service-row-more-btn" data-service-more="${s.id}">
             ${lang === 'en' ? 'See More →' : 'বিস্তারিত →'}
           </button>
-          <a href="consultation.html?service=${encodeURIComponent(s.enTitle)}" class="editorial-link">
-            ${lang === 'en' ? 'Consult Now →' : 'পরামর্শ নিন →'}
-          </a>
         </div>
       </div>
     `).join('');
@@ -755,9 +752,6 @@ async function initServicesPage() {
                           <path d="M4 6l4 4 4-4"/>
                         </svg>
                       </button>
-                      <a href="consultation.html?service=${encodeURIComponent(s.enTitle)}" class="service-item-cta">
-                        ${lang === 'en' ? 'Consult Now' : 'পরামর্শ নিন'} →
-                      </a>
                     </div>
                   </div>
 
@@ -774,8 +768,8 @@ async function initServicesPage() {
                       ` : ''}
                       <div class="service-panel-footer">
                         <span class="service-panel-note">${lang === 'en' ? 'Final deliverables are tailored to project scope & site requirements.' : 'চূড়ান্ত ড্রয়িং ও ডেলিভারেবলস প্রকল্পের ধরন ও প্রয়োজন অনুযায়ী নির্ধারিত হয়।'}</span>
-                        <a href="consultation.html?service=${encodeURIComponent(s.enTitle)}" class="service-panel-link">
-                          ${lang === 'en' ? 'Consult on this service' : 'এই সেবা সম্পর্কে পরামর্শ নিন'} →
+                        <a href="consultation.html?service=${encodeURIComponent(s.enTitle)}" class="btn btn--brand-yellow btn--sm">
+                          ${lang === 'en' ? 'Consult Now' : 'পরামর্শ নিন'} →
                         </a>
                       </div>
                     </div>
