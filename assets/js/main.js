@@ -668,6 +668,9 @@ function getServiceLineIcon(iconKey = '') {
     case 'water':
       // Water droplet with filtration layers icon
       return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s5.5 6.2 5.5 10.2a5.5 5.5 0 1 1-11 0C6.5 9.2 12 3 12 3z"/><path d="M7.5 14.5h9M8.8 17.2h6.4"/></svg>';
+    case 'solar':
+      // Sun + solar panel grid icon
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M12 2v1M12 11v1M7 7H6M18 7h-1M8.5 3.5l.7.7M15.5 3.5l-.7.7"/><path d="M5 14h14l2 7H3l2-7z"/><path d="M9.5 14l-1 7M14.5 14l1 7M4.2 17.5h15.6"/></svg>';
     default:
       return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M9 21V9"/></svg>';
   }

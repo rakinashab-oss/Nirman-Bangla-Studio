@@ -24,7 +24,7 @@
           </div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
             <a href="/services.html" target="_blank" rel="noopener noreferrer" class="btn btn--outline">View Services Page ↗</a>
-            <button type="button" id="seed-services-btn" class="btn btn--outline">Seed 8 Default Services</button>
+            <button type="button" id="seed-services-btn" class="btn btn--outline">Seed 9 Default Services</button>
             <button type="button" id="new-service-btn" class="btn btn--primary">+ Add Service</button>
           </div>
         </div>
@@ -82,6 +82,7 @@
             <option value="inspection">Quality Inspection / Check</option>
             <option value="management">Project Management / Plan</option>
             <option value="water">Water Treatment / Droplet</option>
+            <option value="solar">Solar / Renewable Electrical</option>
           </select>
         </div>
 
@@ -383,8 +384,8 @@
 
     document.getElementById('seed-services-btn').addEventListener('click', async () => {
       const ok = await confirmDialog({
-        title: 'Seed 8 Default Services',
-        message: 'Import or update the 8 default services in Firestore?'
+        title: 'Seed 9 Default Services',
+        message: 'Import or update the 9 default services in Firestore?'
       });
       if (!ok) return;
       try {

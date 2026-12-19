@@ -243,5 +243,32 @@ export const SERVICES = [
       'Plumbing and overhead/underground tank integration layout',
       'Routine maintenance and filter media upkeep guidelines'
     ]
+  },
+  {
+    id: 'solar-electrical-installation-maintenance',
+    index: '09',
+    category: 'Other Services',
+    categoryBn: 'অন্যান্য সেবা',
+    enTitle: 'Solar Electrical System Installation and Maintenance',
+    bnTitle: 'সোলার ইলেকট্রিক্যাল সিস্টেম ইনস্টলেশন ও রক্ষণাবেক্ষণ',
+    icon: 'solar',
+    shortDesc: 'আবাসিক ও বাণিজ্যিক ভবনের জন্য নির্ভরযোগ্য সোলার পাওয়ার সিস্টেম স্থাপন ও রক্ষণাবেক্ষণ।',
+    shortDescEn: 'Reliable solar PV electrical system installation and ongoing maintenance for buildings.',
+    fullDesc: 'আবাসিক ও বাণিজ্যিক ভবনের জন্য নির্ভরযোগ্য সোলার পাওয়ার সিস্টেম স্থাপন ও রক্ষণাবেক্ষণ।',
+    fullDescEn: 'Reliable solar PV electrical system installation and ongoing maintenance for buildings.',
+    overview: 'ভবনের বিদ্যুতের চাহিদা, ছাদের জায়গা এবং সূর্যালোক বিশ্লেষণ করে অন-গ্রিড, অফ-গ্রিড বা হাইব্রিড সোলার ইলেকট্রিক্যাল সিস্টেম ডিজাইন, ইনস্টলেশন ও নিয়মিত রক্ষণাবেক্ষণ।',
+    overviewEn: 'End-to-end solar electrical system sizing, roof-mounted PV installation, inverter/battery integration, and scheduled preventive maintenance.',
+    steps: [
+      'লোড অ্যানালাইসিস ও ছাদের সোলার ফিজিবিলিটি পরিদর্শন',
+      'অন-গ্রিড / হাইব্রিড / অফ-গ্রিড সিস্টেম ডিজাইন ও ক্যাপাসিটি নির্ধারণ',
+      'সোলার প্যানেল মাউন্টিং, ইনভার্টার, সুরক্ষা ও তার সংযোগ স্থাপন',
+      'টেস্টিং, কমিশনিং ও নিয়মিত পারফরম্যান্স রক্ষণাবেক্ষণ'
+    ],
+    stepsEn: [
+      'Electrical load assessment and rooftop solar feasibility survey',
+      'On-grid, hybrid, or off-grid system sizing and layout design',
+      'PV panel mounting, inverter, earthing, and protection installation',
+      'System testing, commissioning, and scheduled maintenance support'
+    ]
   }
 ];
