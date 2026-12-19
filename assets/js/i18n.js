@@ -134,7 +134,7 @@ export const EN_TRANSLATIONS = {
   'about.why.p3': 'Modern and realistic design approach',
   'about.why.p4': 'Client-focused communication',
   'about.why.p5': 'Commitment to quality and innovation',
-  'about.closing.quote': '“At Nirman Bangla Studio, we don’t just design buildings — we help build dreams with planning, creativity, and trust.”',
+  'about.closing.quote': 'At Nirman Bangla Studio, we don’t just design buildings — we help build dreams with planning, creativity, and trust.',
   'about.vision.title': 'Our Vision',
   'about.vision.desc': 'To cultivate a contemporary architectural culture suited to Bangladesh’s climate, heritage, and lifestyle—sustainable, timeless, and economically practical.',
   'about.mission.title': 'Our Mission',

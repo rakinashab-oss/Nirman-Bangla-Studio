@@ -17,19 +17,24 @@
   <div id="site-header-mount"></div>
 
   <main id="main-content" class="main-content">
-    <section class="page-hero">
+    <!-- 1. ABOUT HERO (Drafting Grid + 12-Col Split) -->
+    <section class="about-arch-hero">
       <div class="container">
         <div class="breadcrumb">
           <a href="index.html">Home</a>
           <span>/</span>
           <span>About</span>
         </div>
-        <div class="page-hero-grid">
-          <div>
-            <h1 class="heading-xl" data-i18n="about.hero.title">About Nirman Bangla Studio</h1>
+        <div class="about-hero-12col">
+          <div class="about-hero-left reveal">
+            <div class="about-eyebrow">
+              <span class="about-eyebrow-line" aria-hidden="true"></span>
+              <span>ARCHITECTURE &amp; ENGINEERING STUDIO</span>
+            </div>
+            <h1 class="heading-xl about-hero-title" data-i18n="about.hero.title">About Nirman Bangla Studio</h1>
           </div>
-          <div>
-            <p class="body-lead" data-i18n="about.hero.desc">
+          <div class="about-hero-right reveal">
+            <p class="about-hero-welcome" data-i18n="about.hero.desc">
               নির্মাণ বাংলা স্টুডিওতে আপনাকে স্বাগতম — যেখানে সৃজনশীলতা এবং প্রকৌশলগত উৎকর্ষ একসাথে মিলিত হয়। আমরা একটি আধুনিক স্থাপত্য ও সিভিল ইঞ্জিনিয়ারিং ডিজাইন স্টুডিও, যারা আপনার ভাবনাকে কার্যকরী, নান্দনিক এবং টেকসই স্থানে রূপান্তরিত করতে প্রতিশ্রুতিবদ্ধ।
             </p>
           </div>
@@ -37,49 +42,105 @@
       </div>
     </section>
 
-    <section class="section section--surface">
+    <!-- 2. WHO WE ARE (Asymmetric Split + Workflow Mini-Timeline) -->
+    <section class="about-who-section">
       <div class="container">
-        <div class="about-who-block reveal">
-          <h2 class="heading-lg about-section-heading" data-i18n="about.who.title">Who We Are</h2>
-          <p class="body-lead about-who-text" data-i18n="about.who.p1">
-            নির্মাণ বাংলা স্টুডিও সারা বাংলাদেশে আবাসিক, বাণিজ্যিক এবং রেনোভেশন প্রকল্পের জন্য স্মার্ট পরিকল্পনা, উদ্ভাবনী ডিজাইন সমাধান এবং পেশাদার সহায়তা প্রদানে কাজ করে। জমি নির্বাচন থেকে শুরু করে নির্মাণ সমাপ্তি পর্যন্ত প্রতিটি ধাপে আমরা বিভিন্ন সমন্বিত সেবার মাধ্যমে আপনার পাশে থাকি।
-          </p>
+        <div class="about-who-12col">
+          <div class="about-who-left reveal">
+            <div class="about-who-watermark" aria-hidden="true">CRAFT</div>
+            <h2 class="heading-xl about-who-heading" data-i18n="about.who.title">Who We Are</h2>
+            <div class="about-who-lineart" aria-hidden="true">
+              <svg viewBox="0 0 280 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="0" y1="84" x2="280" y2="84" stroke="rgba(28,28,27,0.22)" stroke-width="1"/>
+                <rect x="24" y="34" width="92" height="50" stroke="rgba(28,28,27,0.32)" stroke-width="1.2"/>
+                <rect x="116" y="18" width="118" height="66" stroke="rgba(28,28,27,0.32)" stroke-width="1.2"/>
+                <line x1="116" y1="48" x2="234" y2="48" stroke="#D49B38" stroke-width="1" stroke-dasharray="4 3"/>
+                <rect x="44" y="52" width="22" height="32" stroke="#D49B38" stroke-width="1.1"/>
+                <line x1="142" y1="30" x2="142" y2="84" stroke="rgba(28,28,27,0.18)" stroke-width="1"/>
+                <line x1="186" y1="30" x2="186" y2="84" stroke="rgba(28,28,27,0.18)" stroke-width="1"/>
+                <circle cx="24" cy="34" r="2.2" fill="#D49B38"/>
+                <circle cx="234" cy="18" r="2.2" fill="#D49B38"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="about-who-right reveal">
+            <p class="about-who-lead" data-i18n="about.who.p1">
+              নির্মাণ বাংলা স্টুডিও সারা বাংলাদেশে আবাসিক, বাণিজ্যিক এবং রেনোভেশন প্রকল্পের জন্য স্মার্ট পরিকল্পনা, উদ্ভাবনী ডিজাইন সমাধান এবং পেশাদার সহায়তা প্রদানে কাজ করে। জমি নির্বাচন থেকে শুরু করে নির্মাণ সমাপ্তি পর্যন্ত প্রতিটি ধাপে আমরা বিভিন্ন সমন্বিত সেবার মাধ্যমে আপনার পাশে থাকি।
+            </p>
+
+            <div class="about-mini-timeline" aria-label="Workflow steps">
+              <div class="about-timeline-track" aria-hidden="true"></div>
+              <div class="about-timeline-step">
+                <span class="about-timeline-dot" aria-hidden="true"></span>
+                <span class="about-timeline-num">01.</span>
+                <span class="about-timeline-label">Land &amp; Survey</span>
+              </div>
+              <div class="about-timeline-step">
+                <span class="about-timeline-dot" aria-hidden="true"></span>
+                <span class="about-timeline-num">02.</span>
+                <span class="about-timeline-label">Smart Design</span>
+              </div>
+              <div class="about-timeline-step">
+                <span class="about-timeline-dot" aria-hidden="true"></span>
+                <span class="about-timeline-num">03.</span>
+                <span class="about-timeline-label">Complete Execution</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <!-- 3. WHY CHOOSE US (Balanced 6-Column Bento Grid) -->
+    <section class="about-why-section">
       <div class="container">
-        <div class="about-why-header reveal">
-          <h2 class="heading-lg about-section-heading" data-i18n="about.why.title">Why Choose Us</h2>
-        </div>
-        <div class="why-choose-grid">
-          <div class="why-choose-card reveal">
-            <span class="why-choose-icon" aria-hidden="true">01</span>
-            <p class="why-choose-text" data-i18n="about.why.p1">পেশাদার সিভিল ইঞ্জিনিয়ারিং ব্যাকগ্রাউন্ড ও কারিগরি দক্ষতা</p>
+        <div class="about-why-head reveal">
+          <div class="about-eyebrow">
+            <span class="about-eyebrow-line" aria-hidden="true"></span>
+            <span>OUR ADVANTAGE</span>
           </div>
-          <div class="why-choose-card reveal">
-            <span class="why-choose-icon" aria-hidden="true">02</span>
-            <p class="why-choose-text" data-i18n="about.why.p2">বাস্তবসম্মত ও বাজেট-বান্ধব সমাধান</p>
-          </div>
-          <div class="why-choose-card reveal">
-            <span class="why-choose-icon" aria-hidden="true">03</span>
-            <p class="why-choose-text" data-i18n="about.why.p3">আধুনিক এবং বাস্তবায়নযোগ্য ডিজাইন দৃষ্টিভঙ্গি</p>
-          </div>
-          <div class="why-choose-card reveal">
-            <span class="why-choose-icon" aria-hidden="true">04</span>
-            <p class="why-choose-text" data-i18n="about.why.p4">ক্লায়েন্ট-কেন্দ্রিক ও স্বচ্ছ যোগাযোগ</p>
-          </div>
-          <div class="why-choose-card reveal">
-            <span class="why-choose-icon" aria-hidden="true">05</span>
-            <p class="why-choose-text" data-i18n="about.why.p5">মান এবং উদ্ভাবনের প্রতি অটুট প্রতিশ্রুতি</p>
-          </div>
+          <h2 class="heading-xl" data-i18n="about.why.title">Why Choose Us</h2>
         </div>
 
-        <div class="about-closing-callout reveal">
-          <p class="about-closing-quote" data-i18n="about.closing.quote">
-            “নির্মাণ বাংলা স্টুডিওতে আমরা শুধু ভবন ডিজাইন করি না — আমরা পরিকল্পনা, সৃজনশীলতা এবং বিশ্বাসের মাধ্যমে স্বপ্ন গড়তে সাহায্য করি।”
-          </p>
+        <div class="why-bento-grid">
+          <article class="why-bento-card why-bento-card--span2 reveal">
+            <span class="why-bento-num" aria-hidden="true">01</span>
+            <p class="why-bento-text" data-i18n="about.why.p1">পেশাদার সিভিল ইঞ্জিনিয়ারিং ব্যাকগ্রাউন্ড ও কারিগরি দক্ষতা</p>
+          </article>
+          <article class="why-bento-card why-bento-card--span2 reveal">
+            <span class="why-bento-num" aria-hidden="true">02</span>
+            <p class="why-bento-text" data-i18n="about.why.p2">বাস্তবসম্মত ও বাজেট-বান্ধব সমাধান</p>
+          </article>
+          <article class="why-bento-card why-bento-card--span2 reveal">
+            <span class="why-bento-num" aria-hidden="true">03</span>
+            <p class="why-bento-text" data-i18n="about.why.p3">আধুনিক এবং বাস্তবায়নযোগ্য ডিজাইন দৃষ্টিভঙ্গি</p>
+          </article>
+          <article class="why-bento-card why-bento-card--span3 reveal">
+            <span class="why-bento-num" aria-hidden="true">04</span>
+            <p class="why-bento-text" data-i18n="about.why.p4">ক্লায়েন্ট-কেন্দ্রিক ও স্বচ্ছ যোগাযোগ</p>
+          </article>
+          <article class="why-bento-card why-bento-card--span3 reveal">
+            <span class="why-bento-num" aria-hidden="true">05</span>
+            <p class="why-bento-text" data-i18n="about.why.p5">মান এবং উদ্ভাবনের প্রতি অটুট প্রতিশ্রুতি</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CLOSING STATEMENT (Dark Charcoal Manifesto Banner) -->
+    <section class="about-manifesto-section">
+      <div class="container">
+        <div class="about-manifesto-inner reveal">
+          <div class="about-manifesto-mark" aria-hidden="true">“</div>
+          <blockquote class="about-manifesto-quote" data-i18n="about.closing.quote">
+            At Nirman Bangla Studio, we don’t just design buildings — we help build dreams with planning, creativity, and trust.
+          </blockquote>
+          <div class="about-manifesto-cta">
+            <a href="consultation.html" class="about-manifesto-btn">
+              Book Consultation <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
