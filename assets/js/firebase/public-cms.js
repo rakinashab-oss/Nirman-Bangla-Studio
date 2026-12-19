@@ -76,25 +76,53 @@ function mapFirestoreBlog(doc) {
   };
 }
 
+const CATEGORY_BN_MAP = {
+  'Pre-Design': 'প্রি-ডিজাইন',
+  'Design': 'ডিজাইন',
+  'Execution': 'বাস্তবায়ন',
+  'Other Services': 'অন্যান্য সেবা'
+};
+
+function parseDeliverablesList(val) {
+  if (Array.isArray(val)) return val.map(x => String(x || '').trim()).filter(Boolean);
+  if (typeof val === 'string' && val.trim()) {
+    return val
+      .split(/\r?\n|,/)
+      .map(x => x.trim())
+      .filter(Boolean);
+  }
+  return [];
+}
+
 function mapFirestoreService(doc, idx) {
   const fallback = FALLBACK_SERVICES.find(s => s.id === doc.id) || {};
+  const category = doc.category || fallback.category || 'Design';
+  const orderNum = Number(doc.order);
+  const indexStr = Number.isFinite(orderNum) && orderNum > 0
+    ? String(orderNum).padStart(2, '0')
+    : (doc.index || fallback.index || String(idx + 1).padStart(2, '0'));
+
+  const docStepsBn = parseDeliverablesList(doc.stepsBn || doc.steps || doc.featuresBn || doc.features);
+  const docStepsEn = parseDeliverablesList(doc.stepsEn || doc.features || doc.steps);
+
   return {
     id: doc.id,
-    index: doc.index || fallback.index || String(idx + 1).padStart(2, '0'),
-    category: doc.category || fallback.category || 'Design',
-    categoryBn: doc.categoryBn || fallback.categoryBn || '',
+    order: Number.isFinite(orderNum) && orderNum > 0 ? orderNum : (idx + 1),
+    index: indexStr,
+    category,
+    categoryBn: doc.categoryBn || CATEGORY_BN_MAP[category] || fallback.categoryBn || '',
     icon: doc.icon || fallback.icon || 'building',
     enTitle: doc.titleEn || doc.enTitle || doc.titleBn || fallback.enTitle || '',
     bnTitle: doc.titleBn || doc.bnTitle || doc.titleEn || fallback.bnTitle || '',
-    image: doc.image || 'assets/images/hero-architecture.jpg',
+    image: doc.image && !String(doc.image).includes('undefined') ? doc.image : (fallback.image || ''),
     shortDesc: doc.shortDescBn || doc.shortDesc || doc.shortDescEn || fallback.shortDesc || '',
     shortDescEn: doc.shortDescEn || doc.shortDescBn || doc.shortDesc || fallback.shortDescEn || '',
-    fullDesc: doc.fullDescBn || doc.fullDesc || doc.shortDescBn || fallback.fullDesc || '',
-    fullDescEn: doc.fullDescEn || doc.fullDesc || doc.shortDescEn || fallback.fullDescEn || '',
-    overview: doc.overview || fallback.overview || '',
-    overviewEn: doc.overviewEn || fallback.overviewEn || '',
-    steps: Array.isArray(doc.steps) && doc.steps.length ? doc.steps : (fallback.steps || []),
-    stepsEn: Array.isArray(doc.stepsEn) && doc.stepsEn.length ? doc.stepsEn : (fallback.stepsEn || [])
+    fullDesc: doc.fullDescBn || doc.fullDesc || doc.overview || doc.shortDescBn || fallback.fullDesc || '',
+    fullDescEn: doc.fullDescEn || doc.fullDesc || doc.overviewEn || doc.shortDescEn || fallback.fullDescEn || '',
+    overview: doc.fullDescBn || doc.overview || fallback.overview || doc.shortDescBn || '',
+    overviewEn: doc.fullDescEn || doc.overviewEn || fallback.overviewEn || doc.shortDescEn || '',
+    steps: docStepsBn.length ? docStepsBn : (fallback.steps || []),
+    stepsEn: docStepsEn.length ? docStepsEn : (fallback.stepsEn || [])
   };
 }
 

@@ -174,11 +174,23 @@ async function initHomePage() {
           </div>
         </div>
         <p class="body-text">${lang === 'en' ? s.shortDescEn : s.shortDesc}</p>
-        <a href="consultation.html?service=${encodeURIComponent(s.enTitle)}" class="editorial-link">
-          ${lang === 'en' ? 'Consult Now →' : 'পরামর্শ নিন →'}
-        </a>
+        <div class="service-row-actions">
+          <button type="button" class="service-row-more-btn" data-service-more="${s.id}">
+            ${lang === 'en' ? 'See More →' : 'বিস্তারিত →'}
+          </button>
+          <a href="consultation.html?service=${encodeURIComponent(s.enTitle)}" class="editorial-link">
+            ${lang === 'en' ? 'Consult Now →' : 'পরামর্শ নিন →'}
+          </a>
+        </div>
       </div>
     `).join('');
+
+    servicesList.querySelectorAll('[data-service-more]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const srv = cachedServices.find(item => item.id === btn.dataset.serviceMore);
+        if (srv) openServiceDetailModal(srv, lang);
+      });
+    });
   }
 
   const journalGrid = document.getElementById('home-journal-grid');
@@ -557,7 +569,79 @@ function initLightbox(galleryItems, lang = getLanguage()) {
   });
 }
 
-/* ---------------- SERVICES PAGE ---------------- */
+/* ---------------- SERVICES PAGE & DETAIL MODAL ---------------- */
+function openServiceDetailModal(service, lang = getLanguage()) {
+  let modal = document.getElementById('service-detail-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'service-detail-modal';
+    modal.className = 'service-modal-backdrop';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.innerHTML = `
+      <div class="service-modal-card">
+        <button type="button" class="service-modal-close" aria-label="Close service details">×</button>
+        <div id="service-modal-body"></div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const close = () => {
+      modal.classList.remove('is-open');
+      document.body.style.overflow = '';
+    };
+    modal.querySelector('.service-modal-close').addEventListener('click', close);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) close();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) close();
+    });
+  }
+
+  const title = lang === 'en' ? service.enTitle : service.bnTitle;
+  const fullDesc = lang === 'en'
+    ? (service.fullDescEn || service.overviewEn || service.shortDescEn)
+    : (service.fullDesc || service.overview || service.shortDesc);
+  const steps = lang === 'en'
+    ? (Array.isArray(service.stepsEn) && service.stepsEn.length ? service.stepsEn : service.steps || [])
+    : (Array.isArray(service.steps) && service.steps.length ? service.steps : service.stepsEn || []);
+  const catTag = `${service.category ? `${service.category} · ` : ''}${service.enTitle}`;
+
+  const body = modal.querySelector('#service-modal-body');
+  body.innerHTML = `
+    <div class="service-modal-head">
+      <span class="service-index">${service.index || '01'}</span>
+      <span class="service-row-icon" aria-hidden="true">${getServiceLineIcon(service.icon)}</span>
+      <div>
+        <span class="service-en-title">${catTag}</span>
+        <h3 class="heading-lg" style="margin-top:0.2rem;">${title}</h3>
+      </div>
+    </div>
+    ${service.image ? `<div class="service-modal-media"><img src="${service.image}" alt="${title}"></div>` : ''}
+    ${fullDesc ? `<p class="body-text service-modal-desc">${fullDesc}</p>` : ''}
+    ${steps.length ? `
+      <div class="service-modal-steps-box">
+        <h4 class="service-panel-label">${lang === 'en' ? "Key Deliverables & What's Included" : 'কাজের ধাপ ও অন্তর্ভুক্ত বিষয়সমূহ'}</h4>
+        <ol class="service-panel-steps">
+          ${steps.map(item => `<li>${item}</li>`).join('')}
+        </ol>
+      </div>
+    ` : ''}
+    <div class="service-modal-footer">
+      <a href="consultation.html?service=${encodeURIComponent(service.enTitle)}" class="btn btn--brand-yellow">
+        ${lang === 'en' ? 'Consult Now' : 'পরামর্শ নিন'} <span class="btn-arrow">→</span>
+      </a>
+      <a href="services.html#${service.id}" class="editorial-link">
+        ${lang === 'en' ? 'View on Services Page →' : 'সব সেবা দেখুন →'}
+      </a>
+    </div>
+  `;
+
+  modal.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+}
+
 function getServiceLineIcon(iconKey = '') {
   switch (iconKey) {
     case 'survey':

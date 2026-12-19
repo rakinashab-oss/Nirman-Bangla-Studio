@@ -649,6 +649,136 @@
   color: var(--text-muted);
 }
 
+.service-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.15rem;
+  justify-content: flex-start;
+}
+
+@media (min-width: 820px) {
+  .service-row-actions {
+    justify-content: flex-end;
+    white-space: nowrap;
+  }
+}
+
+.service-row-more-btn {
+  padding: 0.36rem 0.75rem;
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  font-family: var(--font-en);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.service-row-more-btn:hover {
+  border-color: var(--brand-yellow);
+  background-color: var(--brand-yellow-soft);
+  color: var(--accent);
+}
+
+/* Service Details Modal */
+.service-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background-color: rgba(28, 26, 23, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.service-modal-backdrop.is-open {
+  display: flex;
+}
+
+.service-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-hairline);
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  color: var(--text-primary);
+}
+
+.service-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.service-modal-close:hover {
+  border-color: var(--brand-yellow);
+  background-color: var(--brand-yellow);
+}
+
+.service-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-right: 2.5rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.service-modal-media {
+  margin-bottom: 1rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-secondary);
+}
+
+.service-modal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-modal-desc {
+  margin-bottom: 1rem;
+  line-height: 1.65;
+}
+
+.service-modal-steps-box {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-hairline);
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.25rem;
+}
+
+.service-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
 /* Full Services Page Grid */
 .services-grid {
   display: grid;
