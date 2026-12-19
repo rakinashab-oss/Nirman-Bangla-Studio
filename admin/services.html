@@ -123,12 +123,6 @@
           <textarea id="srv-stepsBn" rows="4" class="form-textarea bn" placeholder="ফ্লোর প্ল্যান ও এলিভেশন&#10;৩ডি ভিজ্যুয়ালাইজেশন&#10;স্ট্রাকচারাল ড্রয়িং"></textarea>
         </div>
 
-        <div class="form-field form-field--full">
-          <label class="form-label" for="srv-file">Cover / Reference Image (Optional — Upload or Paste URL)</label>
-          <input type="file" id="srv-file" accept="image/jpeg,image/png,image/webp" class="form-input">
-          <input type="text" id="srv-image" class="form-input" placeholder="https://... or /assets/images/..." style="margin-top:0.4rem;">
-        </div>
-
         <div class="form-field form-field--full" style="display:flex;justify-content:flex-end;gap:0.5rem;">
           <button type="submit" id="srv-save-btn" class="btn btn--primary">Save Service</button>
         </div>
@@ -141,7 +135,6 @@
     import { getFirebaseServices } from '/assets/js/firebase/config.js';
     import { requireAdminAuth } from '/assets/js/firebase/auth-guard.js';
     import { fetchCollection, createRecord, updateRecord, deleteRecord } from '/assets/js/firebase/db.js';
-    import { compressImageToDataUrl } from '/assets/js/firebase/uploader.js';
     import { SERVICES as DEFAULT_SERVICES } from '/assets/js/data/services.js';
     import { initAdminShell, showToast, confirmDialog } from '/admin/assets/js/admin-shell.js';
 
@@ -278,9 +271,7 @@
           document.getElementById('srv-fullBn').value = s.fullDescBn || s.overview || '';
           document.getElementById('srv-stepsEn').value = parseList(s.stepsEn || s.features).join('\n');
           document.getElementById('srv-stepsBn').value = parseList(s.steps || s.stepsBn).join('\n');
-          document.getElementById('srv-image').value = (s.image && !String(s.image).includes('undefined')) ? s.image : '';
           document.getElementById('srv-enabled').checked = s.enabled !== false;
-          document.getElementById('srv-file').value = '';
           modal.classList.add('is-open');
         });
       });
@@ -313,18 +304,6 @@
     });
 
     document.getElementById('close-service-modal').addEventListener('click', () => modal.classList.remove('is-open'));
-
-    document.getElementById('srv-file').addEventListener('change', async e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const res = await compressImageToDataUrl(file);
-        document.getElementById('srv-image').value = res.url;
-        showToast('Service image compressed and ready.');
-      } catch (err) {
-        showToast(err.message, 'error');
-      }
-    });
 
     document.getElementById('service-form').addEventListener('submit', async e => {
       e.preventDefault();
@@ -360,7 +339,6 @@
         features: stepsEn,
         stepsEn,
         steps: stepsBn.length ? stepsBn : stepsEn,
-        image: document.getElementById('srv-image').value.trim(),
         enabled: document.getElementById('srv-enabled').checked
       };
 

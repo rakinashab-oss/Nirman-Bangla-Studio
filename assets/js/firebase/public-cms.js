@@ -114,7 +114,6 @@ function mapFirestoreService(doc, idx) {
     icon: doc.icon || fallback.icon || 'building',
     enTitle: doc.titleEn || doc.enTitle || doc.titleBn || fallback.enTitle || '',
     bnTitle: doc.titleBn || doc.bnTitle || doc.titleEn || fallback.bnTitle || '',
-    image: doc.image && !String(doc.image).includes('undefined') ? doc.image : (fallback.image || ''),
     shortDesc: doc.shortDescBn || doc.shortDesc || doc.shortDescEn || fallback.shortDesc || '',
     shortDescEn: doc.shortDescEn || doc.shortDescBn || doc.shortDesc || fallback.shortDescEn || '',
     fullDesc: doc.fullDescBn || doc.fullDesc || doc.overview || doc.shortDescBn || fallback.fullDesc || '',

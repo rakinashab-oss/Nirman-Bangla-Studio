@@ -615,7 +615,6 @@ function openServiceDetailModal(service, lang = getLanguage()) {
         <h3 class="heading-lg" style="margin-top:0.2rem;">${title}</h3>
       </div>
     </div>
-    ${service.image ? `<div class="service-modal-media"><img src="${service.image}" alt="${title}"></div>` : ''}
     ${fullDesc ? `<p class="body-text service-modal-desc">${fullDesc}</p>` : ''}
     ${steps.length ? `
       <div class="service-modal-steps-box">
