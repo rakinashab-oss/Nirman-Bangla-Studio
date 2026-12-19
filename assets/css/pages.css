@@ -1681,6 +1681,111 @@
   color: #1A1A1A;
 }
 
+/* ABOUT PAGE: WHO WE ARE, WHY CHOOSE US & CLOSING CALLOUT */
+.about-section-heading {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+
+.about-section-heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 48px;
+  height: 2px;
+  background-color: var(--brand-yellow);
+}
+
+.about-who-block {
+  max-width: 780px;
+}
+
+.about-who-text {
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+.about-why-header {
+  margin-bottom: 1.5rem;
+}
+
+.why-choose-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+@media (min-width: 640px) {
+  .why-choose-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .why-choose-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.why-choose-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.15rem 1.25rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-hairline);
+  transition: border-color 220ms ease, transform 220ms ease;
+}
+
+.why-choose-card:hover {
+  border-color: var(--brand-yellow);
+  transform: translateY(-2px);
+}
+
+.why-choose-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--brand-yellow);
+  background-color: var(--bg-primary);
+  color: var(--accent);
+  font-family: var(--font-en);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.why-choose-text {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.about-closing-callout {
+  padding: clamp(1.35rem, 2.8vw, 2rem) clamp(1.35rem, 3vw, 2.25rem);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--brand-yellow);
+}
+
+.about-closing-quote {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text-primary);
+  max-width: 72ch;
+}
+
 .service-item-icon {
   width: 36px;
   height: 36px;
