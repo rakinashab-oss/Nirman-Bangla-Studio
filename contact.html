@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,143 +7,426 @@
   <link rel="icon" type="image/png" href="/assets/images/logo.png">
   <link rel="shortcut icon" type="image/png" href="/assets/images/logo.png">
   <link rel="apple-touch-icon" href="/assets/images/logo.png">
-  <meta name="description" content="Nirman Bangla Studio যোগাযোগ — যশোর, খুলনা, বাংলাদেশ। ফোন ও WhatsApp: 01310512471">
+  <meta name="description" content="Contact Nirman Bangla Studio — Architecture &amp; Civil Engineering Studio in Jashore and Dhaka, Bangladesh.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/layout.css">
-  <link rel="stylesheet" href="assets/css/pages.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['Space Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
 </head>
-<body data-page="contact">
-  <div id="site-header-mount"></div>
+<body class="relative min-h-screen bg-[#F4EFE6] text-[#1E1E1C] font-sans antialiased selection:bg-[#F9F0D8] selection:text-[#1E1E1C]">
 
-  <main id="main-content" class="main-content">
-    <section class="page-hero">
-      <div class="container">
-        <div class="breadcrumb">
-          <a href="index.html">Home</a>
-          <span>/</span>
-          <span>Contact</span>
-        </div>
-        <div class="page-hero-grid">
-          <div>
-            <h1 class="heading-xl" data-i18n="contact.hero.title">যোগাযোগ ও স্টুডিও ঠিকানা</h1>
-          </div>
-          <div>
-            <p class="body-lead" data-i18n="contact.hero.desc">
-              নতুন প্রকল্প, নকশা পরামর্শ কিংবা যেকোনো কারিগরি তথ্যের জন্য নিচের মাধ্যমগুলোতে আমাদের সাথে সরাসরি যোগাযোগ করতে পারেন।
-            </p>
-          </div>
-        </div>
+  <!-- Sticky Semi-Transparent Top Bar -->
+  <header class="sticky top-0 z-40 bg-[#F4EFE6]/85 backdrop-blur-md border-b border-[#E2DACB]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-4 h-16">
+        <a href="index.html" class="flex items-center gap-2.5 shrink-0" aria-label="Nirman Bangla Studio Home">
+          <img src="/assets/images/logo.png" alt="Nirman Bangla Studio" class="h-9 w-auto object-contain">
+        </a>
+
+        <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar" aria-label="Primary Navigation">
+          <a href="index.html" class="px-3 py-2 text-[11px] sm:text-xs font-medium tracking-[0.12em] uppercase text-[#6B665D] hover:text-[#1E1E1C] transition-colors whitespace-nowrap">HOME</a>
+          <a href="about.html" class="px-3 py-2 text-[11px] sm:text-xs font-medium tracking-[0.12em] uppercase text-[#6B665D] hover:text-[#1E1E1C] transition-colors whitespace-nowrap">ABOUT</a>
+          <a href="services.html" class="px-3 py-2 text-[11px] sm:text-xs font-medium tracking-[0.12em] uppercase text-[#6B665D] hover:text-[#1E1E1C] transition-colors whitespace-nowrap">SERVICES</a>
+          <a href="projects.html" class="px-3 py-2 text-[11px] sm:text-xs font-medium tracking-[0.12em] uppercase text-[#6B665D] hover:text-[#1E1E1C] transition-colors whitespace-nowrap">PROJECTS</a>
+          <a href="journal.html" class="px-3 py-2 text-[11px] sm:text-xs font-medium tracking-[0.12em] uppercase text-[#6B665D] hover:text-[#1E1E1C] transition-colors whitespace-nowrap">JOURNAL</a>
+          <a href="contact.html" aria-current="page" class="relative px-3.5 py-2 text-[11px] sm:text-xs font-semibold tracking-[0.12em] uppercase text-[#1E1E1C] bg-[#F9F0D8]/60 whitespace-nowrap after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[2.5px] after:bg-[#E0A82E]">CONTACT</a>
+        </nav>
       </div>
-    </section>
+    </div>
+  </header>
 
-    <section class="section section--surface">
-      <div class="container">
-        <div class="contact-cards-grid" style="margin-bottom: 3.5rem;">
-          <div class="contact-info-cell">
-            <div>
-              <h2 class="heading-md" style="margin-bottom: 0.5rem;" data-i18n="contact.c1.title">সরাসরি ফোনে কথা বলুন</h2>
-              <p class="body-text" data-i18n="contact.c1.desc">রবিবার থেকে বৃহস্পতিবার, সকাল ১০টা — সন্ধ্যা ৭টা</p>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-              <a href="tel:+8801310512471" class="heading-md en-text">01310512471</a>
-              <div style="margin-top: 0.5rem;">
-                <a href="tel:+8801310512471" class="btn btn--primary btn--sm" data-i18n="contact.c1.btn">কল করুন (Click to Call)</a>
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-20 sm:pb-28">
+    <!-- Page Header -->
+    <div class="max-w-2xl mb-12 sm:mb-16">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-8 h-[2px] bg-[#E0A82E] inline-block"></span>
+        <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6B665D]">
+          ARCHITECTURE &amp; CIVIL ENGINEERING STUDIO
+        </span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight text-[#1E1E1C] mb-4">
+        Let's Build Together
+      </h1>
+      <p class="text-base sm:text-lg leading-relaxed text-[#6B665D]">
+        Reach out to discuss your plot dimensions, architectural ideas, or structural engineering needs. We respond directly during studio hours.
+      </p>
+    </div>
+
+    <!-- Open 2-Column Editorial Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+
+      <!-- Left Column (7 cols): Open Sections Separated by Hairline Dividers -->
+      <div class="lg:col-span-7 divide-y divide-[#E2DACB]">
+
+        <!-- 01 — Direct Line -->
+        <section class="pb-9">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-2 h-2 rounded-full bg-[#E0A82E]"></span>
+            <span class="font-mono text-[11px] tracking-[0.14em] uppercase text-[#6B665D]">01 — Direct Line</span>
+          </div>
+          <h2 class="text-2xl font-semibold text-[#1E1E1C] mb-5">Speak With Us Directly</h2>
+
+          <div class="space-y-4 mb-6">
+            <div class="flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-full bg-[#F9F0D8] flex items-center justify-center shrink-0">
+                <svg class="w-[18px] h-[18px] text-[#B8860B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15.5 14"></polyline>
+                </svg>
+              </span>
+              <div>
+                <p class="text-xs uppercase tracking-[0.08em] text-[#6B665D]">Studio Hours</p>
+                <p class="text-sm sm:text-base font-medium text-[#1E1E1C]">Sunday to Thursday, 10:00 AM – 7:00 PM</p>
               </div>
             </div>
-          </div>
 
-          <div class="contact-info-cell">
-            <div>
-              <h2 class="heading-md" style="margin-bottom: 0.5rem;" data-i18n="contact.c2.title">হোয়াটসঅ্যাপে বার্তা পাঠান</h2>
-              <p class="body-text" data-i18n="contact.c2.desc">জমির মাপ, নকশা বা প্রকল্প সংক্রান্ত প্রাথমিক তথ্য সরাসরি শেয়ার করুন।</p>
-            </div>
-            <div>
-              <p class="heading-md en-text" style="margin-bottom: 0.75rem;">01310512471</p>
-              <a href="https://wa.me/8801310512471" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm" data-i18n="contact.c2.btn">
-                WhatsApp-এ চ্যাট শুরু করুন →
-              </a>
-            </div>
-          </div>
-
-          <div class="contact-info-cell">
-            <div>
-              <h2 class="heading-md" style="margin-bottom: 0.5rem;" data-i18n="contact.c3.title">ইমেইল ও সোশ্যাল মিডিয়া</h2>
-              <p class="body-text" data-i18n="contact.c3.desc">দাপ্তরিক প্রস্তাবনা, ডকুমেন্ট ও নকশা সংক্রান্ত যোগাযোগের জন্য।</p>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 0.65rem;">
-              <a href="mailto:contact@nirmanbanglastudio.com" class="editorial-link en-text" style="align-self: flex-start;">
-                contact@nirmanbanglastudio.com
-              </a>
-              <div style="display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 0.35rem;">
-                <a href="https://www.facebook.com/share/1Av9JSDris/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="editorial-link en-text">
-                  Facebook
-                </a>
-                <a href="https://www.instagram.com/nirmanbanglastudio?hvrq=cnJoeXdtdGRsOXdy&utm_source=qr" target="_blank" rel="noopener noreferrer" class="editorial-link en-text">
-                  Instagram
-                </a>
-                <a href="https://youtube.com/@nirmanbanglastudio?si=2wO5w1QlRgVd5qNz" target="_blank" rel="noopener noreferrer" class="editorial-link en-text">
-                  YouTube
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="contact-info-cell">
-            <div>
-              <h2 class="heading-md" style="margin-bottom: 0.65rem;" data-i18n="contact.c4.title">অফিসের অবস্থান</h2>
-              <div style="display:grid;gap:0.75rem;">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <span class="w-10 h-10 rounded-full bg-[#F9F0D8] flex items-center justify-center shrink-0">
+                  <svg class="w-[18px] h-[18px] text-[#B8860B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </span>
                 <div>
-                  <p style="font-weight:700;color:var(--text-primary);margin-bottom:0.15rem;">Jashore Office</p>
-                  <p class="body-text">690, Balia Vakutia, Jashore-7400.</p>
-                </div>
-                <div>
-                  <p style="font-weight:700;color:var(--text-primary);margin-bottom:0.15rem;">Dhaka Office</p>
-                  <p class="body-text">Ground Floor, House: 48, Road: 1, Block: D, Aftabnagar, Rampura, Dhaka.</p>
+                  <p class="text-xs uppercase tracking-[0.08em] text-[#6B665D]">Phone</p>
+                  <a href="tel:01310512471" class="text-base sm:text-lg font-semibold text-[#1E1E1C] hover:text-[#C9941E] transition-colors">
+                    01310512471
+                  </a>
                 </div>
               </div>
-            </div>
-            <div>
-              <a href="consultation.html" class="btn btn--primary btn--sm">Book a Consultation →</a>
-            </div>
-          </div>
-        </div>
 
-        <div class="contact-cards-grid">
-          <div class="contact-info-cell">
-            <div>
-              <h3 class="heading-md" style="margin-bottom: 0.45rem;">Jashore Office</h3>
-              <p class="body-text" style="margin-bottom: 0.5rem;">690, Balia Vakutia, Jashore-7400.</p>
-              <p class="text-muted" style="font-size:0.875rem;">Phone / WhatsApp: <a href="tel:+8801310512471" class="editorial-link">01310512471</a></p>
-            </div>
-            <div>
-              <a href="https://maps.google.com/?q=690+Balia+Vakutia+Jashore+7400+Bangladesh" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
-                Google Maps-এ দেখুন ↗
-              </a>
+              <button type="button" data-copy="01310512471" data-copy-label="Phone number copied" class="px-3.5 py-1.5 rounded-full bg-[#FAF8F4] border border-[#E2DACB] text-xs font-medium text-[#1E1E1C] hover:bg-[#F9F0D8] hover:border-[#E0A82E] transition-colors cursor-pointer">
+                Copy
+              </button>
             </div>
           </div>
 
-          <div class="contact-info-cell">
+          <a href="tel:01310512471" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FAF8F4] border border-[#E2DACB] text-sm font-medium text-[#1E1E1C] hover:bg-[#F9F0D8] hover:border-[#E0A82E] transition-colors">
+            Call Now
+          </a>
+        </section>
+
+        <!-- 02 — WhatsApp -->
+        <section class="py-9">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-2 h-2 rounded-full bg-[#E0A82E]"></span>
+            <span class="font-mono text-[11px] tracking-[0.14em] uppercase text-[#6B665D]">02 — WhatsApp</span>
+          </div>
+          <h2 class="text-2xl font-semibold text-[#1E1E1C] mb-2">Message on WhatsApp</h2>
+          <p class="text-sm sm:text-base text-[#6B665D] mb-5">
+            Share your plot dimensions, sketches, or initial project details directly.
+          </p>
+
+          <div class="flex items-center gap-3.5 mb-6">
+            <span class="w-10 h-10 rounded-full bg-[#F9F0D8] flex items-center justify-center shrink-0">
+              <svg class="w-[18px] h-[18px] text-[#B8860B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.5-5.2A8.5 8.5 0 1 1 21 11.5z"></path>
+              </svg>
+            </span>
             <div>
-              <h3 class="heading-md" style="margin-bottom: 0.45rem;">Dhaka Office</h3>
-              <p class="body-text" style="margin-bottom: 0.5rem;">Ground Floor, House: 48, Road: 1, Block: D, Aftabnagar, Rampura, Dhaka.</p>
-              <p class="text-muted" style="font-size:0.875rem;">Phone / WhatsApp: <a href="tel:+8801310512471" class="editorial-link">01310512471</a></p>
-            </div>
-            <div>
-              <a href="https://maps.google.com/?q=House+48+Road+1+Block+D+Aftabnagar+Rampura+Dhaka+Bangladesh" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
-                Google Maps-এ দেখুন ↗
-              </a>
+              <p class="text-xs uppercase tracking-[0.08em] text-[#6B665D]">WhatsApp Direct</p>
+              <span class="text-base sm:text-lg font-semibold text-[#1E1E1C]">01310512471</span>
             </div>
           </div>
-        </div>
+
+          <a href="https://wa.me/8801310512471" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FAF8F4] border border-[#E2DACB] text-sm font-medium text-[#1E1E1C] hover:bg-[#F9F0D8] hover:border-[#E0A82E] transition-colors">
+            Start WhatsApp Chat <span aria-hidden="true">→</span>
+          </a>
+        </section>
+
+        <!-- 03 — Correspondence -->
+        <section class="pt-9">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-2 h-2 rounded-full bg-[#E0A82E]"></span>
+            <span class="font-mono text-[11px] tracking-[0.14em] uppercase text-[#6B665D]">03 — Correspondence</span>
+          </div>
+          <h2 class="text-2xl font-semibold text-[#1E1E1C] mb-2">Email &amp; Social Media</h2>
+          <p class="text-sm sm:text-base text-[#6B665D] mb-5">
+            For official proposals, documents, and design correspondence.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <span class="w-10 h-10 rounded-full bg-[#F9F0D8] flex items-center justify-center shrink-0">
+                <svg class="w-[18px] h-[18px] text-[#B8860B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <polyline points="3 7 12 13 21 7"></polyline>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <p class="text-xs uppercase tracking-[0.08em] text-[#6B665D]">Official Email</p>
+                <a href="mailto:contact@nirmanbanglastudio.com" class="text-sm sm:text-base font-semibold text-[#1E1E1C] hover:text-[#C9941E] transition-colors break-all">
+                  contact@nirmanbanglastudio.com
+                </a>
+              </div>
+            </div>
+
+            <button type="button" data-copy="contact@nirmanbanglastudio.com" data-copy-label="Email address copied" class="px-3.5 py-1.5 rounded-full bg-[#FAF8F4] border border-[#E2DACB] text-xs font-medium text-[#1E1E1C] hover:bg-[#F9F0D8] hover:border-[#E0A82E] transition-colors cursor-pointer">
+              Copy
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-6 pt-1">
+            <a href="https://www.facebook.com/share/1Av9JSDris/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-medium text-[#1E1E1C] hover:text-[#C9941E] transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+              Facebook
+            </a>
+
+            <a href="https://www.instagram.com/nirmanbanglastudio?hvrq=cnJoeXdtdGRsOXdy&utm_source=qr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-medium text-[#1E1E1C] hover:text-[#C9941E] transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor"></circle>
+              </svg>
+              Instagram
+            </a>
+
+            <a href="https://youtube.com/@nirmanbanglastudio?si=2wO5w1QlRgVd5qNz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-medium text-[#1E1E1C] hover:text-[#C9941E] transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.5" y="5" width="19" height="14" rx="4"></rect>
+                <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none"></polygon>
+              </svg>
+              YouTube
+            </a>
+          </div>
+        </section>
       </div>
-    </section>
+
+      <!-- Right Column (5 cols): Soft Tonal Studio Offices Panel -->
+      <aside class="lg:col-span-5">
+        <div class="bg-[#FAF8F4] rounded-[20px] shadow-[0_14px_40px_rgba(30,30,28,0.06)] border-t-[3px] border-[#E0A82E] p-7 sm:p-9">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-2 h-2 rounded-full bg-[#E0A82E]"></span>
+            <span class="font-mono text-[11px] tracking-[0.14em] uppercase text-[#6B665D]">04 — Studio Offices</span>
+          </div>
+          <h2 class="text-2xl font-semibold text-[#1E1E1C] mb-6">Studio Offices</h2>
+
+          <div class="space-y-6">
+            <div class="flex items-start gap-3.5">
+              <span class="w-10 h-10 rounded-full bg-[#F9F0D8] flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-[18px] h-[18px] text-[#B8860B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <div>
+                <h3 class="text-sm font-semibold text-[#1E1E1C] mb-1">Jashore Office</h3>
+                <p class="text-sm text-[#6B665D] leading-relaxed">690, Balia Vakutia, Jashore-7400.</p>
+                <p class="text-xs text-[#6B665D] mt-1.5">
+                  Phone / WhatsApp: <a href="tel:01310512471" class="font-medium text-[#1E1E1C] hover:text-[#C9941E]">01310512471</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <span class="w-10 h-10 rounded-full bg-[#F9F0D8] flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-[18px] h-[18px] text-[#B8860B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <div>
+                <h3 class="text-sm font-semibold text-[#1E1E1C] mb-1">Dhaka Office</h3>
+                <p class="text-sm text-[#6B665D] leading-relaxed">Ground Floor, House: 48, Road: 1, Block: D, Aftabnagar, Rampura, Dhaka.</p>
+                <p class="text-xs text-[#6B665D] mt-1.5">
+                  Phone / WhatsApp: <a href="tel:01310512471" class="font-medium text-[#1E1E1C] hover:text-[#C9941E]">01310512471</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <hr class="border-[#E2DACB] my-6">
+
+          <p class="text-xs sm:text-sm leading-relaxed text-[#6B665D] mb-6">
+            Visits are by appointment so our architects and engineers can give your project undivided attention.
+          </p>
+
+          <button type="button" id="open-consult-modal" class="w-full py-3.5 px-6 rounded-full bg-[#E0A82E] hover:bg-[#C9941E] text-[#1A1A1A] text-sm font-semibold tracking-wide shadow-[0_8px_22px_rgba(224,168,46,0.28)] transition-colors cursor-pointer">
+            Book a Consultation <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </aside>
+    </div>
   </main>
 
-  <div id="site-footer-mount"></div>
-  <script type="module" src="assets/js/main.js"></script>
+  <!-- Minimal Architectural Elevation Line-Art Motif at Bottom -->
+  <div class="pointer-events-none select-none w-full overflow-hidden opacity-[0.045]" aria-hidden="true">
+    <svg viewBox="0 0 1440 160" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-24 sm:h-36">
+      <line x1="0" y1="148" x2="1440" y2="148" stroke="#1E1E1C" stroke-width="1.5"/>
+      <rect x="80" y="64" width="160" height="84" stroke="#1E1E1C" stroke-width="1.2"/>
+      <rect x="240" y="34" width="210" height="114" stroke="#1E1E1C" stroke-width="1.2"/>
+      <line x1="240" y1="88" x2="450" y2="88" stroke="#1E1E1C" stroke-width="1" stroke-dasharray="5 4"/>
+      <rect x="540" y="54" width="190" height="94" stroke="#1E1E1C" stroke-width="1.2"/>
+      <rect x="780" y="22" width="240" height="126" stroke="#1E1E1C" stroke-width="1.2"/>
+      <line x1="840" y1="22" x2="840" y2="148" stroke="#1E1E1C" stroke-width="1"/>
+      <line x1="940" y1="22" x2="940" y2="148" stroke="#1E1E1C" stroke-width="1"/>
+      <rect x="1080" y="58" width="260" height="90" stroke="#1E1E1C" stroke-width="1.2"/>
+    </svg>
+  </div>
+
+  <!-- Minimal Single-Row Footer -->
+  <footer class="relative z-10 border-t border-[#E2DACB] bg-[#F4EFE6]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#6B665D]">
+      <p>Nirman Bangla Studio · Architecture &amp; Civil Engineering</p>
+      <p>
+        © 2026 Nirman Bangla Studio · Designed by
+        <a href="https://www.rakin.online" target="_blank" rel="noopener noreferrer" class="font-medium text-[#1E1E1C] underline underline-offset-4 hover:text-[#C9941E]">Rakin Ashab</a>.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Book a Consultation Modal -->
+  <div id="consult-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1E1E1C]/40 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="consult-modal-title">
+    <div class="relative w-full max-w-md bg-[#FAF8F4] rounded-[20px] border-t-[3px] border-[#E0A82E] shadow-2xl p-6 sm:p-8">
+      <button type="button" id="close-consult-modal" aria-label="Close modal" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-[#E2DACB] text-[#6B665D] hover:text-[#1E1E1C] hover:border-[#E0A82E] flex items-center justify-center cursor-pointer">
+        ×
+      </button>
+
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-2 h-2 rounded-full bg-[#E0A82E]"></span>
+        <span class="font-mono text-[11px] tracking-[0.14em] uppercase text-[#6B665D]">Appointment Request</span>
+      </div>
+      <h2 id="consult-modal-title" class="text-xl font-semibold text-[#1E1E1C] mb-5">Book a Consultation</h2>
+
+      <form id="consult-modal-form" class="space-y-4">
+        <div>
+          <label for="cm-name" class="block text-xs font-medium uppercase tracking-[0.08em] text-[#6B665D] mb-1.5">Your Name *</label>
+          <input type="text" id="cm-name" required placeholder="e.g. Tariqul Islam" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F4EFE6] border border-[#E2DACB] text-sm text-[#1E1E1C] focus:outline-none focus:border-[#E0A82E]">
+        </div>
+
+        <div>
+          <label for="cm-location" class="block text-xs font-medium uppercase tracking-[0.08em] text-[#6B665D] mb-1.5">Preferred Office / Site Location *</label>
+          <input type="text" id="cm-location" required placeholder="e.g. Jashore Office / Dhaka Site" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F4EFE6] border border-[#E2DACB] text-sm text-[#1E1E1C] focus:outline-none focus:border-[#E0A82E]">
+        </div>
+
+        <div>
+          <label for="cm-details" class="block text-xs font-medium uppercase tracking-[0.08em] text-[#6B665D] mb-1.5">Brief Project Details</label>
+          <textarea id="cm-details" rows="3" placeholder="Plot size, building type, or services needed..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#F4EFE6] border border-[#E2DACB] text-sm text-[#1E1E1C] focus:outline-none focus:border-[#E0A82E]"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3 px-5 rounded-full bg-[#E0A82E] hover:bg-[#C9941E] text-[#1A1A1A] text-sm font-semibold transition-colors cursor-pointer">
+          Send via WhatsApp →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Copy-to-Clipboard Toast -->
+  <div id="copy-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#1E1E1C] text-[#FAF8F4] text-xs font-medium shadow-lg" role="status" aria-live="polite">
+    <span class="w-5 h-5 rounded-full bg-[#E0A82E] text-[#1A1A1A] flex items-center justify-center shrink-0">
+      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </span>
+    <span id="copy-toast-text">Copied to clipboard</span>
+  </div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('copy-toast');
+      const toastText = document.getElementById('copy-toast-text');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2400);
+      }
+
+      document.querySelectorAll('[data-copy]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const text = btn.getAttribute('data-copy');
+          const label = btn.getAttribute('data-copy-label') || 'Copied to clipboard';
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showToast(label);
+        });
+      });
+
+      const modal = document.getElementById('consult-modal');
+      const openBtn = document.getElementById('open-consult-modal');
+      const closeBtn = document.getElementById('close-consult-modal');
+      const form = document.getElementById('consult-modal-form');
+
+      function openModal() {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', e => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      });
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('cm-name').value.trim();
+        const loc = document.getElementById('cm-location').value.trim();
+        const details = document.getElementById('cm-details').value.trim() || 'Not specified';
+
+        const msg =
+          `*Consultation Request - Nirman Bangla Studio*\n` +
+          `---------------------------------------\n` +
+          `*Name:* ${name}\n` +
+          `*Preferred Office / Site Location:* ${loc}\n` +
+          `*Brief Project Details:* ${details}`;
+
+        window.open('https://wa.me/8801310512471?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+        closeModal();
+        form.reset();
+      });
+    })();
+  </script>
 </body>
 </html>
