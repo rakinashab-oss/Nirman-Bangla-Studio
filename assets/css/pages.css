@@ -2073,12 +2073,21 @@
 
 .wp-title {
   font-family: var(--font-en);
-  font-size: clamp(1.85rem, 3vw, 2.5rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.18;
-  color: #1E1C1A;
-  margin: 0 0 0.5rem;
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--text-primary);
+  margin: 0 0 0.75rem;
+}
+
+.wp-title::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  background-color: var(--brand-yellow);
+  margin-top: 0.7rem;
 }
 
 .wp-subtitle {
