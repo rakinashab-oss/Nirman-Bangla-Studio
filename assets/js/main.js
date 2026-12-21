@@ -294,6 +294,7 @@ function renderProjectCard(project, isFeaturedSpan = false, lang = getLanguage()
   const detailsId = `proj-details-${project.id}-${idx}`;
   const viewLabel = lang === 'en' ? 'View About Project →' : 'প্রকল্প সম্পর্কে দেখুন →';
   const fullPageLabel = lang === 'en' ? 'Full Project Page ↗' : 'সম্পূর্ণ পেজ দেখুন ↗';
+  const projectDate = String(project.projectDate || project.year || '').trim();
 
   return `
     <article class="project-card ${shapeClass} ${isFeaturedSpan ? 'portfolio-card--featured' : ''} reveal">
@@ -323,6 +324,7 @@ function renderProjectCard(project, isFeaturedSpan = false, lang = getLanguage()
           >
             ${viewLabel}
           </button>
+          ${projectDate && projectDate !== '—' ? `<span class="project-card-date">${projectDate}</span>` : ''}
         </div>
 
         <div class="project-card-details" id="${detailsId}" aria-hidden="true">
