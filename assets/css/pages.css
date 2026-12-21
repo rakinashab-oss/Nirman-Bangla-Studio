@@ -2072,9 +2072,10 @@
 }
 
 .wp-title {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-en);
   font-size: clamp(1.85rem, 3vw, 2.5rem);
   font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: 1.18;
   color: #1E1C1A;
   margin: 0 0 0.5rem;
@@ -2194,9 +2195,10 @@
 }
 
 .wp-step-num {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-en);
   font-size: 1.75rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   color: #B8860B;
 }
