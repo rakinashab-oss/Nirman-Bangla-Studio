@@ -77,7 +77,11 @@ function renderHeader(activePage) {
     <header class="site-header" id="site-header">
       <div class="container nav-inner">
         <a href="index.html" class="brand-lockup" aria-label="Nirman Bangla Studio Home">
-          <img src="assets/images/logo.png" alt="Nirman Bangla Studio Official Logo" class="brand-logo-img" width="220" height="62">
+          <img src="assets/images/header-mark.png" alt="Nirman Bangla Studio Mark" class="brand-mark-img" width="44" height="48">
+          <span class="brand-wordmark-wrap">
+            <span class="brand-wordmark-title">NIRMAN BANGLA STUDIO</span>
+            <span class="brand-wordmark-sub">ARCHITECTURE &amp; ENGINEERING</span>
+          </span>
         </a>
 
         <nav class="nav-desktop" aria-label="Primary Navigation">
