@@ -2,6 +2,8 @@
    Nirman Bangla Studio — Navigation, Footer, Modals & Shared Layout
    ========================================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap');
+
 /* Header & Navigation (Single-Row Navbar Using Existing Theme Tokens + Mobile 3-Dot Dropdown) */
 .site-header {
   position: fixed;
@@ -29,17 +31,43 @@
 .brand-lockup {
   display: inline-flex;
   align-items: center;
+  gap: 0.65rem;
   flex-shrink: 0;
   text-decoration: none;
 }
 
-.brand-logo-img {
-  height: auto;
-  max-height: 42px;
+.brand-mark-img {
+  height: 38px;
   width: auto;
-  max-width: 175px;
   object-fit: contain;
-  image-rendering: -webkit-optimize-contrast;
+  flex-shrink: 0;
+}
+
+.brand-wordmark-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.brand-wordmark-title {
+  font-family: 'Oswald', var(--font-en);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.brand-wordmark-sub {
+  font-family: var(--font-en);
+  font-size: 0.45rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: #1E1C1A;
+  margin-top: 0.22rem;
+  white-space: nowrap;
 }
 
 @media (min-width: 768px) {
@@ -53,10 +81,23 @@
     justify-content: space-between;
   }
 
-  .brand-logo-img {
-    height: 62px;
-    max-height: none;
-    max-width: 245px;
+  .brand-lockup {
+    gap: 0.85rem;
+  }
+
+  .brand-mark-img {
+    height: 50px;
+  }
+
+  .brand-wordmark-title {
+    font-size: 1.42rem;
+    letter-spacing: 0.05em;
+  }
+
+  .brand-wordmark-sub {
+    font-size: 0.56rem;
+    letter-spacing: 0.26em;
+    margin-top: 0.26rem;
   }
 }
 
