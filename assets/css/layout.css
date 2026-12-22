@@ -2,20 +2,20 @@
    Nirman Bangla Studio — Navigation, Footer, Modals & Shared Layout
    ========================================================================== */
 
-/* Header & Navigation (Clean Single-Row White Navbar + Mobile 3-Dot Dropdown) */
+/* Header & Navigation (Single-Row Navbar Using Existing Theme Tokens + Mobile 3-Dot Dropdown) */
 .site-header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 900;
-  background-color: #FFFFFF;
-  border-bottom: 1.5px solid #1E293B;
+  background-color: var(--bg-primary);
+  border-bottom: 1.5px solid var(--text-primary);
   transition: box-shadow 220ms ease;
 }
 
 .site-header.is-scrolled {
-  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 6px 24px rgba(30, 28, 26, 0.08);
 }
 
 .nav-inner {
@@ -29,6 +29,7 @@
 @media (min-width: 768px) {
   .nav-inner {
     height: 76px;
+    justify-content: flex-start;
   }
 }
 
@@ -56,33 +57,35 @@
 .nav-desktop {
   display: none;
   align-items: center;
+  justify-content: center;
+  flex: 1;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(0.35rem, 1vw, 0.75rem);
+  gap: clamp(0.45rem, 1.2vw, 0.9rem);
 }
 
 .nav-link {
   font-family: var(--font-en);
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  color: #4A5568;
+  color: var(--text-secondary);
   padding: 0.45rem 0.9rem;
-  border-radius: 999px;
+  border-radius: 6px;
   transition: color 180ms ease, background-color 180ms ease;
   white-space: nowrap;
 }
 
 .nav-link:hover {
-  color: #1E1C1A;
-  background-color: #FAF6EC;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
 }
 
 .nav-link.is-active {
-  color: #B45309;
-  background-color: #FEF3C7;
+  color: var(--accent);
+  background-color: var(--brand-yellow-soft);
 }
 
 /* Mobile 3-Dot Menu Toggle */
@@ -93,33 +96,33 @@
   width: 44px;
   height: 44px;
   background: transparent;
-  border: 1px solid #E2E8F0;
-  border-radius: 10px;
-  color: #1E293B;
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  color: var(--text-primary);
   cursor: pointer;
-  transition: background-color 180ms ease, border-color 180ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 .nav-dots-btn:hover,
 .nav-dots-btn[aria-expanded="true"] {
-  background-color: #FEF3C7;
-  border-color: #D49B38;
-  color: #B45309;
+  background-color: var(--brand-yellow-soft);
+  border-color: var(--brand-yellow);
+  color: var(--accent);
 }
 
 /* Mobile Slide-Down Dropdown */
 .mobile-dropdown {
   display: grid;
   grid-template-rows: 0fr;
-  background-color: #FFFFFF;
-  border-top: 0 solid #E2E8F0;
+  background-color: var(--bg-primary);
+  border-top: 0 solid var(--border-hairline);
   transition: grid-template-rows 240ms ease;
 }
 
 .mobile-dropdown.is-open {
   grid-template-rows: 1fr;
   border-top-width: 1px;
-  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 28px rgba(30, 28, 26, 0.08);
 }
 
 .mobile-dropdown-nav {
@@ -136,22 +139,22 @@
 .mobile-dropdown-link {
   display: block;
   padding: 0.72rem 0.9rem;
-  border-radius: 8px;
+  border-radius: 6px;
   font-family: var(--font-en);
   font-size: 0.95rem;
   font-weight: 600;
-  color: #4A5568;
+  color: var(--text-secondary);
   transition: background-color 160ms ease, color 160ms ease;
 }
 
 .mobile-dropdown-link:hover {
-  background-color: #FAF6EC;
-  color: #1E1C1A;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
 }
 
 .mobile-dropdown-link.is-active {
-  background-color: #FEF3C7;
-  color: #B45309;
+  background-color: var(--brand-yellow-soft);
+  color: var(--accent);
 }
 
 @media (min-width: 768px) {
