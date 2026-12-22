@@ -67,14 +67,7 @@ function renderHeader(activePage) {
   `).join('');
 
   const mobileLinks = NAV_ITEMS.map(item => `
-    <a href="${item.href}" class="mobile-nav-link ${item.key === activePage ? 'is-active' : ''}">
-      <span>${item.en}</span>
-      <span class="mobile-nav-bn">${item.bn}</span>
-    </a>
-  `).join('');
-
-  const mobileQuickLinks = NAV_ITEMS.map(item => `
-    <a href="${item.href}" class="mobile-quick-link ${item.key === activePage ? 'is-active' : ''}">
+    <a href="${item.href}" class="mobile-dropdown-link ${item.key === activePage ? 'is-active' : ''}">
       ${item.en}
     </a>
   `).join('');
@@ -87,106 +80,76 @@ function renderHeader(activePage) {
           <img src="assets/images/logo.png" alt="Nirman Bangla Studio Official Logo" class="brand-logo-img" width="220" height="62">
         </a>
 
-        <nav class="nav-desktop" aria-label="Primary Utility">
-          ${renderLangSwitcherHtml()}
-          <a href="consultation.html" class="btn btn--primary btn--sm nav-cta-desktop">
-            Book Consultation
-          </a>
+        <nav class="nav-desktop" aria-label="Primary Navigation">
+          <div class="nav-links">
+            ${desktopLinks}
+          </div>
         </nav>
 
-        <div class="mobile-header-actions">
-          ${renderLangSwitcherHtml()}
-          <button
-            type="button"
-            class="nav-toggle"
-            id="nav-toggle"
-            aria-expanded="false"
-            aria-controls="mobile-drawer"
-            aria-label="Toggle navigation menu"
-          >
-            <span class="nav-toggle-line"></span>
-            <span class="nav-toggle-line"></span>
-          </button>
-        </div>
+        <button
+          type="button"
+          class="nav-dots-btn"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-dropdown"
+          aria-label="Open navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="5" r="2"/>
+            <circle cx="12" cy="12" r="2"/>
+            <circle cx="12" cy="19" r="2"/>
+          </svg>
+        </button>
       </div>
 
-      <nav class="mobile-quick-nav" aria-label="Mobile Quick Navigation">
-        ${mobileQuickLinks}
-      </nav>
-    </header>
-
-    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-      <nav aria-label="Mobile Navigation">
-        <div class="mobile-nav-list">
+      <div class="mobile-dropdown" id="mobile-dropdown" aria-hidden="true">
+        <nav class="mobile-dropdown-nav" aria-label="Mobile Navigation">
           ${mobileLinks}
-        </div>
-      </nav>
-
-      <div class="mobile-drawer-footer">
-        <div class="mobile-lang-row">
-          <span class="mobile-lang-label">Language</span>
-          ${renderLangSwitcherHtml()}
-        </div>
-        <a href="consultation.html" class="btn btn--primary" style="width: 100%;">
-          Book a Consultation <span class="btn-arrow">→</span>
-        </a>
-        <div class="mobile-contact-meta">
-          <span><strong>Jashore Office:</strong> 690, Balia Vakutia, Jashore-7400.</span>
-          <span><strong>Dhaka Office:</strong> Ground Floor, House: 48, Road: 1, Block: D, Aftabnagar, Rampura, Dhaka.</span>
-          <a href="tel:+8801310512471">Phone / WhatsApp: 01310512471</a>
-          <a href="mailto:contact@nirmanbanglastudio.com">contact@nirmanbanglastudio.com</a>
-        </div>
+        </nav>
       </div>
-    </div>
+    </header>
   `;
-
-  bindLangSwitcherEvents();
 
   const header = document.getElementById('site-header');
   const toggleBtn = document.getElementById('nav-toggle');
-  const drawer = document.getElementById('mobile-drawer');
+  const dropdown = document.getElementById('mobile-dropdown');
 
-  let lastScrollY = Math.max(0, window.scrollY || 0);
+  const closeMenu = () => {
+    if (!toggleBtn || !dropdown) return;
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    dropdown.classList.remove('is-open');
+    dropdown.setAttribute('aria-hidden', 'true');
+  };
 
   const onScroll = () => {
     const currentY = Math.max(0, window.scrollY || 0);
-    const headerHeight = header.offsetHeight || 112;
-    const drawerOpen = drawer?.classList.contains('is-open');
-
-    if (currentY > 24) {
-      header.classList.add('is-scrolled');
-    } else {
-      header.classList.remove('is-scrolled');
-    }
-
-    if (currentY <= 10 || drawerOpen) {
-      header.classList.remove('is-hidden');
-    } else if (currentY > headerHeight && currentY > lastScrollY + 4) {
-      header.classList.add('is-hidden');
-    } else if (currentY < lastScrollY - 4) {
-      header.classList.remove('is-hidden');
-    }
-
-    lastScrollY = currentY;
+    header.classList.toggle('is-scrolled', currentY > 12);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  toggleBtn?.addEventListener('click', () => {
+  toggleBtn?.addEventListener('click', e => {
+    e.stopPropagation();
     const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
     toggleBtn.setAttribute('aria-expanded', String(!isOpen));
-    drawer.classList.toggle('is-open', !isOpen);
-    drawer.setAttribute('aria-hidden', String(isOpen));
-    document.body.style.overflow = !isOpen ? 'hidden' : '';
+    dropdown.classList.toggle('is-open', !isOpen);
+    dropdown.setAttribute('aria-hidden', String(isOpen));
   });
 
-  drawer?.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      toggleBtn.setAttribute('aria-expanded', 'false');
-      drawer.classList.remove('is-open');
-      drawer.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    });
+  dropdown?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('click', e => {
+    if (dropdown?.classList.contains('is-open') && !header.contains(e.target)) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && dropdown?.classList.contains('is-open')) {
+      closeMenu();
+    }
   });
 }
 

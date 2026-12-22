@@ -44,23 +44,42 @@
 </head>
 <body class="dot-canvas min-h-screen text-[#171715] font-sans antialiased selection:bg-[#FBF2DC] selection:text-[#171715]">
 
-  <!-- Sticky Semi-Transparent Top Bar -->
-  <header class="sticky top-0 z-40 bg-[#F5F2EB]/85 backdrop-blur-md border-b border-[#E6E0D4]">
+  <!-- Sticky Single-Row White Header -->
+  <header class="sticky top-0 z-40 bg-white border-b-[1.5px] border-[#1E293B] shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between gap-4 h-16">
+      <div class="flex items-center justify-between gap-4 h-16 md:h-[76px]">
         <a href="index.html" class="flex items-center shrink-0" aria-label="Nirman Bangla Studio Home">
-          <img src="/assets/images/logo.png" alt="Nirman Bangla Studio" class="h-12 sm:h-14 w-auto object-contain">
+          <img src="/assets/images/logo.png" alt="Nirman Bangla Studio" class="h-10 md:h-[54px] w-auto max-w-[175px] md:max-w-[240px] object-contain">
         </a>
 
-        <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar" aria-label="Primary Navigation">
-          <a href="index.html" class="px-3 py-2 text-[11px] sm:text-xs font-medium tracking-[0.12em] uppercase text-[#6E695F] hover:text-[#171715] transition-colors whitespace-nowrap">HOME</a>
-          <a href="about.html" class="px-3 py-2 text-[11px] sm:text-xs font-medium tracking-[0.12em] uppercase text-[#6E695F] hover:text-[#171715] transition-colors whitespace-nowrap">ABOUT</a>
-          <a href="services.html" class="px-3 py-2 text-[11px] sm:text-xs font-medium tracking-[0.12em] uppercase text-[#6E695F] hover:text-[#171715] transition-colors whitespace-nowrap">SERVICES</a>
-          <a href="projects.html" class="px-3 py-2 text-[11px] sm:text-xs font-medium tracking-[0.12em] uppercase text-[#6E695F] hover:text-[#171715] transition-colors whitespace-nowrap">PROJECTS</a>
-          <a href="journal.html" class="px-3 py-2 text-[11px] sm:text-xs font-medium tracking-[0.12em] uppercase text-[#6E695F] hover:text-[#171715] transition-colors whitespace-nowrap">JOURNAL</a>
-          <a href="contact.html" aria-current="page" class="relative px-3.5 py-2 text-[11px] sm:text-xs font-bold tracking-[0.12em] uppercase text-[#171715] whitespace-nowrap after:content-[''] after:absolute after:left-2 after:right-2 after:bottom-0 after:h-[3px] after:rounded-full after:bg-[#E0A82E]">CONTACT</a>
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Primary Navigation">
+          <a href="index.html" class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#4A5568] hover:text-[#1E1C1A] hover:bg-[#FAF6EC] transition-colors whitespace-nowrap">Home</a>
+          <a href="about.html" class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#4A5568] hover:text-[#1E1C1A] hover:bg-[#FAF6EC] transition-colors whitespace-nowrap">About</a>
+          <a href="services.html" class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#4A5568] hover:text-[#1E1C1A] hover:bg-[#FAF6EC] transition-colors whitespace-nowrap">Services</a>
+          <a href="projects.html" class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#4A5568] hover:text-[#1E1C1A] hover:bg-[#FAF6EC] transition-colors whitespace-nowrap">Projects</a>
+          <a href="journal.html" class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#4A5568] hover:text-[#1E1C1A] hover:bg-[#FAF6EC] transition-colors whitespace-nowrap">Journal</a>
+          <a href="contact.html" aria-current="page" class="px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#B45309] bg-[#FEF3C7] whitespace-nowrap">Contact</a>
         </nav>
+
+        <button type="button" id="contact-nav-toggle" aria-expanded="false" aria-controls="contact-mobile-dropdown" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-[10px] border border-[#E2E8F0] text-[#1E293B] hover:bg-[#FEF3C7] hover:text-[#B45309] cursor-pointer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="5" r="2"/>
+            <circle cx="12" cy="12" r="2"/>
+            <circle cx="12" cy="19" r="2"/>
+          </svg>
+        </button>
       </div>
+    </div>
+
+    <div id="contact-mobile-dropdown" class="hidden md:hidden bg-white border-t border-[#E2E8F0] shadow-lg">
+      <nav class="px-4 py-3 flex flex-col gap-1" aria-label="Mobile Navigation">
+        <a href="index.html" class="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#4A5568] hover:bg-[#FAF6EC]">Home</a>
+        <a href="about.html" class="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#4A5568] hover:bg-[#FAF6EC]">About</a>
+        <a href="services.html" class="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#4A5568] hover:bg-[#FAF6EC]">Services</a>
+        <a href="projects.html" class="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#4A5568] hover:bg-[#FAF6EC]">Projects</a>
+        <a href="journal.html" class="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#4A5568] hover:bg-[#FAF6EC]">Journal</a>
+        <a href="contact.html" class="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#B45309] bg-[#FEF3C7]">Contact</a>
+      </nav>
     </div>
   </header>
 
@@ -317,6 +336,26 @@
 
   <script>
     (function () {
+      const navToggle = document.getElementById('contact-nav-toggle');
+      const mobileMenu = document.getElementById('contact-mobile-dropdown');
+      const closeMobileMenu = () => {
+        if (!navToggle || !mobileMenu) return;
+        navToggle.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.add('hidden');
+      };
+      navToggle?.addEventListener('click', e => {
+        e.stopPropagation();
+        const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', String(!isOpen));
+        mobileMenu.classList.toggle('hidden', isOpen);
+      });
+      mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileMenu));
+      document.addEventListener('click', e => {
+        if (mobileMenu && !mobileMenu.classList.contains('hidden') && !e.target.closest('header')) {
+          closeMobileMenu();
+        }
+      });
+
       const toast = document.getElementById('copy-toast');
       const toastText = document.getElementById('copy-toast-text');
       let toastTimer = null;
