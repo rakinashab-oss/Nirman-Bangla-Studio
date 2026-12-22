@@ -27,9 +27,19 @@
 }
 
 @media (min-width: 768px) {
+  .site-header {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
   .nav-inner {
-    height: 76px;
-    justify-content: flex-start;
+    height: 78px;
+    justify-content: space-between;
+  }
+
+  .brand-logo-img {
+    height: 48px;
+    max-width: 215px;
   }
 }
 
@@ -40,9 +50,9 @@
 }
 
 .brand-logo-img {
-  height: 54px;
+  height: 48px;
   width: auto;
-  max-width: 240px;
+  max-width: 215px;
   object-fit: contain;
 }
 
@@ -57,35 +67,81 @@
 .nav-desktop {
   display: none;
   align-items: center;
-  justify-content: center;
-  flex: 1;
+  margin-left: auto;
+  padding-left: clamp(2.5rem, 4vw, 4rem);
+  gap: 1.75rem;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(0.45rem, 1.2vw, 0.9rem);
+  gap: clamp(1.25rem, 2vw, 1.95rem);
 }
 
 .nav-link {
+  position: relative;
   font-family: var(--font-en);
   font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  padding: 0.45rem 0.9rem;
-  border-radius: 6px;
-  transition: color 180ms ease, background-color 180ms ease;
+  font-weight: 500;
+  color: #2D3748;
+  padding: 0.3rem 0;
+  transition: color 200ms ease;
   white-space: nowrap;
 }
 
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: #C9972C;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+
 .nav-link:hover {
-  color: var(--text-primary);
-  background-color: var(--bg-secondary);
+  color: #C9972C;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
 }
 
 .nav-link.is-active {
-  color: var(--accent);
-  background-color: var(--brand-yellow-soft);
+  color: #111827;
+  font-weight: 600;
+}
+
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-link--contact {
+  padding: 0.42rem 0.95rem;
+  border: 1px solid #C9972C;
+  border-radius: 6px;
+  color: #111827;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.nav-link--contact::after {
+  display: none;
+}
+
+.nav-link--contact:hover,
+.nav-link--contact.is-active {
+  background-color: rgba(201, 151, 44, 0.12);
+  color: #111827;
+}
+
+.nav-desktop-lang {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 0.5rem;
+  border-left: 1px solid #E2E8F0;
 }
 
 /* Mobile 3-Dot Menu Toggle */

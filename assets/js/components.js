@@ -61,7 +61,7 @@ function renderHeader(activePage) {
   if (!headerMount) return;
 
   const desktopLinks = NAV_ITEMS.map(item => `
-    <a href="${item.href}" class="nav-link ${item.key === activePage ? 'is-active' : ''}">
+    <a href="${item.href}" class="nav-link ${item.key === 'contact' ? 'nav-link--contact' : ''} ${item.key === activePage ? 'is-active' : ''}">
       ${item.en}
     </a>
   `).join('');
@@ -83,6 +83,9 @@ function renderHeader(activePage) {
         <nav class="nav-desktop" aria-label="Primary Navigation">
           <div class="nav-links">
             ${desktopLinks}
+          </div>
+          <div class="nav-desktop-lang">
+            ${renderLangSwitcherHtml()}
           </div>
         </nav>
 

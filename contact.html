@@ -44,21 +44,21 @@
 </head>
 <body class="dot-canvas min-h-screen text-[#171715] font-sans antialiased selection:bg-[#FBF2DC] selection:text-[#171715]">
 
-  <!-- Sticky Single-Row Header (Matching Existing Theme Tokens) -->
-  <header class="sticky top-0 z-40 bg-[#F5F2EB] border-b-[1.5px] border-[#171715] shadow-sm">
+  <!-- Sticky Single-Row Header (Desktop >= 768px white #FFFFFF, Mobile untouched) -->
+  <header class="sticky top-0 z-40 bg-[#F5F2EB] md:bg-white border-b-[1.5px] md:border-b border-[#171715] md:border-[#E2E8F0] shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between md:justify-start gap-6 h-16 md:h-[76px]">
+      <div class="flex items-center justify-between gap-4 h-16 md:h-[78px]">
         <a href="index.html" class="flex items-center shrink-0" aria-label="Nirman Bangla Studio Home">
-          <img src="/assets/images/logo.png" alt="Nirman Bangla Studio" class="h-10 md:h-[54px] w-auto max-w-[175px] md:max-w-[240px] object-contain">
+          <img src="/assets/images/logo.png" alt="Nirman Bangla Studio" class="h-10 md:h-12 w-auto max-w-[175px] md:max-w-[215px] object-contain">
         </a>
 
-        <nav class="hidden md:flex flex-1 items-center justify-center gap-2 lg:gap-3" aria-label="Primary Navigation">
-          <a href="index.html" class="px-3.5 py-1.5 rounded-md text-sm font-semibold text-[#6E695F] hover:text-[#171715] hover:bg-[#EAE6DC] transition-colors whitespace-nowrap">Home</a>
-          <a href="about.html" class="px-3.5 py-1.5 rounded-md text-sm font-semibold text-[#6E695F] hover:text-[#171715] hover:bg-[#EAE6DC] transition-colors whitespace-nowrap">About</a>
-          <a href="services.html" class="px-3.5 py-1.5 rounded-md text-sm font-semibold text-[#6E695F] hover:text-[#171715] hover:bg-[#EAE6DC] transition-colors whitespace-nowrap">Services</a>
-          <a href="projects.html" class="px-3.5 py-1.5 rounded-md text-sm font-semibold text-[#6E695F] hover:text-[#171715] hover:bg-[#EAE6DC] transition-colors whitespace-nowrap">Projects</a>
-          <a href="journal.html" class="px-3.5 py-1.5 rounded-md text-sm font-semibold text-[#6E695F] hover:text-[#171715] hover:bg-[#EAE6DC] transition-colors whitespace-nowrap">Journal</a>
-          <a href="contact.html" aria-current="page" class="px-3.5 py-1.5 rounded-md text-sm font-semibold text-[#9E7210] bg-[#FBF2DC] whitespace-nowrap">Contact</a>
+        <nav class="hidden md:flex items-center ml-auto pl-10 gap-7" aria-label="Primary Navigation">
+          <a href="index.html" class="text-[14.5px] font-medium text-[#2D3748] hover:text-[#C9972C] transition-colors whitespace-nowrap">Home</a>
+          <a href="about.html" class="text-[14.5px] font-medium text-[#2D3748] hover:text-[#C9972C] transition-colors whitespace-nowrap">About</a>
+          <a href="services.html" class="text-[14.5px] font-medium text-[#2D3748] hover:text-[#C9972C] transition-colors whitespace-nowrap">Services</a>
+          <a href="projects.html" class="text-[14.5px] font-medium text-[#2D3748] hover:text-[#C9972C] transition-colors whitespace-nowrap">Projects</a>
+          <a href="journal.html" class="text-[14.5px] font-medium text-[#2D3748] hover:text-[#C9972C] transition-colors whitespace-nowrap">Journal</a>
+          <a href="contact.html" aria-current="page" class="px-3.5 py-1.5 rounded-md border border-[#C9972C] bg-[#C9972C]/10 text-[14.5px] font-semibold text-[#111827] whitespace-nowrap">Contact</a>
         </nav>
 
         <button type="button" id="contact-nav-toggle" aria-expanded="false" aria-controls="contact-mobile-dropdown" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#E6E0D4] text-[#171715] hover:bg-[#FBF2DC] hover:text-[#9E7210] cursor-pointer">
