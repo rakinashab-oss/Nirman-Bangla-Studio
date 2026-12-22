@@ -452,7 +452,8 @@
 }
 
 .footer-mobile-brand-left .footer-logo-img {
-  height: 28px;
+  height: 44px;
+  width: auto;
 }
 
 .footer-mobile-brand-text .footer-wordmark {
@@ -734,10 +735,9 @@
 }
 
 .footer-logo-img {
-  height: 38px;
+  height: 48px;
   width: auto;
-  filter: invert(1);
-  mix-blend-mode: screen;
+  object-fit: contain;
 }
 
 .footer-legal-links {

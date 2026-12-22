@@ -186,7 +186,7 @@ function renderFooter() {
           <div class="footer-mobile-brand-bar">
             <div class="footer-mobile-brand-left">
               <a href="index.html" class="footer-brand-badge" aria-label="Nirman Bangla Studio">
-                <img src="assets/images/logo.png" alt="Nirman Bangla Studio Logo" class="footer-logo-img" width="120" height="40">
+                <img src="assets/images/footer-logo.png" alt="Nirman Bangla Studio Logo" class="footer-logo-img" width="120" height="78">
               </a>
               <div class="footer-mobile-brand-text">
                 <p class="footer-wordmark">Nirman Bangla Studio</p>
@@ -302,7 +302,7 @@ function renderFooter() {
 
           <div class="footer-bottom">
             <a href="index.html" class="footer-brand-badge footer-bottom-logo" aria-label="Nirman Bangla Studio">
-              <img src="assets/images/logo.png" alt="Nirman Bangla Studio Logo" class="footer-logo-img" width="132" height="44">
+              <img src="assets/images/footer-logo.png" alt="Nirman Bangla Studio Logo" class="footer-logo-img" width="132" height="86">
             </a>
 
             <div class="footer-legal-links">
