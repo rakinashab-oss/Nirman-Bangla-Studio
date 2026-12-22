@@ -105,10 +105,17 @@ function renderHeader(activePage) {
       <div class="mobile-dropdown" id="mobile-dropdown" aria-hidden="true">
         <nav class="mobile-dropdown-nav" aria-label="Mobile Navigation">
           ${mobileLinks}
+          <div class="mobile-dropdown-lang">
+            <span class="mobile-lang-label">Language</span>
+            ${renderLangSwitcherHtml()}
+          </div>
         </nav>
       </div>
     </header>
   `;
+
+  bindLangSwitcherEvents();
+  updateSwitcherButtons();
 
   const header = document.getElementById('site-header');
   const toggleBtn = document.getElementById('nav-toggle');
