@@ -2335,18 +2335,19 @@
 }
 
 .trust-icon {
-  width: 36px;
-  height: 36px;
-  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  display: flex;
   align-items: center;
   justify-content: center;
   color: var(--accent);
-  margin-bottom: 0.85rem;
+  margin: 0 auto 22px;
 }
 
 .trust-icon svg {
-  width: 24px;
-  height: 24px;
+  width: 48px;
+  height: 48px;
+  stroke-width: 1.5;
 }
 
 .trust-item-title {
