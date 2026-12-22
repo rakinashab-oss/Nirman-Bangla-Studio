@@ -38,6 +38,7 @@
   width: auto;
   max-width: 175px;
   object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
 }
 
 @media (min-width: 768px) {
@@ -47,14 +48,14 @@
   }
 
   .nav-inner {
-    height: 92px;
+    height: 82px;
     justify-content: space-between;
   }
 
   .brand-logo-img {
-    height: 76px;
+    height: 62px;
     max-height: none;
-    max-width: 300px;
+    max-width: 240px;
   }
 }
 
@@ -331,7 +332,7 @@
 
 @media (min-width: 768px) {
   .main-content {
-    padding-top: 92px;
+    padding-top: 82px;
   }
 }
 
