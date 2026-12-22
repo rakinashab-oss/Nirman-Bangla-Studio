@@ -58,15 +58,17 @@
 }
 
 .brand-logo-img {
-  height: 70px;
+  height: 52px;
   width: auto;
+  max-width: 240px;
   object-fit: contain;
-  mix-blend-mode: multiply;
 }
 
 @media (max-width: 640px) {
   .brand-logo-img {
-    height: 54px;
+    height: auto;
+    max-height: 42px;
+    max-width: 155px;
   }
 }
 
