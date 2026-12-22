@@ -2297,6 +2297,63 @@
   background-color: #D49B38;
 }
 
+/* HOMEPAGE: BUILT ON TRUST, DRIVEN BY QUALITY */
+.trust-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.trust-item {
+  padding-block: clamp(1.35rem, 2.5vw, 1.85rem);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+@media (min-width: 820px) {
+  .trust-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .trust-item {
+    border-bottom: none;
+    padding-block: clamp(1.65rem, 3vw, 2.25rem);
+    padding-inline: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .trust-item:first-child {
+    padding-left: 0;
+  }
+
+  .trust-item:last-child {
+    padding-right: 0;
+  }
+
+  .trust-item + .trust-item {
+    border-left: 1px solid var(--border-hairline);
+  }
+}
+
+.trust-icon {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  margin-bottom: 0.85rem;
+}
+
+.trust-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.trust-item-title {
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
 .service-item-icon {
   width: 36px;
   height: 36px;
