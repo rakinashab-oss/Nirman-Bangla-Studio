@@ -31,43 +31,16 @@
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
   flex-shrink: 0;
   text-decoration: none;
 }
 
-.brand-mark-img {
-  height: 38px;
+.brand-logo-img {
+  height: auto;
+  max-height: 44px;
   width: auto;
+  max-width: 185px;
   object-fit: contain;
-  flex-shrink: 0;
-}
-
-.brand-wordmark-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-}
-
-.brand-wordmark-title {
-  font-family: 'Anton', 'Impact', var(--font-en);
-  font-size: 1.05rem;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  color: #000000;
-  white-space: nowrap;
-}
-
-.brand-wordmark-sub {
-  font-family: var(--font-en);
-  font-size: 0.44rem;
-  font-weight: 400;
-  letter-spacing: 0.23em;
-  color: #111111;
-  margin-top: 0.22rem;
-  white-space: nowrap;
 }
 
 @media (min-width: 768px) {
@@ -81,23 +54,10 @@
     justify-content: space-between;
   }
 
-  .brand-lockup {
-    gap: 0.75rem;
-  }
-
-  .brand-mark-img {
-    height: 48px;
-  }
-
-  .brand-wordmark-title {
-    font-size: 1.38rem;
-    letter-spacing: 0.045em;
-  }
-
-  .brand-wordmark-sub {
-    font-size: 0.54rem;
-    letter-spacing: 0.26em;
-    margin-top: 0.26rem;
+  .brand-logo-img {
+    height: 62px;
+    max-height: none;
+    max-width: 260px;
   }
 }
 
